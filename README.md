@@ -2,7 +2,7 @@
 
 A corporate technology website built through Phases 1-5, with Phase 6 media preparation, using Next.js App Router, React, strict TypeScript, Tailwind CSS, Lucide icons, and locally bundled Inter. The application is frontend-only and uses Next.js standard production output for Vercel; eligible routes are prerendered during the build. No database, authentication, API backend, analytics, or non-operational contact form is included.
 
-The current release is a **staging/review website**. The official phone/WhatsApp number and business email supplied by ESSCOM are configured site-wide. Office location, social profiles, and other launch approvals remain pending. Product models, installations, client/partner relationships, and legal copy remain approval-dependent. Phase 6 extracted every embedded profile image and prepared private WebP derivatives. Historical profile images remain subject to rights and division attribution checks. Only queue management is currently published as a solution category based on ESSCOM-specific references; other catalog categories await confirmation.
+The current release is a **staging/review website**. The official phone/WhatsApp number and business email supplied by ESSCOM are configured site-wide. The Islamabad and Lahore office addresses are configured site-wide. Map links and social profiles remain pending. Product models, installations, client/partner relationships, and legal copy remain approval-dependent. Phase 6 extracted every embedded profile image and prepared private WebP derivatives. Historical profile images remain subject to rights and division attribution checks. Only queue management is currently published as a solution category based on ESSCOM-specific references; other catalog categories await confirmation.
 
 ## Setup and local preview
 
@@ -82,7 +82,7 @@ Use src/data/clients.ts and partners.ts. Names, logo rights, relationship type, 
 
 ### Contact information
 
-Update only src/data/site.ts with company-approved phone/WhatsApp numbers (international country code included), email, office address, Google Maps URL, and HTTPS social links. Do not copy the broader profile's contact block. Missing/invalid channels are hidden; no form claims to send anything.
+Update only src/data/site.ts with company-provided phone/WhatsApp numbers (international country code included), email, office entries, optional Google Maps URLs, and HTTPS social links. Do not copy the broader profile's contact block. Missing/invalid channels are hidden; no form claims to send anything.
 
 src/lib/contact.ts normalizes telephone/WhatsApp numbers without guessing a country, encodes contextual messages and email subjects, and validates Maps destinations. ContactActions, ContactCTA, product quote links, and the footer share this configuration. The product/solution/project name comes from structured data. Links open the chosen app; the visitor must send the inquiry there. Automated tests validate URL construction with synthetic fixtures, not actual message delivery. [WhatsApp click-to-chat reference](https://faq.whatsapp.com/5913398998672934).
 

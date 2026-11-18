@@ -1,4 +1,9 @@
 export type NavigationItem = { label: string; href: string };
+export type SiteOffice = {
+  name: string;
+  address: string;
+  mapsUrl?: string | null;
+};
 export type SiteContact = {
   email: string | null;
   phone: string | null;
@@ -7,6 +12,7 @@ export type SiteContact = {
   whatsapp: string | null;
   address: string | null;
   mapsUrl: string | null;
+  offices?: SiteOffice[];
 };
 export type SiteConfig = {
   name: string;

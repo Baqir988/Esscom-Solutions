@@ -84,6 +84,10 @@ test("official ESSCOM contact details produce correctly formatted phone, WhatsAp
   assert(html.includes("Technoworld.int@gmail.com"));
   assert(html.includes("tel:+923218505044"));
   assert(html.includes("https://wa.me/923218505044"));
+  assert(html.includes("Islamabad Office"));
+  assert(html.includes("Plot no.2 &amp; 3, Main Road # 2, Near Sirinagar Highway, G-14 Islamabad."));
+  assert(html.includes("Lahore Office"));
+  assert(html.includes("269k-1, Wapda Town Lahore."));
   assert.equal(siteConfig.contact.phone, "+923218505044");
 });
 test("page metadata avoids invented domains and supports future canonical URLs", () => {

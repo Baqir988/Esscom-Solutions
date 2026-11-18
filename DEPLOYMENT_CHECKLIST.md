@@ -59,7 +59,8 @@ No plan purchase, billing changes, custom domain purchase, or protection bypass 
 ## Business launch blockers
 
 - [x] Official ESSCOM phone/WhatsApp and business email supplied and configured site-wide.
-- [ ] Approved ESSCOM office address, Maps link, and official social profiles.
+- [x] Islamabad and Lahore office addresses supplied and configured site-wide.
+- [ ] Google Maps links and official social profiles.
 - [ ] Reviewed Privacy Policy and final company narrative/mission/vision.
 - [ ] Approved logo and rights/attribution for all future product/project/client/partner records and images.
 - [ ] Company approval for public launch and indexing.

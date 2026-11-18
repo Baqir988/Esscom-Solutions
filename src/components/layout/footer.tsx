@@ -12,7 +12,10 @@ export function Footer() {
     const url = officialWebsite(social.url);
     return url ? [{ ...social, url }] : [];
   });
-  const directions = siteConfig.contact.address?.trim() ? directionsHref() : undefined;
+  const offices = siteConfig.contact.offices?.filter((office) => office.name.trim() && office.address.trim()) ?? [];
+  const locations = offices.length ? offices : siteConfig.contact.address?.trim()
+    ? [{ name: "Office", address: siteConfig.contact.address, mapsUrl: siteConfig.contact.mapsUrl }]
+    : [];
   return (
     <footer className="site-footer">
       <Container>
@@ -52,10 +55,14 @@ export function Footer() {
               <p>Our verified contact details will be available soon.</p>
             )}
             {actions.map((action) => <a key={action.id} href={action.href}>{action.id === "email" ? siteConfig.contact.email : action.id === "phone" ? siteConfig.contact.phoneDisplay ?? siteConfig.contact.phone : action.label}</a>)}
-            {siteConfig.contact.address && (
-              <address>{siteConfig.contact.address}</address>
-            )}
-            {directions && <a href={directions} target="_blank" rel="noopener noreferrer">Office directions<span className="sr-only"> (opens Google Maps in a new tab)</span></a>}
+            {locations.map((office) => {
+              const directions = directionsHref(office.mapsUrl ?? undefined);
+              return <div key={office.name}>
+                <strong>{office.name}</strong>
+                <address>{office.address}</address>
+                {directions && <a href={directions} target="_blank" rel="noopener noreferrer">Directions<span className="sr-only"> (opens Google Maps in a new tab)</span></a>}
+              </div>;
+            })}
             <Link href="/contact/" className="footer-contact-link">
               Contact information <ArrowUpRight size={16} aria-hidden="true" />
             </Link>

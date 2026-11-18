@@ -12,6 +12,16 @@ export const siteConfig: SiteConfig = {
     whatsapp: "+923218505044",
     address: null,
     mapsUrl: null,
+    offices: [
+      {
+        name: "Islamabad Office",
+        address: "Plot no.2 & 3, Main Road # 2, Near Sirinagar Highway, G-14 Islamabad.",
+      },
+      {
+        name: "Lahore Office",
+        address: "269k-1, Wapda Town Lahore.",
+      },
+    ],
   },
   socialLinks: [],
 };

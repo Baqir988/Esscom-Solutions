@@ -19,7 +19,10 @@ const inquiryTypes = [
 export function ContactContent({ contact = siteConfig.contact }: { contact?: SiteContact }) {
   const actions = contactActions({ kind: "general" }, contact);
   const available = actions.length > 0;
-  const directions = contact.address?.trim() ? directionsHref(contact.mapsUrl) : undefined;
+  const offices = contact.offices?.filter((office) => office.name.trim() && office.address.trim()) ?? [];
+  const locations = offices.length ? offices : contact.address?.trim()
+    ? [{ name: "Office location", address: contact.address, mapsUrl: contact.mapsUrl }]
+    : [];
   const methods = [
     { id: "phone", title: "Phone", value: contact.phone, icon: Phone, action: actions.find((item) => item.id === "phone") },
     { id: "whatsapp", title: "WhatsApp", value: contact.whatsapp, icon: MessageCircle, action: actions.find((item) => item.id === "whatsapp") },
@@ -54,12 +57,18 @@ export function ContactContent({ contact = siteConfig.contact }: { contact?: Sit
                 : <span className="contact-pending">Not yet available</span>}
             </article>
           ))}
-          <article className="contact-card">
+          {locations.length ? locations.map((office) => {
+            const directions = directionsHref(office.mapsUrl ?? undefined);
+            return <article className="contact-card" key={office.name}>
+              <MapPin size={25} aria-hidden="true" /><h3>{office.name}</h3>
+              <address className="contact-value">{office.address}</address>
+              {directions && <a className="text-link" href={directions} target="_blank" rel="noopener noreferrer">Directions<span className="sr-only"> (opens Google Maps in a new tab)</span><ArrowUpRight size={17} aria-hidden="true" /></a>}
+            </article>;
+          }) : <article className="contact-card">
             <MapPin size={25} aria-hidden="true" /><h3>Office location</h3>
-            {contact.address?.trim() ? <address className="contact-value">{contact.address}</address> : <p className="contact-value">Address awaiting confirmation</p>}
-            {directions ? <a className="text-link" href={directions} target="_blank" rel="noopener noreferrer">Directions<span className="sr-only"> (opens Google Maps in a new tab)</span><ArrowUpRight size={17} aria-hidden="true" /></a>
-              : <span className="contact-pending">{contact.address?.trim() ? "Map link not yet available" : "Not yet available"}</span>}
-          </article>
+            <p className="contact-value">Address awaiting confirmation</p>
+            <span className="contact-pending">Not yet available</span>
+          </article>}
         </div>
       </SectionWrapper>
       <SectionWrapper aria-labelledby="business-inquiries-heading">
