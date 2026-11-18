@@ -307,7 +307,7 @@ test("Next route matcher discovers detail templates only when their extension is
   assert(enabled.isAppRouterPage("/products/[slug]/page.product.tsx"));
   assert(enabled.isAppRouterPage("/projects/[slug]/page.project.tsx"));
 });
-test("product detail template renders real sections and omits unsupported specifications and quote links", () => {
+test("product detail template renders real sections and omits unsupported specifications while offering the verified inquiry route", () => {
   const html = renderToStaticMarkup(
     createElement(ProductDetail, {
       product: selectPublishedProducts([product])[0],
@@ -316,7 +316,7 @@ test("product detail template renders real sections and omits unsupported specif
   assert(html.includes("PRODUCT OVERVIEW"));
   assert(html.includes("Verified test feature"));
   assert(!html.includes("specification-table"));
-  assert(!html.includes("mailto:"));
+  assert(html.includes("mailto:Technoworld.int@gmail.com"));
   assert(!html.includes("Unverified"));
   assert(!html.includes("Private"));
   const withSpecs = renderToStaticMarkup(

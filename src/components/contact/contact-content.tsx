@@ -46,8 +46,11 @@ export function ContactContent({ contact = siteConfig.contact }: { contact?: Sit
           {methods.map(({ id, title, value, icon: Icon, action }) => (
             <article className="contact-card" key={id}>
               <Icon size={25} aria-hidden="true" /><h3>{title}</h3>
-              <p className="contact-value">{action ? value : "Details awaiting confirmation"}</p>
-              {action ? <a className="text-link" href={action.href}>{action.label}<ArrowUpRight size={17} aria-hidden="true" /></a>
+              <p className="contact-value">{action ? id === "phone"
+                ? <a href={action.href} aria-label={`Call ESSCOM at ${contact.phoneDisplay ?? value}`}>{contact.phoneDisplay ?? value}</a>
+                : id === "whatsapp" ? contact.phoneDisplay ?? value : value
+                : "Details awaiting confirmation"}</p>
+              {action ? id !== "phone" && <a className="text-link" href={action.href}>{action.label}<ArrowUpRight size={17} aria-hidden="true" /></a>
                 : <span className="contact-pending">Not yet available</span>}
             </article>
           ))}

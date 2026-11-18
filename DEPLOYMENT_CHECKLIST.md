@@ -54,11 +54,12 @@ No plan purchase, billing changes, custom domain purchase, or protection bypass 
 - [ ] Canonicals point to the real preview; noindex retained; preview sitemap has no indexable URLs.
 - [ ] Compression, immutable asset caching, and configured security headers verified on Vercel responses.
 - [ ] Console, responsive layouts, protected-preview performance, and physical Safari/Chrome devices reviewed.
-- [ ] Actual contact destinations tested only after ESSCOM approval; no test messages sent without authorization.
+- [x] Contact URLs are validated locally; no calls, emails, or WhatsApp messages were sent during testing.
 
 ## Business launch blockers
 
-- [ ] Approved ESSCOM phone, WhatsApp, business email, address, Maps link, and socials.
+- [x] Official ESSCOM phone/WhatsApp and business email supplied and configured site-wide.
+- [ ] Approved ESSCOM office address, Maps link, and official social profiles.
 - [ ] Reviewed Privacy Policy and final company narrative/mission/vision.
 - [ ] Approved logo and rights/attribution for all future product/project/client/partner records and images.
 - [ ] Company approval for public launch and indexing.

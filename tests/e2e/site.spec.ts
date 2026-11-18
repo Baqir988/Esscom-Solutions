@@ -129,7 +129,7 @@ test("catalog search, combined filters, sort, counts, reset, and detail links", 
   await expect(page).toHaveURL(/\/products\/[^/]+\/$/);
 });
 
-test("FAQs, pending contact and portfolio states, and custom 404s", async ({ page }) => {
+test("FAQs, verified contact and portfolio states, and custom 404s", async ({ page }) => {
   for (const route of ["/contact/", ...routes.filter((path) => path.startsWith("/solutions/" ) && path !== "/solutions/")]) {
     await page.goto(route);
     const faq = page.locator("details").first();
@@ -140,7 +140,10 @@ test("FAQs, pending contact and portfolio states, and custom 404s", async ({ pag
     await expect(faq).not.toHaveAttribute("open");
   }
   await page.goto("/contact/");
-  await expect(page.locator('a[href^="mailto:"], a[href^="tel:"], a[href^="https://wa.me/"]')).toHaveCount(0);
+  await expect(page.locator('a[href^="mailto:Technoworld.int@gmail.com"]')).toHaveCount(3);
+  await expect(page.locator('a[href="tel:+923218505044"]')).toHaveCount(3);
+  await expect(page.locator('a[href^="https://wa.me/923218505044?text="]')).toHaveCount(3);
+  await expect(page.getByText("03218505044").first()).toBeVisible();
   await page.goto("/projects/");
   await expect(page.getByText("PROJECT PUBLICATION PENDING")).toBeVisible();
   await expect(page.locator("#project-solution")).toHaveCount(0);

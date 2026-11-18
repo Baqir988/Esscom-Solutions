@@ -3,8 +3,16 @@ export const siteConfig: SiteConfig = {
   name: "ESSCOM",
   description:
     "ESSCOM company profile and equipment references, with division attribution and current availability identified separately.",
-  // Company-approved ESSCOM details only. Phone numbers must include country codes.
-  contact: { email: null, phone: null, whatsapp: null, address: null, mapsUrl: null },
+  // Official ESSCOM contact details supplied by the company representative.
+  // Keep dialable numbers international; phoneDisplay preserves the supplied local format.
+  contact: {
+    email: "Technoworld.int@gmail.com",
+    phone: "+923218505044",
+    phoneDisplay: "03218505044",
+    whatsapp: "+923218505044",
+    address: null,
+    mapsUrl: null,
+  },
   socialLinks: [],
 };
 export const navigation: NavigationItem[] = [

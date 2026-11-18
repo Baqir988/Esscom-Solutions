@@ -5,6 +5,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { contactActions, directionsHref, emailHref, inquiryMessage, normalizePhone, telephoneHref, whatsappHref } from "../src/lib/contact";
 import { pageMetadata } from "../src/lib/metadata";
 import { ContactContent } from "../src/components/contact/contact-content";
+import { siteConfig } from "../src/data/site";
 import type { SiteContact } from "../src/types/site";
 
 // Synthetic contact fixtures are never included in src or public output.
@@ -70,6 +71,20 @@ test("configured contact page renders working channels and safe map links", () =
   const addressOnly = renderToStaticMarkup(createElement(ContactContent, { contact: { ...pending, address: "Test office" } }));
   assert(addressOnly.includes("<address"));
   assert(!addressOnly.includes('href="https://www.google.com'));
+});
+test("official ESSCOM contact details produce correctly formatted phone, WhatsApp, and email links", () => {
+  const actions = contactActions();
+  assert.deepEqual(actions.map((action) => action.id), ["whatsapp", "email", "phone"]);
+  assert.equal(actions.find((action) => action.id === "phone")?.href, "tel:+923218505044");
+  const whatsapp = new URL(actions.find((action) => action.id === "whatsapp")!.href);
+  assert.equal(whatsapp.origin + whatsapp.pathname, "https://wa.me/923218505044");
+  assert.equal(actions.find((action) => action.id === "email")?.href.split("?")[0], "mailto:Technoworld.int@gmail.com");
+  const html = renderToStaticMarkup(createElement(ContactContent));
+  assert(html.includes("03218505044"));
+  assert(html.includes("Technoworld.int@gmail.com"));
+  assert(html.includes("tel:+923218505044"));
+  assert(html.includes("https://wa.me/923218505044"));
+  assert.equal(siteConfig.contact.phone, "+923218505044");
 });
 test("page metadata avoids invented domains and supports future canonical URLs", () => {
   const metadata = pageMetadata("Products", "Equipment descriptions", "/products/", null);

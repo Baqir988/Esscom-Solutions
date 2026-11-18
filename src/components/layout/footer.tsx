@@ -51,7 +51,7 @@ export function Footer() {
             {actions.length === 0 && (
               <p>Our verified contact details will be available soon.</p>
             )}
-            {actions.map((action) => <a key={action.id} href={action.href}>{action.id === "email" ? siteConfig.contact.email : action.id === "phone" ? siteConfig.contact.phone : action.label}</a>)}
+            {actions.map((action) => <a key={action.id} href={action.href}>{action.id === "email" ? siteConfig.contact.email : action.id === "phone" ? siteConfig.contact.phoneDisplay ?? siteConfig.contact.phone : action.label}</a>)}
             {siteConfig.contact.address && (
               <address>{siteConfig.contact.address}</address>
             )}
