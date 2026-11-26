@@ -2,7 +2,7 @@ import type { EquipmentVisual } from "./solution";
 
 export type VerificationStatus = "approved" | "pending" | "historical-reference" | "profile-reference";
 export interface Publication { published: boolean; verificationStatus: VerificationStatus; sourceReference?: string; }
-export interface MediaAsset { id?: string; sourceAssetId?: string; src: string; alt: string; width: number; height: number; approved: boolean; kind: "photograph" | "illustration" | "logo"; sources?: { src: string; width: number; height: number }[]; sourceReference?: string; caption?: string; websitePlacement?: string; }
+export interface MediaAsset { id?: string; sourceAssetId?: string; src: string; alt: string; width: number; height: number; approved: boolean; kind: "photograph" | "illustration" | "logo" | "brochure-image"; sources?: { src: string; width: number; height: number }[]; sourceReference?: string; caption?: string; websitePlacement?: string; }
 export interface Product extends Publication {
  id: string; slug: string; name: string; categoryId: string; description: string; overview: string; model?: string; keywords: string[]; images: MediaAsset[];
  features: { text: string; verified: boolean }[]; specifications: { label: string; value: string; verified: boolean }[]; applications: string[]; relatedProductIds: string[];

@@ -48,11 +48,21 @@ test("unapproved media cannot enter the registry selector or image output", () =
   } finally {delete approvedMedia["test-unapproved"];}
 });
 
-test("unapproved corporate identity, client and project media remain out of shared approved-media registry", () => {
-  assert.equal(Object.keys(approvedMedia).length, 0);
+test("client-supplied category brochure images are approved without approving brand, client, or project records", () => {
+  assert.deepEqual(Object.keys(approvedMedia).sort(), [
+    "brochure-access-control",
+    "brochure-biometric",
+    "brochure-digital-signage",
+    "brochure-queue",
+  ]);
+  for (const image of Object.values(approvedMedia)) {
+    assert.equal(image.kind, "brochure-image");
+    assert.equal(image.approved, true);
+    assert.match(image.caption ?? "", /availability|attribution/i);
+  }
   assert.deepEqual(publishedSolutions.map((item) => item.slug), ["queue-management"]);
-  assert.equal(solutionMedia("queue-management"), undefined);
-  assert.equal(equipmentMedia("queue-displays"), undefined);
-  assert.equal(Object.keys(mediaPlacements.solutions).length, 0);
-  assert.equal(Object.keys(mediaPlacements.equipment).length, 0);
+  assert.equal(solutionMedia("queue-management")?.id, "brochure-queue");
+  assert.equal(equipmentMedia("electric-lock")?.id, "brochure-access-control");
+  assert.equal(Object.keys(mediaPlacements.solutions).length, 3);
+  assert.equal(Object.keys(mediaPlacements.equipment).length, 2);
 });

@@ -7,7 +7,7 @@ import {approvedMedia,mediaPlacements} from '../src/data/media.ts';
 import {publishedProducts} from '../src/data/products.ts';
 const manifest=JSON.parse(await fs.readFile('src/data/media-manifest.json','utf8'));
 const ids=new Set();const canonical=new Map();const checked=new Set();
-const approvedSourceIds=new Set(Object.values(approvedMedia).map(a=>a.sourceAssetId));
+const approvedSourceIds=new Set(Object.values(approvedMedia).flatMap(a=>a.sourceAssetId?[a.sourceAssetId]:[]));
 const catalogPhotoIds=new Set(publishedProducts.flatMap(p=>p.images.map(i=>i.sourceAssetId)));
 for(const a of manifest.assets){
   assert(!ids.has(a.id),`Duplicate ID ${a.id}`);ids.add(a.id);

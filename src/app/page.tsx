@@ -5,7 +5,7 @@ import { Container } from "@/components/ui/container";
 import { PrimaryButton, SecondaryButton } from "@/components/ui/buttons";
 import { SectionWrapper } from "@/components/ui/section-wrapper";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { SystemIllustration } from "@/components/ui/system-illustration";
+import { PortfolioVisual } from "@/components/sections/portfolio-visual";
 import { ConnectedSystems } from "@/components/ui/connected-systems";
 import { ContactCTA } from "@/components/ui/contact-cta";
 import { ProductCategoryDirectory } from "@/components/catalog/category-directory";
@@ -33,7 +33,7 @@ export default function Home() {
                 <span>better operations.</span>
               </h1>
               <p className="hero-description">
-                The company profile documents equipment across security, workplace, and customer-service categories. It specifically identifies an ESS-Queue Management System with ESSCom Solutions.
+                Explore profile-documented equipment across service flow, access, surveillance, display, retail, and workplace categories. The catalog keeps ESSCOM-specific references separate from group-level material.
               </p>
               <div className="hero-actions">
                 <PrimaryButton href="/products/">
@@ -45,10 +45,10 @@ export default function Home() {
               </div>
               <div className="hero-footnote">
                 <span className="small-rule" />
-                Queue management <span aria-hidden="true">/</span> Attendance <span aria-hidden="true">/</span> Security <span aria-hidden="true">/</span> Retail
+                Queue management <span aria-hidden="true">/</span> Attendance <span aria-hidden="true">/</span> Security <span aria-hidden="true">/</span> Digital signage
               </div>
             </div>
-            <SystemIllustration />
+            <PortfolioVisual />
           </div>
           <div className="hero-bottom">
             <span>

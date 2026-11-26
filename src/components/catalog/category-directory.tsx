@@ -4,12 +4,14 @@ import { productCategories } from "@/data/product-categories";
 import { catalogItems } from "@/data/products";
 import { ApprovedImage } from "@/components/ui/approved-image";
 import { EquipmentIllustration } from "@/components/ui/equipment-illustration";
+import { categoryMedia, getApprovedMedia } from "@/data/media";
 
 export function ProductCategoryDirectory({ limit }: { limit?: number }) {
   const available = productCategories.flatMap((category) => {
     const items = catalogItems.filter((item) => item.categoryId === category.id);
     if (!items.length) return [];
-    return [{ category, items, image: items.find((item) => item.image?.approved)?.image }];
+    const suppliedImage = getApprovedMedia(categoryMedia[category.id]);
+    return [{ category, items, image: suppliedImage ?? items.find((item) => item.image?.approved)?.image }];
   });
   const visible = limit ? available.slice(0, limit) : available;
   return <div className="category-directory">{visible.map(({ category, items, image }, index) => <Link className="category-tile" href={`/products/category/${category.id}/`} key={category.id}>
