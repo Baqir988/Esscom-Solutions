@@ -3,7 +3,7 @@ import { catalogItems, publishedProducts } from "@/data/products";
 import { PageHero } from "@/components/ui/page-hero";
 import { SectionWrapper } from "@/components/ui/section-wrapper";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { EquipmentIllustration } from "@/components/ui/equipment-illustration";
+import { CatalogHeroVisual } from "@/components/catalog/catalog-hero-visual";
 import { PrimaryButton } from "@/components/ui/buttons";
 import { ContactCTA } from "@/components/ui/contact-cta";
 import { ProductCatalog } from "@/components/catalog/product-catalog";
@@ -21,15 +21,7 @@ export default function ProductsPage() {
           { label: "Home", href: "/" },
           { label: "Products", href: "/products/" },
         ]}
-        visual={
-          <figure className="solution-hero-art">
-            <EquipmentIllustration
-              variant="biometric"
-              label="Attendance equipment concept"
-            />
-            <figcaption>Equipment category · Concept illustration</figcaption>
-          </figure>
-        }
+        visual={<CatalogHeroVisual />}
         actions={
           <PrimaryButton href="#equipment-catalog">
             Browse the catalog

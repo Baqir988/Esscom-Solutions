@@ -3,7 +3,7 @@ import { Target, Telescope } from "lucide-react";
 import { companyIntroduction, proposedDirection } from "@/data/company";
 import { publishedSolutions } from "@/data/solutions";
 import { PageHero } from "@/components/ui/page-hero";
-import { ConnectedSystems } from "@/components/ui/connected-systems";
+import { AboutHeroVisual } from "@/components/sections/about-hero-visual";
 import { SectionWrapper } from "@/components/ui/section-wrapper";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { PrimaryButton } from "@/components/ui/buttons";
@@ -24,7 +24,7 @@ export default function AboutPage() {
           { label: "Home", href: "/" },
           { label: "About Us", href: "/about/" },
         ]}
-        visual={<ConnectedSystems />}
+        visual={<AboutHeroVisual />}
         actions={
           <PrimaryButton href="/solutions/">
             Explore our solutions

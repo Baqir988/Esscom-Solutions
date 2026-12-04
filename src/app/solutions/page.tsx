@@ -9,6 +9,10 @@ import { ContactCTA } from "@/components/ui/contact-cta";
 import { ConnectedSystems } from "@/components/ui/connected-systems";
 import { SolutionGrid } from "@/components/solutions/solution-card";
 import { IndustrySection } from "@/components/sections/industry-section";
+import { ApprovedImage } from "@/components/ui/approved-image";
+import { solutionMedia } from "@/data/media";
+
+const queueImage = solutionMedia("queue-management");
 
 export const metadata = pageMetadata("Queue Management Solution", "Review the queue-management system specifically identified in the supplied profile.", "/solutions/");
 export default function SolutionsPage() {
@@ -22,7 +26,18 @@ export default function SolutionsPage() {
           { label: "Home", href: "/" },
           { label: "Solutions", href: "/solutions/" },
         ]}
-        visual={<ConnectedSystems />}
+        visual={queueImage ? (
+          <figure className="solution-hero-art">
+            <ApprovedImage
+              image={queueImage}
+              label="ESS-Queue Management System"
+              visual="queue"
+              sizes="(max-width: 699px) 100vw, 42vw"
+              priority
+            />
+            <figcaption>{queueImage.caption}</figcaption>
+          </figure>
+        ) : <ConnectedSystems />}
         actions={
           <PrimaryButton href="#solution-categories">
             Explore the categories

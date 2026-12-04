@@ -25,21 +25,25 @@ export function ProductDetail({ product }: { product: Product }) {
           { label: category.shortTitle, href: `/products/category/${category.id}/` },
           { label: product.name, href: productHref(product.slug) },
         ]}
+        visual={
+          <div className="page-hero-gallery">
+            <MediaGallery
+              key={product.id}
+              title={product.name}
+              images={product.images}
+              visual={category.visual}
+            />
+          </div>
+        }
       />
       <SectionWrapper className="section-white">
         <p className="context-note"><strong>{product.divisionLabel} · profile reference</strong><br />{category.catalogNote} Source pages: {product.sourcePages.join(", ")}.</p>
         <div className="split-layout product-overview">
-          <MediaGallery
-            key={product.id}
-            title={product.name}
-            images={product.images}
-            visual={category.visual}
+          <SectionHeading
+            eyebrow="PRODUCT OVERVIEW"
+            title="Understand the equipment."
           />
           <div className="editorial-copy">
-            <SectionHeading
-              eyebrow="PRODUCT OVERVIEW"
-              title="Understand the equipment."
-            />
             <p>{product.overview}</p>
             {product.model && (
               <p>
