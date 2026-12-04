@@ -34,11 +34,4 @@ export const navigation: NavigationItem[] = [
   { label: "Clients & Partners", href: "/clients-partners/" },
   { label: "Contact Us", href: "/contact/" },
 ];
-export const stagingPages = [
-  {
-    slug: "privacy",
-    title: "Privacy Policy",
-    description:
-      "The privacy policy is awaiting review. This preview has no contact form, analytics, or account registration.",
-  },
-] as const;
+export const stagingPages: { slug: string; title: string; description: string }[] = [];

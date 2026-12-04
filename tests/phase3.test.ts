@@ -127,13 +127,14 @@ test("all sorting modes are deterministic and do not mutate source", () => {
   assert.equal(sample[0].id, "test-a");
   assert.equal(catalogCategories([item, item]).length, 1);
 });
-test("profile-based product catalog has unique items across nonempty categories and valid detail routes", () => {
+test("profile-based product catalog publishes only pictured items and retains every category route", () => {
   assert(catalogItems.length > 0);
   assert.equal(new Set(catalogItems.map((i) => i.id)).size, catalogItems.length);
-  assert.equal(publishedProducts.length, 113);
+  assert.equal(products.length, 113);
+  assert.equal(publishedProducts.length, 63);
   assert.equal(productCountByCategory.length, 13);
-  assert(productCountByCategory.every((entry) => entry.count > 0));
-  assert.equal(catalogCategories(catalogItems).length, 13);
+  assert(productCountByCategory.every((entry) => entry.category.id === "cnc-fabrication" ? entry.count === 0 : entry.count > 0));
+  assert.equal(catalogCategories(catalogItems).length, 12);
   for (const entry of catalogItems) {
     assert.equal(entry.kind, "product");
     assert(entry.href.startsWith("/products/"));
@@ -158,6 +159,14 @@ const product: Product = {
       height: 300,
       kind: "photograph",
       approved: false,
+    },
+    {
+      src: "/test-approved.webp",
+      alt: "Test-only approved photograph",
+      width: 400,
+      height: 300,
+      kind: "photograph",
+      approved: true,
     },
   ],
   features: [
@@ -189,7 +198,7 @@ test("publication requires approval and valid category; unverified media/specs/f
     0,
   );
   const selected = selectPublishedProducts([product])[0];
-  assert.equal(selected.images.length, 0);
+  assert.equal(selected.images.length, 1);
   assert.equal(selected.specifications.length, 0);
   assert.deepEqual(
     selected.features.map((f) => f.text),

@@ -33,7 +33,7 @@ for(const a of manifest.assets){
 }
 const catalogImagePaths=new Set();
 for(const product of publishedProducts) for(const image of product.images){
-  assert(image.approved&&image.sourceAssetId&&image.alt.includes("representative category image"), 'Catalog source photograph must be identified as representative');
+  assert(image.approved&&image.sourceAssetId&&image.alt.trim()&&image.caption?.includes("representative category image"), 'Catalog source photograph must have a descriptive alt and representative-image caption');
   assert(image.src.startsWith('/images/profile-catalog/'));
   const source=manifest.assets.find(a=>a.id===image.sourceAssetId);assert(source, 'Catalog photo must map to a DOCX media record');
   for(const variant of image.sources??[]){assert(variant.src.startsWith('/images/profile-catalog/'));const file=path.join('public',variant.src);await fs.access(file);const meta=await sharp(file).metadata();assert.equal(meta.format,'webp');assert.equal(meta.width,variant.width);assert.equal(meta.height,variant.height);assert(meta.width<=source.width&&meta.height<=source.height);catalogImagePaths.add(variant.src);}
@@ -61,6 +61,6 @@ for(const file of outputFiles){
 assert.equal(manifest.statistics.extracted,manifest.assets.length);
 assert.equal(manifest.statistics.unique,canonical.size);
 assert.equal(approvedSourceIds.size,0);
-assert.equal(catalogPhotoIds.size,45);
+assert.equal(catalogPhotoIds.size,42);
 assert(catalogImagePaths.size>0);
 console.log(`PASS: ${ids.size} originals hash-verified, ${canonical.size} unique, ${checked.size} private derivatives checked; ${catalogPhotoIds.size} profile photographs published as category references (${catalogImagePaths.size} WebP variants validated); remaining profile assets are unpublished; no private archive export leaks.`);
