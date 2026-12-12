@@ -8,15 +8,15 @@ import { PrimaryButton } from "@/components/ui/buttons";
 import { ContactCTA } from "@/components/ui/contact-cta";
 import { ProductCatalog } from "@/components/catalog/product-catalog";
 import { ProductCategoryDirectory } from "@/components/catalog/category-directory";
-export const metadata = pageMetadata("Products & Equipment", "Browse products and equipment categories found in the supplied Techno World International profile. Division ownership and current availability are labeled for each reference.", "/products/");
+export const metadata = pageMetadata("Business Technology Products & Equipment | ESSCOM Pakistan", "Explore queue management equipment and business technology categories for attendance, access control, CCTV surveillance, POS and digital signage.", "/products/");
 export default function ProductsPage() {
   const hasProducts = publishedProducts.length > 0;
   return (
     <>
       <PageHero
         eyebrow="PRODUCTS & EQUIPMENT"
-        title="Explore our technology & equipment."
-        description="Browse equipment, systems, and services documented across the company profile, with division attribution shown wherever the source identifies it."
+        title="Explore Business Technology & Equipment"
+        description="Browse equipment categories for customer flow, attendance, access, surveillance, retail and workplace operations. Contact ESSCOM to discuss your requirements."
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Products", href: "/products/" },
@@ -29,22 +29,22 @@ export default function ProductsPage() {
         }
       />
       <SectionWrapper id="equipment-catalog" className="section-white">
-        <div className="catalog-category-intro"><SectionHeading eyebrow="BROWSE BY CATEGORY" title="Start with the equipment area." description="Every category opens a dedicated view of all catalog references assigned to it. No category is limited to featured items." /></div>
+        <div className="catalog-category-intro"><SectionHeading eyebrow="BROWSE BY CATEGORY" title="Start with the equipment area." description="Open a category to explore related equipment types and images. Contact ESSCOM to discuss suitability for your requirements." /></div>
         <ProductCategoryDirectory />
         <div className="section-top">
           <SectionHeading
             eyebrow={hasProducts ? "COMPLETE CATALOG" : "EQUIPMENT EXPLORER"}
             title={
               hasProducts
-                ? "Search across every product reference."
-                : "Browse the profile product references."
+                ? "Search across equipment categories."
+                : "Browse equipment and technology categories."
             }
-            description="Search across product names, models and keywords, or filter the profile references by category."
+            description="Search by name or keyword, or filter the equipment directory by category."
           />
           <p className="context-note">
             {hasProducts
-              ? "Profile-sourced category records. Current product ownership, models, availability, and pricing are not confirmed by this historical document."
-              : "This historical profile catalog is not a confirmation of current ESSCOM stock or services. Every record identifies its source and division attribution status."}
+              ? "Explore equipment types and images, then contact ESSCOM to discuss your requirements."
+              : "Explore equipment categories for customer flow, security, attendance, retail and workplace operations."}
           </p>
         </div>
         <ProductCatalog items={catalogItems} />
@@ -62,9 +62,8 @@ export default function ProductsPage() {
               category can fit into an organization’s workflow.
             </p>
             <p>
-              Current specifications, compatibility, and supply details should
-              be confirmed against the agreed requirement. This catalog is an
-              information resource; it does not offer online purchasing.
+              Contact ESSCOM to discuss current specifications, compatibility,
+              and supply for the equipment that fits your requirements.
             </p>
           </div>
         </div>

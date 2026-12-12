@@ -9,7 +9,7 @@ import { ContactCTA } from "@/components/ui/contact-cta";
 import { IndustrySection } from "@/components/sections/industry-section";
 import { RelationshipGrid } from "@/components/sections/relationship-grid";
 import { ProjectPreview } from "@/components/sections/project-preview";
-export const metadata = pageMetadata("Clients, Industries & Technology Partners", "Explore relevant industry applications and ESSCOM’s client and technology-partner publication area. Names and logos are shared only with verified attribution and approval.", "/clients-partners/");
+export const metadata = pageMetadata("Clients & Technology Partners | ESSCOM Pakistan", "Contact ESSCOM to discuss a technology project, client inquiry or potential business partnership in Islamabad, Lahore and Pakistan.", "/clients-partners/");
 export default function ClientsPartnersPage() {
   return (
     <>
@@ -28,7 +28,7 @@ export default function ClientsPartnersPage() {
           <SectionHeading
             eyebrow="OUR CLIENTS"
             title="References built on clear attribution."
-            description="Client names and logos are published only when the relationship and permission to share them have been confirmed."
+            description="Contact ESSCOM to discuss your organization’s needs and project requirements."
           />
         </div>
         {publishedClients.length ? (
@@ -37,11 +37,9 @@ export default function ClientsPartnersPage() {
           <div className="relationship-pending">
             <Building2 size={30} aria-hidden="true" />
             <div>
-              <h3>Client references awaiting approval.</h3>
+              <h3>Discuss a project with ESSCOM.</h3>
               <p>
-                There are no approved ESSCOM client names or logos to display
-                yet. The industry examples above illustrate potential
-                applications of the solutions.
+                Share the application, organization and technology requirements you would like to discuss.
               </p>
             </div>
           </div>
@@ -52,7 +50,7 @@ export default function ClientsPartnersPage() {
           <SectionHeading
             eyebrow="TECHNOLOGY PARTNERS"
             title="Relationships with a defined role."
-            description="Technology partnerships are distinguished from product manufacturers and historical profile references."
+            description="Get in touch to discuss a technology partnership or business collaboration."
           />
         </div>
         {publishedPartners.length ? (
@@ -61,11 +59,9 @@ export default function ClientsPartnersPage() {
           <div className="relationship-pending">
             <Network size={30} aria-hidden="true" />
             <div>
-              <h3>Partner details awaiting confirmation.</h3>
+              <h3>Explore a business partnership.</h3>
               <p>
-                Current ESSCOM partnerships and logo permissions are being
-                verified. No exclusive, certified, or authorized relationship is
-                claimed in this preview.
+                Contact ESSCOM to introduce your organization and the partnership you have in mind.
               </p>
             </div>
           </div>

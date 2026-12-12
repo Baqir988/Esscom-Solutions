@@ -58,7 +58,8 @@ test("client-supplied category brochure images are approved without approving br
   for (const image of Object.values(approvedMedia)) {
     assert.equal(image.kind, "brochure-image");
     assert.equal(image.approved, true);
-    assert.match(image.caption ?? "", /availability|attribution/i);
+    assert.ok(image.caption, "public image captions should describe the pictured equipment");
+    assert.doesNotMatch(image.caption ?? "", /availability|attribution|profile reference/i);
   }
   assert.deepEqual(publishedSolutions.map((item) => item.slug), ["queue-management"]);
   assert.equal(solutionMedia("queue-management")?.id, "brochure-queue");

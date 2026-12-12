@@ -31,7 +31,7 @@ export function MediaGallery({
         <figcaption aria-live="polite">
           {current
             ? `${current.alt}${approved.length > 1 ? ` · ${selected + 1} of ${approved.length}` : ""}`
-            : "Category illustration · Product imagery awaiting approval"}
+            : "Equipment image unavailable"}
         </figcaption>
       </figure>
       {approved.length > 1 && (

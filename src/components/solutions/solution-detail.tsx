@@ -38,7 +38,7 @@ export function SolutionDetail({ solution }: { solution: Solution }) {
               variant={solution.visual}
               label={solution.title}
             />}
-            <figcaption>{heroImage ? heroImage.caption ?? "Representative equipment · Model availability requires confirmation" : "Concept illustration · Equipment category"}</figcaption>
+            <figcaption>{heroImage ? heroImage.caption ?? "Explore this equipment category" : "Queue management system illustration"}</figcaption>
           </figure>
         }
         actions={
@@ -88,10 +88,7 @@ export function SolutionDetail({ solution }: { solution: Solution }) {
             title="Understand the equipment options."
             description="Category-level information to support a more useful selection conversation."
           />
-          <p className="context-note">
-            Equipment examples are representative. Models, specifications, and availability
-            require confirmation.
-          </p>
+          <p className="context-note">Contact ESSCOM to discuss equipment requirements and system configuration.</p>
         </div>
         <div className="equipment-grid detail-equipment">
           {solution.equipment.map((item) => (
@@ -120,9 +117,6 @@ export function SolutionDetail({ solution }: { solution: Solution }) {
             title="Where it can make sense."
             description="Consider these examples in relation to your own operating environment."
           />
-          <p className="context-note">
-            Potential uses, not confirmed ESSCOM client installations.
-          </p>
         </div>
         <div className="use-case-grid">
           {solution.applications.map((item) => (
@@ -177,7 +171,7 @@ export function SolutionDetail({ solution }: { solution: Solution }) {
             <SectionHeading
               eyebrow="RELATED SOLUTIONS"
               title="Think beyond a single system."
-              description="Explore complementary categories for the same environment. Compatibility should always be confirmed."
+              description="Explore other technology categories for the same operating environment."
             />
           </div>
           <SolutionGrid solutions={related} />
@@ -201,7 +195,7 @@ export function SolutionDetail({ solution }: { solution: Solution }) {
             description={
               products.length
                 ? "Published equipment in this solution category."
-                : "Browse the equipment-category catalog. Model details and current availability await confirmation."
+                : "Browse equipment categories that may fit your operating requirements."
             }
           />
           <SecondaryButton href="/products/" arrow>

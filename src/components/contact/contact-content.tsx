@@ -31,19 +31,19 @@ export function ContactContent({ contact = siteConfig.contact }: { contact?: Sit
   const channelNames = actions.map((item) => ({ phone: "phone", whatsapp: "WhatsApp", email: "email" })[item.id]).join(", ");
   const channelAnswer = available
     ? `Use the verified ${channelNames} details shown on this page. Include the solution or equipment name and a short description of your requirements.`
-    : "ESSCOM's direct contact details are awaiting confirmation. Inquiries cannot currently be sent through this website. You can explore the solution pages and note the requirements you would like to discuss.";
+    : "Contact options are not currently listed. You can explore the solution pages to plan your inquiry.";
   return (
     <>
       <PageHero
         eyebrow="CONTACT ESSCOM"
         title="Let's Discuss Your Technology Requirements"
-        description="Connect with ESSCOM to discuss security, automation, and technology solutions for your organization."
+        description="Contact ESSCOM about queue management technology and business equipment. Find our offices in Islamabad and Lahore."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Contact Us", href: "/contact/" }]}
       />
       <SectionWrapper className="section-white" aria-labelledby="contact-methods-heading">
         <div className="section-top">
           <SectionHeading id="contact-methods-heading" eyebrow="START A CONVERSATION" title="Connect with the right information."
-            description={available ? "Choose a verified contact channel below to begin your inquiry." : "Direct contact channels are being confirmed. This preview does not yet accept business inquiries."} />
+            description={available ? "Choose a verified contact channel below to begin your inquiry." : "Explore ESSCOM solutions while reviewing the contact options on this page."} />
         </div>
         <div className="contact-grid">
           {methods.map(({ id, title, value, icon: Icon, action }) => (
@@ -52,9 +52,9 @@ export function ContactContent({ contact = siteConfig.contact }: { contact?: Sit
               <p className="contact-value">{action ? id === "phone"
                 ? <a href={action.href} aria-label={`Call ESSCOM at ${contact.phoneDisplay ?? value}`}>{contact.phoneDisplay ?? value}</a>
                 : id === "whatsapp" ? contact.phoneDisplay ?? value : value
-                : "Details awaiting confirmation"}</p>
+                : "Not listed"}</p>
               {action ? id !== "phone" && <a className="text-link" href={action.href}>{action.label}<ArrowUpRight size={17} aria-hidden="true" /></a>
-                : <span className="contact-pending">Not yet available</span>}
+                : <span className="contact-pending"></span>}
             </article>
           ))}
           {locations.length ? locations.map((office) => {
@@ -66,8 +66,8 @@ export function ContactContent({ contact = siteConfig.contact }: { contact?: Sit
             </article>;
           }) : <article className="contact-card">
             <MapPin size={25} aria-hidden="true" /><h3>Office location</h3>
-            <p className="contact-value">Address awaiting confirmation</p>
-            <span className="contact-pending">Not yet available</span>
+            <p className="contact-value">Office address not listed</p>
+            <span className="contact-pending"></span>
           </article>}
         </div>
       </SectionWrapper>
@@ -83,15 +83,15 @@ export function ContactContent({ contact = siteConfig.contact }: { contact?: Sit
           <SectionHeading id="contact-faq-heading" eyebrow="HELPFUL INFORMATION" title="Before you get in touch." description="A few practical starting points for your inquiry." />
           <FAQList items={[
             { question: "How can I request information about a solution?", answer: channelAnswer },
-            { question: "Can I discuss requirements for an organizational project?", answer: available ? `Use the ${channelNames} contact options above and describe the intended application, organization type, and project requirements. Any scope or service arrangements must be confirmed directly.` : "Organizational project requirements are a relevant inquiry topic. Direct contact channels are not yet available in this preview; the solution pages can help you identify the categories involved." },
-            { question: "How do I inquire about product specifications?", answer: available ? "Include the equipment category or published product name in your inquiry using a contact option above. Exact specifications and compatibility need to be confirmed for the selected model." : "Browse the equipment categories and related solution pages. Model specifications and a direct inquiry channel are awaiting confirmation; this preview does not confirm model availability." },
-            { question: "How can I contact the appropriate ESSCOM representative?", answer: available ? `Begin through the verified ${channelNames} channels listed above and explain the purpose of your inquiry. No individual representatives or support commitments are published here.` : "No individual representatives or verified business contact details are currently published. The contact options will be added here once confirmed by ESSCOM." },
+            { question: "Can I discuss requirements for an organizational project?", answer: available ? `Use the ${channelNames} contact options above and describe the intended application, organization type, and project requirements. Any scope or service arrangements must be confirmed directly.` : "Share organizational project requirements through an available ESSCOM contact channel." },
+            { question: "How do I inquire about product specifications?", answer: available ? "Include the equipment category or published product name in your inquiry using a contact option above. Exact specifications and compatibility need to be confirmed for the selected model." : "Identify the equipment category or published product name, then contact ESSCOM to confirm model specifications." },
+            { question: "How can I contact the appropriate ESSCOM representative?", answer: available ? `Begin through the verified ${channelNames} channels listed above and explain the purpose of your inquiry. No individual representatives or support commitments are published here.` : "Contact ESSCOM through one of the business contact options listed on this page." },
           ]} />
         </div>
       </SectionWrapper>
       <SectionWrapper className="section-navy contact-final">
         <div className="final-cta-inner">
-          <div><p className="eyebrow">YOUR NEXT STEP</p><h2>{available ? "Let's discuss the right solution for your organization." : "Explore the possibilities for your organization."}</h2><p>{available ? "Choose a contact option to share your requirements with ESSCOM." : "Browse the technology categories while direct business contact details are being confirmed."}</p></div>
+          <div><p className="eyebrow">YOUR NEXT STEP</p><h2>{available ? "Let's discuss the right solution for your organization." : "Explore the possibilities for your organization."}</h2><p>{available ? "Choose a contact option to share your requirements with ESSCOM." : "Choose a contact option to share your requirements with ESSCOM."}</p></div>
           <div className="cta-actions">{available ? <ContactActions contact={contact} /> : <PrimaryButton href="/solutions/">Explore our solutions</PrimaryButton>}</div>
         </div>
       </SectionWrapper>

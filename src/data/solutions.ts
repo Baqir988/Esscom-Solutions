@@ -274,13 +274,13 @@ export const solutions: Solution[] = [
     shortDescription:
       "Give service visits a clear sequence with ticket-based queues, counter displays, and an organized customer flow.",
     metaDescription:
-      "Explore ticket-based queue management, counter displays, customer flow, and applications in banking, healthcare, and public-service environments.",
+      "Explore queue management systems, ticketing and counter displays for service environments in Islamabad, Lahore and across Pakistan.",
     heroTitle: "Bring clarity to every step of the queue.",
     heroDescription:
       "A visible sequence from arrival to the service counter, built around the way your organization serves people.",
     overview: [
       "Queue management gives a service visit an understandable sequence: obtain a ticket, wait for the relevant number, and proceed to the indicated counter. A clear relationship between tickets, displays, and counter organization helps visitors understand the next step.",
-      "The supplied profile describes an ESS-Queue Management System and illustrates ticket numbers and counter displays. It references banking, healthcare, public agencies, utilities, and service organizations as application areas. These references support the category overview; they do not establish current system specifications or ESSCOM client relationships.",
+      "The ESS-Queue Management System brings ticketing and counter-display concepts together for a clear service sequence. Queue management can be applied in banks, healthcare reception areas, public agencies, utilities and other customer-facing services.",
     ],
     features: [
       {
@@ -375,12 +375,12 @@ export const solutions: Solution[] = [
       {
         question: "Which settings are suitable for queue management?",
         answer:
-          "The profile lists banks, healthcare, public agencies, utilities, and other service organizations. These are potential applications where visitors move through a waiting area to service counters, not a list of verified ESSCOM clients.",
+          "Queue management is useful in customer-facing environments where visitors move through a waiting area to service counters, including banks, healthcare reception areas, public agencies and utilities.",
       },
       {
         question: "Does the system include online booking, SMS, or analytics?",
         answer:
-          "Those features have not been verified in the supplied material and are not promised here. If they are required, they should be evaluated separately against the current system specifications.",
+          "Online booking, SMS and analytics are separate functions. Contact ESSCOM to discuss whether these features fit your requirements.",
       },
       {
         question: "Can a queue system guarantee shorter waiting times?",

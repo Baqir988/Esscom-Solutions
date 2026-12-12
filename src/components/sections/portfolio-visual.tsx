@@ -46,7 +46,7 @@ export function PortfolioVisual() {
         ))}
       </div>
       <figcaption>
-        Equipment pictured in the supplied brochures. Division ownership and current availability are confirmed separately.
+        Explore queue management, attendance, digital signage and access control equipment.
       </figcaption>
     </figure>
   );

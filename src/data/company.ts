@@ -1,20 +1,20 @@
 import type { ContentPoint } from "@/types/solution";
 
 export const companyIntroduction = [
-  "The supplied Techno World International profile identifies ESSCom Solutions as one of several separate divisions. It also lists ESSCom Engineering, Techno Solar, and Technovation; the profile does not establish that all group offerings belong to ESSCOM.",
-  "The profile specifically names an ESS-Queue Management System and shows a queue display marked “Powered by ESSCOM Solutions.” This is the clearest ESSCOM-specific solution evidence found in the source. Other product categories and corporate details require confirmation before publication.",
+  "ESSCOM focuses on queue management technology for organizations that serve customers at counters and service points. The ESS-Queue Management System is presented with ticketing and counter-display equipment to help make the service flow easier to follow.",
+  "From our offices in Islamabad and Lahore, ESSCOM welcomes inquiries about queue management and the technology categories featured on this website. Contact us to discuss your requirements and confirm the suitable equipment and scope.",
 ];
 export const capabilityHighlights = [
-  "ESS-Queue Management System reference",
-  "Ticket and counter display concepts",
-  "Customer-flow applications described in the profile",
+  "Queue ticketing and counter displays",
+  "Clearer customer flow at service points",
+  "Technology discussions shaped around operational needs",
 ];
 export const positioningThemes: ContentPoint[] = [
   { title: "Clarify the service flow", description: "Map how visitors arrive, receive a ticket, wait, and reach a service counter." },
   { title: "Consider display placement", description: "Review how ticket and counter information can be seen in the waiting area." },
-  { title: "Confirm the system scope", description: "Verify equipment, current availability, operating requirements, and responsibilities before describing a specific configuration." },
-  { title: "Keep evidence attached", description: "Separate ESSCOM-specific references from historical material belonging to other divisions." },
-  { title: "Treat applications as possibilities", description: "Use the profile’s referenced service environments as examples, not as a list of ESSCOM clients." },
+  { title: "Define the requirements", description: "Discuss the equipment, operating requirements, and responsibilities for the proposed configuration." },
+  { title: "Plan the service flow", description: "Consider ticket collection, waiting areas, counter positions, and the information visitors need." },
+  { title: "Choose a suitable scope", description: "Review the proposed components and confirm the selected system directly with ESSCOM." },
 ];
 export const approachSteps: ContentPoint[] = [
   { title: "Understand the service", description: "Identify how people enter the service area and what information helps them find the next step." },

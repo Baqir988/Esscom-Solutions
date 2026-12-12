@@ -3,18 +3,18 @@ export const industries = [
     id: "banking",
     icon: "bank",
     title: "Banking & Finance",
-    description: "The profile references queue systems in banking service environments; this is an application example, not a confirmed client relationship.",
+    description: "Queue management can help organize visitor flow and counter service in banking environments.",
   },
   {
     id: "healthcare",
     icon: "health",
     title: "Healthcare",
-    description: "The profile references queue management in healthcare settings; this is an application example, not a confirmed client relationship.",
+    description: "Ticketing and counter displays can support clearer visitor flow in healthcare service areas.",
   },
   {
     id: "government",
     icon: "public",
     title: "Government & Public Service",
-    description: "The profile references public agencies and service organizations as queue-system contexts; this is not a confirmed client relationship.",
+    description: "Queue systems can help public-facing agencies guide visitors through service counters.",
   },
 ] as const;

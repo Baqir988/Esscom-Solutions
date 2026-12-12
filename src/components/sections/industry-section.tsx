@@ -26,9 +26,6 @@ export function IndustrySection({
           title={title}
           description="Explore where these systems can be applied, from a reception desk to a complete workplace."
         />
-        <p className="context-note">
-          Potential applications, not a list of confirmed ESSCOM clients.
-        </p>
       </div>
       <div className="industry-grid">
         {industries.map((industry) => {

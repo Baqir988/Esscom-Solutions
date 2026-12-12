@@ -55,7 +55,7 @@ test("directions accept approved Google Maps hosts and reject misleading or unsa
 });
 test("contact pending state is useful without fake actions, forms, or locations", () => {
   const html = renderToStaticMarkup(createElement(ContactContent, { contact: pending }));
-  assert(html.includes("does not yet accept business inquiries"));
+  assert(html.includes("Contact options are not currently listed"));
   assert(/href="\/solutions\/?"/.test(html));
   assert.equal((html.match(/<details/g) ?? []).length, 4);
   assert.equal((html.match(/<h1/g) ?? []).length, 1);

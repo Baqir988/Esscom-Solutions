@@ -12,14 +12,14 @@ import { SolutionGrid } from "@/components/solutions/solution-card";
 import { IndustrySection } from "@/components/sections/industry-section";
 import { ApproachSection } from "@/components/sections/approach-section";
 
-export const metadata = pageMetadata("About ESSCOM", "Read the supplied profile context for ESSCom Solutions and its specifically identified queue-management system.", "/about/");
+export const metadata = pageMetadata("About ESSCOM | Queue Management Solutions in Pakistan", "Learn about ESSCOM and its queue management technology for customer-facing service environments. Contact our Islamabad or Lahore office to discuss your requirements.", "/about/");
 export default function AboutPage() {
   return (
     <>
       <PageHero
         eyebrow="ABOUT ESSCOM"
         title="About ESSCom Solutions."
-        description="Company information is being verified against the supplied multi-division profile."
+        description="ESSCOM provides queue management technology for organizations serving customers at counters and service points."
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "About Us", href: "/about/" },
@@ -34,8 +34,8 @@ export default function AboutPage() {
       <SectionWrapper className="section-white">
         <div className="split-layout overview-layout">
           <SectionHeading
-            eyebrow="PROFILE CONTEXT"
-            title="A distinct division in a wider company profile."
+            eyebrow="ABOUT ESSCOM"
+            title="Queue management for customer service."
           />
           <div className="editorial-copy">
             {companyIntroduction.map((paragraph) => (
@@ -48,18 +48,11 @@ export default function AboutPage() {
         <div className="background-panel">
           <div>
             <p className="eyebrow">COMPANY BACKGROUND</p>
-            <h2>ESSCom Solutions and the wider profile.</h2>
+            <h2>Technology for organized service.</h2>
           </div>
           <div className="editorial-copy">
             <p>
-              The profile presents ESSCom Solutions alongside ESSCom Engineering,
-              Techno Solar, and Technovation. It also contains material associated
-              with Techno World International and Salman Traders.
-            </p>
-            <p>
-              This wider document is historical reference material. Its products,
-              projects, client list, partners, contacts, and company history are
-              not treated as ESSCOM-specific or current without confirmation.
+              ESSCOM’s queue management system brings together ticketing and counter-display concepts for service environments. A suitable configuration starts with understanding the visitor journey, waiting area, and counter workflow.
             </p>
           </div>
         </div>
@@ -67,22 +60,19 @@ export default function AboutPage() {
       <SectionWrapper className="section-white">
         <div className="section-top">
           <SectionHeading
-            eyebrow="MISSION & VISION"
-            title="A clear direction for useful technology."
+            eyebrow="OUR APPROACH"
+            title="Start with the way your service works."
           />
-          <p className="context-note">
-            Proposed ESSCOM website wording, subject to company approval.
-          </p>
         </div>
         <div className="direction-grid">
           <article>
             <Target size={29} strokeWidth={1.5} aria-hidden="true" />
-            <h3>Our proposed mission</h3>
+            <h3>Understand the service</h3>
             <p>{proposedDirection.mission}</p>
           </article>
           <article>
             <Telescope size={29} strokeWidth={1.5} aria-hidden="true" />
-            <h3>Our proposed vision</h3>
+            <h3>Plan for clear information</h3>
             <p>{proposedDirection.vision}</p>
           </article>
         </div>
@@ -92,7 +82,7 @@ export default function AboutPage() {
           <SectionHeading
             eyebrow="IDENTIFIED SOLUTION"
             title="The ESS-Queue Management System."
-            description="The supplied profile identifies this system by name and includes a screen marked Powered by ESSCOM Solutions."
+            description="Explore ticketing and counter-display concepts for customer-facing service environments."
           />
         </div>
         <SolutionGrid solutions={publishedSolutions} />

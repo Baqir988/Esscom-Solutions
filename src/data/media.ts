@@ -1,10 +1,6 @@
 import type { MediaAsset } from "@/types/catalog";
 
-/**
- * Images supplied directly for the website by the company representative.
- * These are cropped from supplied brochure scans; captions distinguish the
- * historical brochure references from current stock or division claims.
- */
+/** Images supplied directly for the website by the company representative. */
 export const approvedMedia: Record<string, MediaAsset> = {
   "brochure-queue": {
     id: "brochure-queue",
@@ -15,7 +11,7 @@ export const approvedMedia: Record<string, MediaAsset> = {
     approved: true,
     kind: "brochure-image",
     sourceReference: "Client-supplied ESS-Queue Management System brochure image",
-    caption: "Brochure equipment reference · current model availability requires confirmation",
+    caption: "Ticket dispenser and counter display",
     websitePlacement: "Queue management category and solution",
   },
   "brochure-biometric": {
@@ -27,7 +23,7 @@ export const approvedMedia: Record<string, MediaAsset> = {
     approved: true,
     kind: "brochure-image",
     sourceReference: "Client-supplied ESTEE biometric attendance brochure image",
-    caption: "Brochure equipment reference · division attribution and current availability require confirmation",
+    caption: "Biometric attendance terminal",
     websitePlacement: "Biometric attendance category",
   },
   "brochure-access-control": {
@@ -39,7 +35,7 @@ export const approvedMedia: Record<string, MediaAsset> = {
     approved: true,
     kind: "brochure-image",
     sourceReference: "Client-supplied ESTEE access-control brochure image",
-    caption: "Brochure equipment reference · division attribution and current availability require confirmation",
+    caption: "RFID readers and electric locks",
     websitePlacement: "Biometric and access-control category",
   },
   "brochure-digital-signage": {
@@ -51,7 +47,7 @@ export const approvedMedia: Record<string, MediaAsset> = {
     approved: true,
     kind: "brochure-image",
     sourceReference: "Client-supplied digital-signage brochure image",
-    caption: "Brochure equipment reference · division attribution and current availability require confirmation",
+    caption: "Vertical digital-signage displays",
     websitePlacement: "Digital signage category and solution",
   },
 };

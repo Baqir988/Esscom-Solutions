@@ -88,9 +88,6 @@ export function Footer() {
           <p>
             © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
           </p>
-          <span className="preview-label">
-            Website preview · Content subject to approval
-          </span>
           <Link href="/privacy/">Privacy Policy</Link>
         </div>
       </Container>

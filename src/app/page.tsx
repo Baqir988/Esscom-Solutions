@@ -16,7 +16,11 @@ import { ClientPartnerPreview } from "@/components/sections/client-partner-previ
 import { WhyEsscom } from "@/components/sections/why-esscom";
 import { companyIntroduction, capabilityHighlights } from "@/data/company";
 
-export const metadata = pageMetadata("ESSCOM | Company Profile & Equipment", "Browse equipment and technology references from the supplied Techno World International profile, with division attribution and current availability clearly distinguished.", "/");
+export const metadata = pageMetadata(
+  "Queue Management, Biometric Attendance & CCTV Systems in Pakistan | ESSCOM",
+  "ESSCOM supplies queue management systems, biometric attendance, CCTV, POS and digital signage solutions in Islamabad, Lahore and across Pakistan. Contact us for a quote.",
+  "/",
+);
 export default function Home() {
   return (
     <>
@@ -28,12 +32,12 @@ export default function Home() {
                 <span /> TECHNOLOGY WITH PURPOSE
               </p>
               <h1>
-                Technology for
+                Queue Management &amp;
                 <br />
-                <span>better operations.</span>
+                <span>Security Technology in Pakistan</span>
               </h1>
               <p className="hero-description">
-                Explore profile-documented equipment across service flow, access, surveillance, display, retail, and workplace categories. The catalog keeps ESSCOM-specific references separate from group-level material.
+                ESSCOM’s ESS-Queue Management System helps organizations plan ticketing and counter service flow. Explore queue management, biometric attendance, access control, CCTV, POS and digital signage categories, and contact our Islamabad or Lahore office to discuss your requirements.
               </p>
               <div className="hero-actions">
                 <PrimaryButton href="/products/">
@@ -45,14 +49,14 @@ export default function Home() {
               </div>
               <div className="hero-footnote">
                 <span className="small-rule" />
-                Queue management <span aria-hidden="true">/</span> Attendance <span aria-hidden="true">/</span> Security <span aria-hidden="true">/</span> Digital signage
+                Queue management <span aria-hidden="true">/</span> Biometric attendance <span aria-hidden="true">/</span> CCTV <span aria-hidden="true">/</span> Digital signage
               </div>
             </div>
             <PortfolioVisual />
           </div>
           <div className="hero-bottom">
             <span>
-              PROFILE-REFERENCED TECHNOLOGY PORTFOLIO <span className="hero-bottom-separator">/</span> DIVISION ATTRIBUTION SHOWN THROUGHOUT
+              QUEUE MANAGEMENT &amp; BUSINESS TECHNOLOGY <span className="hero-bottom-separator">/</span> ISLAMABAD &amp; LAHORE
             </span>
             <Link href="#core-solutions">
               Discover the possibilities{" "}
@@ -68,8 +72,8 @@ export default function Home() {
         <div className="section-top">
           <SectionHeading
             eyebrow="EXPLORE THE CATALOG"
-            title="A portfolio spanning workplace and service technology."
-            description="Browse categories documented across the company profile. Each category keeps its source and division context visible, so historic group references are not confused with confirmed ESSCOM offerings."
+            title="Technology for service, security and business operations."
+            description="Explore queue management systems alongside equipment categories for attendance, access control, CCTV surveillance, point-of-sale and digital signage. Contact ESSCOM to discuss your organization’s needs."
             id="core-solutions-heading"
           />
           <Link className="text-link" href="/products/">
@@ -85,7 +89,7 @@ export default function Home() {
           <div className="editorial-copy">
             <SectionHeading
               eyebrow="ABOUT ESSCOM"
-              title="Company profile context, carefully separated."
+              title="Queue management for customer-facing service."
             />
             {companyIntroduction.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>

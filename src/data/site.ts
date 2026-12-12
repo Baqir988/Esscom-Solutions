@@ -2,7 +2,7 @@ import type { NavigationItem, SiteConfig } from "@/types/site";
 export const siteConfig: SiteConfig = {
   name: "ESSCOM",
   description:
-    "ESSCOM company profile and equipment references, with division attribution and current availability identified separately.",
+    "ESSCOM provides queue management technology and business equipment guidance, with offices in Islamabad and Lahore.",
   // Official ESSCOM contact details supplied by the company representative.
   // Keep dialable numbers international; phoneDisplay preserves the supplied local format.
   contact: {

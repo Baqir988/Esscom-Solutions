@@ -14,14 +14,14 @@ import { solutionMedia } from "@/data/media";
 
 const queueImage = solutionMedia("queue-management");
 
-export const metadata = pageMetadata("Queue Management Solution", "Review the queue-management system specifically identified in the supplied profile.", "/solutions/");
+export const metadata = pageMetadata("Queue Management Solutions for Service Environments | ESSCOM", "Explore ESSCOM queue management technology, ticketing and counter displays for customer-facing service in Islamabad, Lahore and Pakistan.", "/solutions/");
 export default function SolutionsPage() {
   return (
     <>
       <PageHero
         eyebrow="ESSCOM SOLUTIONS"
-        title="Find the technology that fits your environment."
-        description="Explore the ESS-Queue Management System reference and its ticketing and counter-display concepts."
+        title="Queue Management Systems for Customer Service"
+        description="Explore ESSCOM queue management technology, including ticketing and counter-display concepts for service environments."
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Solutions", href: "/solutions/" },
@@ -49,14 +49,12 @@ export default function SolutionsPage() {
           <SectionHeading
             eyebrow="THE SOLUTION DIRECTORY"
             title="Start with what your organization needs to do."
-            description="The profile identifies the ESS-Queue Management System. Other categories in the broader document are excluded from the public directory pending division and service-scope confirmation."
+            description="Browse queue ticketing and counter-display concepts for banking, healthcare and public service environments."
           />
         </div>
         <SolutionGrid solutions={publishedSolutions} detailed />
         <p className="content-note">
-          These are solution categories, not a live product catalog. Specific
-          equipment, specifications, availability, and system compatibility
-          require confirmation.
+          Contact ESSCOM to discuss the queue management equipment and service flow that fit your organization.
         </p>
       </SectionWrapper>
       <IndustrySection />

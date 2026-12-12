@@ -37,7 +37,7 @@ export function ProductDetail({ product }: { product: Product }) {
         }
       />
       <SectionWrapper className="section-white">
-        <p className="context-note"><strong>{product.divisionLabel} · profile reference</strong><br />{category.catalogNote} Source pages: {product.sourcePages.join(", ")}.</p>
+        <p className="context-note"><strong>{product.divisionLabel}</strong><br />{category.catalogNote}</p>
         <div className="split-layout product-overview">
           <SectionHeading
             eyebrow="PRODUCT OVERVIEW"
@@ -67,7 +67,7 @@ export function ProductDetail({ product }: { product: Product }) {
         <SectionWrapper>
           <SectionHeading
             eyebrow="TECHNICAL DETAILS"
-            title="Specifications stated in the profile."
+            title="Technical details."
           />
           <table className="specification-table">
             <caption>Technical specifications for {product.name}</caption>

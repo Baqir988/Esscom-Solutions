@@ -3,7 +3,7 @@ import { getApprovedMedia } from "@/data/media";
 
 const queueReference = getApprovedMedia("brochure-queue");
 
-/** A real ESS-Queue brochure visual, clearly identified as a profile reference. */
+/** Approved ESS-Queue brochure image. */
 export function AboutHeroVisual() {
   if (!queueReference) return null;
 
@@ -19,8 +19,7 @@ export function AboutHeroVisual() {
         />
       </div>
       <figcaption>
-        ESS-Queue brochure reference · the wider company profile also describes
-        other divisions and does not attribute all of its products to ESSCOM.
+        ESS-Queue Management System
       </figcaption>
     </figure>
   );

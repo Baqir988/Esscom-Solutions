@@ -10,7 +10,7 @@ import { PrimaryButton } from "@/components/ui/buttons";
 import { ProjectCollection } from "@/components/projects/project-collection";
 import { ProjectEmpty } from "@/components/projects/project-empty";
 import { SolutionGrid } from "@/components/solutions/solution-card";
-export const metadata = pageMetadata("Projects & Portfolio", "Explore ESSCOM’s project publication area and relevant technology solutions. Attributed installation stories and photographs are published only after approval.", "/projects/");
+export const metadata = pageMetadata("Technology Projects & Solutions | ESSCOM Pakistan", "Explore ESSCOM queue management technology and business applications for service environments in Pakistan. Contact us to discuss a project.", "/projects/");
 export default function ProjectsPage() {
   return (
     <>

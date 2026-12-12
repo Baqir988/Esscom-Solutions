@@ -7,6 +7,7 @@ import { Footer } from "@/components/layout/footer";
 import { siteConfig } from "@/data/site";
 import { solutionNavigation } from "@/data/solutions";
 import { deployment } from "@/lib/deployment";
+import { organizationStructuredData } from "@/lib/structured-data";
 
 const inter = localFont({
   src: "../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
@@ -16,22 +17,31 @@ const inter = localFont({
 });
 
 export const metadata: Metadata = {
+  ...(deployment.url ? { metadataBase: new URL(deployment.url) } : {}),
   title: {
-    default: "ESSCOM | Company Information Preview",
+    default: "Queue Management, Biometric Attendance & CCTV Systems in Pakistan | ESSCOM",
     template: "%s | ESSCOM",
   },
-  description: siteConfig.description,
-  robots: { index: deployment.indexable, follow: deployment.indexable },
-  icons: { icon: "/icons/queue-favicon.svg" },
+  description: "ESSCOM supplies queue management systems, biometric attendance, CCTV, POS and digital signage solutions in Islamabad, Lahore and across Pakistan. Contact us for a quote.",
+  robots: {
+    index: deployment.indexable,
+    follow: deployment.indexable,
+    googleBot: { index: deployment.indexable, follow: deployment.indexable },
+  },
+    icons: { icon: "/icons/queue-favicon.svg" },
+  openGraph: {
+    type: "website", siteName: siteConfig.name, locale: "en_PK",
+    ...(deployment.url ? { url: deployment.url, images: [{ url: new URL("/images/esscom-og.png", deployment.url).href, width: 1200, height: 630, alt: "ESSCOM queue management and business technology" }] } : {}),
+  },
+  twitter: { card: "summary_large_image" },
 };
 export default function RootLayout({ children }: { children: ReactNode }) {
+  const structuredData = organizationStructuredData();
   return (
     <html lang="en" className={inter.variable} data-scroll-behavior="smooth">
       <body>
-        {deployment.url && (
-          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
-            "@context": "https://schema.org", "@type": "WebSite", name: siteConfig.name, url: deployment.url,
-          }).replace(/</g, "\\u003c") }} />
+        {structuredData && (
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
         )}
         <a className="skip-link" href="#main-content">
           Skip to content

@@ -6,6 +6,8 @@ export type DeploymentEnvironment = {
   SITE_INDEXING?: string;
 };
 
+const officialProductionUrl = "https://esscom.com.pk";
+
 function origin(value?: string) {
   if (!value?.trim()) return undefined;
   try {
@@ -17,15 +19,18 @@ function origin(value?: string) {
 
 /** Preview builds never inherit a production canonical or indexing permission. */
 export function deploymentConfig(env: DeploymentEnvironment) {
-  const configured = origin(env.NEXT_PUBLIC_SITE_URL);
-  if (env.NEXT_PUBLIC_SITE_URL?.trim() && !configured)
-    throw new Error("NEXT_PUBLIC_SITE_URL must be an HTTPS origin with no credentials, path, query, or fragment.");
   const preview = !!env.VERCEL_ENV && env.VERCEL_ENV !== "production";
+  const productionDeployment = env.VERCEL_ENV === "production";
+  const configured = origin(env.NEXT_PUBLIC_SITE_URL);
+  if (env.NEXT_PUBLIC_SITE_URL?.trim() && !configured && !preview && !productionDeployment)
+    throw new Error("NEXT_PUBLIC_SITE_URL must be an HTTPS origin with no credentials, path, query, or fragment.");
   const generated = env.VERCEL_URL ? origin(`https://${env.VERCEL_URL}`) : undefined;
   const production = env.VERCEL_PROJECT_PRODUCTION_URL ? origin(`https://${env.VERCEL_PROJECT_PRODUCTION_URL}`) : undefined;
-  const url = preview ? generated : configured ?? production ?? generated;
-  const indexable = env.SITE_INDEXING === "production" && !preview && !!configured;
-  if (env.SITE_INDEXING === "production" && !preview && !configured)
+  const url = preview ? generated : productionDeployment ? officialProductionUrl : configured ?? production ?? generated;
+  // Vercel's production target always serves the approved public domain. An old
+  // SITE_INDEXING=staging value must not silently noindex the production site.
+  const indexable = !preview && (productionDeployment || (env.SITE_INDEXING === "production" && !!configured));
+  if (env.SITE_INDEXING === "production" && !preview && !configured && !productionDeployment)
     throw new Error("Production indexing requires an approved NEXT_PUBLIC_SITE_URL.");
   return { url, indexable };
 }
