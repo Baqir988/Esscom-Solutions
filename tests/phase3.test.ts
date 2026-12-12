@@ -131,7 +131,7 @@ test("profile-based product catalog publishes only pictured items and retains ev
   assert(catalogItems.length > 0);
   assert.equal(new Set(catalogItems.map((i) => i.id)).size, catalogItems.length);
   assert.equal(products.length, 113);
-  assert.equal(publishedProducts.length, 63);
+  assert.equal(publishedProducts.length, 68);
   assert.equal(productCountByCategory.length, 13);
   assert(productCountByCategory.every((entry) => entry.category.id === "cnc-fabrication" ? entry.count === 0 : entry.count > 0));
   assert.equal(catalogCategories(catalogItems).length, 12);

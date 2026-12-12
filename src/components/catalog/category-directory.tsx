@@ -9,8 +9,9 @@ import { categoryMedia, getApprovedMedia } from "@/data/media";
 export function ProductCategoryDirectory({ limit }: { limit?: number }) {
   const available = productCategories.map((category) => {
     const items = catalogItems.filter((item) => item.categoryId === category.id);
+    const refreshedImage = items.find((item) => item.image?.sourceAssetId?.startsWith("client-upload-"))?.image;
     const suppliedImage = getApprovedMedia(categoryMedia[category.id]);
-    return { category, items, image: suppliedImage ?? items.find((item) => item.image?.approved)?.image };
+    return { category, items, image: refreshedImage ?? suppliedImage ?? items.find((item) => item.image?.approved)?.image };
   });
   const visible = limit ? available.slice(0, limit) : available;
   return <div className="category-directory">{visible.map(({ category, items, image }, index) => <Link className="category-tile" href={`/products/category/${category.id}/`} key={category.id}>

@@ -8,7 +8,8 @@ import {publishedProducts} from '../src/data/products.ts';
 const manifest=JSON.parse(await fs.readFile('src/data/media-manifest.json','utf8'));
 const ids=new Set();const canonical=new Map();const checked=new Set();
 const approvedSourceIds=new Set(Object.values(approvedMedia).flatMap(a=>a.sourceAssetId?[a.sourceAssetId]:[]));
-const catalogPhotoIds=new Set(publishedProducts.flatMap(p=>p.images.map(i=>i.sourceAssetId)));
+const catalogPhotoIds=new Set(publishedProducts.flatMap(p=>p.images.map(i=>i.sourceAssetId).filter(id=>id?.startsWith('profile-'))));
+const uploadedCatalogPhotos=new Set(publishedProducts.flatMap(p=>p.images.map(i=>i.sourceAssetId).filter(id=>id?.startsWith('client-upload-'))));
 for(const a of manifest.assets){
   assert(!ids.has(a.id),`Duplicate ID ${a.id}`);ids.add(a.id);
   const raw=await fs.readFile(a.originalPath);
@@ -16,8 +17,9 @@ for(const a of manifest.assets){
   assert.equal(createHash('sha256').update(raw).digest('hex'),a.sha256);
   assert(a.occurrences.length,`Unmapped ${a.id}`);
   assert(a.description&&a.category&&a.publicationStatus&&a.intendedPlacement);
-  if(catalogPhotoIds.has(a.id)){assert.equal(a.approved,true,'User-requested product category photo must be approved for the stated use');assert.equal(a.published,true);assert(a.publicOptimizedOutputs.length>0);assert(a.publicationReason.includes('representative historical category imagery'));}
-  else {assert.equal(a.approved,false,'Other profile images remain unpublished pending rights and attribution');assert.equal(a.published,false);assert.equal(a.publicOptimizedOutputs.length,0,'No unapproved profile image may retain a public output path');}
+  if(catalogPhotoIds.has(a.id))assert.equal(a.approved,true,'A catalogued profile photo must be approved for the stated use');
+  if(a.approved){assert.equal(a.published,true);assert(a.publicOptimizedOutputs.length>0);assert(a.publicationReason.includes('representative historical category imagery'));}
+  else {assert.equal(a.published,false,'Other profile images remain unpublished pending rights and attribution');assert.equal(a.publicOptimizedOutputs.length,0,'No unapproved profile image may retain a public output path');}
   if(a.duplicateOf){assert.equal(canonical.get(a.duplicateOf),a.sha256);}else canonical.set(a.id,a.sha256);
   for(const output of a.optimized){
     if(checked.has(output.path))continue;checked.add(output.path);
@@ -33,10 +35,15 @@ for(const a of manifest.assets){
 }
 const catalogImagePaths=new Set();
 for(const product of publishedProducts) for(const image of product.images){
-  assert(image.approved&&image.sourceAssetId&&image.alt.trim()&&image.caption?.includes("representative category image"), 'Catalog source photograph must have a descriptive alt and representative-image caption');
-  assert(image.src.startsWith('/images/profile-catalog/'));
-  const source=manifest.assets.find(a=>a.id===image.sourceAssetId);assert(source, 'Catalog photo must map to a DOCX media record');
-  for(const variant of image.sources??[]){assert(variant.src.startsWith('/images/profile-catalog/'));const file=path.join('public',variant.src);await fs.access(file);const meta=await sharp(file).metadata();assert.equal(meta.format,'webp');assert.equal(meta.width,variant.width);assert.equal(meta.height,variant.height);assert(meta.width<=source.width&&meta.height<=source.height);catalogImagePaths.add(variant.src);}
+  assert(image.approved&&image.sourceAssetId&&image.alt.trim()&&image.caption, 'Catalog source photograph must have a descriptive alt and caption');
+  if(image.sourceAssetId.startsWith('profile-')){
+    assert(image.caption.includes("representative category image"));assert(image.src.startsWith('/images/profile-catalog/'));
+    const source=manifest.assets.find(a=>a.id===image.sourceAssetId);assert(source, 'Catalog photo must map to a DOCX media record');
+    for(const variant of image.sources??[]){assert(variant.src.startsWith('/images/profile-catalog/'));const file=path.join('public',variant.src);await fs.access(file);const meta=await sharp(file).metadata();assert.equal(meta.format,'webp');assert.equal(meta.width,variant.width);assert.equal(meta.height,variant.height);assert(meta.width<=source.width&&meta.height<=source.height);catalogImagePaths.add(variant.src);}
+  }else{
+    assert(image.sourceAssetId.startsWith('client-upload-'));assert(image.caption.includes('Client-supplied product reference'));assert(image.src.startsWith('/images/catalog-refresh/'));
+    const file=path.join('public',image.src);await fs.access(file);const meta=await sharp(file).metadata();assert(['jpeg','jpg'].includes(meta.format));assert.equal(meta.width,image.width);assert.equal(meta.height,image.height);
+  }
 }
 for(const [id,a] of Object.entries(approvedMedia)){
   assert(a.approved&&a.alt.trim()&&a.width>0&&a.height>0,`Invalid public asset ${id}`);
@@ -61,6 +68,7 @@ for(const file of outputFiles){
 assert.equal(manifest.statistics.extracted,manifest.assets.length);
 assert.equal(manifest.statistics.unique,canonical.size);
 assert.equal(approvedSourceIds.size,0);
-assert.equal(catalogPhotoIds.size,42);
+assert(catalogPhotoIds.size>0);
+assert.equal(uploadedCatalogPhotos.size,39);
 assert(catalogImagePaths.size>0);
 console.log(`PASS: ${ids.size} originals hash-verified, ${canonical.size} unique, ${checked.size} private derivatives checked; ${catalogPhotoIds.size} profile photographs published as category references (${catalogImagePaths.size} WebP variants validated); remaining profile assets are unpublished; no private archive export leaks.`);

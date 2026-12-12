@@ -10,7 +10,7 @@ import { productCategories } from "../src/data/product-categories";
 
 test("public product cards and detail routes only include relevant, usable image records", () => {
   assert.equal(products.length, 113);
-  assert.equal(publishedProducts.length, 63);
+  assert.equal(publishedProducts.length, 68);
   assert.equal(productCategories.length, 13);
   for (const product of publishedProducts) {
     const image = product.images[0];
@@ -18,7 +18,7 @@ test("public product cards and detail routes only include relevant, usable image
     assert.ok(!productImageExclusion(product), `${product.name} passes image review`);
     assert.ok(existsSync(resolve("public", image.src.slice(1))), `${image.src} exists`);
   }
-  assert.equal(products.filter(product => productImageExclusion(product)).length, 50);
+  assert.equal(products.filter(product => productImageExclusion(product)).length, 45);
   assert.ok(products.filter(product => productImageExclusion(product)).every(product => !product.published));
   assert.ok(productCategories.every(category => publishedProducts.some(product => product.categoryId === category.id) || category.id === "cnc-fabrication"));
 });
