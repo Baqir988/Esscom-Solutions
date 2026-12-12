@@ -16,6 +16,8 @@ test("Windows RSC compatibility aliases preserve routes and leave normal exports
 test("staging is the default and never invents a domain", () => {
   assert.deepEqual(deploymentConfig({}), { url: undefined, indexable: false });
   assert.deepEqual(deploymentConfig({ NEXT_PUBLIC_SITE_URL: "https://example.test/" }), { url: "https://example.test", indexable: false });
+  assert.deepEqual(deploymentConfig({ NEXT_PUBLIC_SITE_URL: "https://esscom.com.pk", SITE_INDEXING: "staging" }), { url: "https://esscom.com.pk", indexable: true });
+  assert.deepEqual(deploymentConfig({ NEXT_PUBLIC_SITE_URL: "https://esscom.com.pk" }), { url: "https://esscom.com.pk", indexable: true });
 });
 test("Vercel preview cannot inherit production indexing or canonical host", () => {
   const config = deploymentConfig({ VERCEL_ENV: "preview", VERCEL_URL: "test-preview.vercel.app", NEXT_PUBLIC_SITE_URL: "https://example.test", SITE_INDEXING: "production" });

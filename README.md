@@ -2,7 +2,7 @@
 
 A corporate technology website built through Phases 1-5, with Phase 6 media preparation, using Next.js App Router, React, strict TypeScript, Tailwind CSS, Lucide icons, and locally bundled Inter. The application is frontend-only and uses Next.js standard production output for Vercel; eligible routes are prerendered during the build. No database, authentication, API backend, analytics, or non-operational contact form is included.
 
-The current release is a **staging/review website**. The official phone/WhatsApp number and business email supplied by ESSCOM are configured site-wide. The Islamabad and Lahore office addresses are configured site-wide. Map links and social profiles remain pending. Product models, installations, client/partner relationships, and legal copy remain approval-dependent. Phase 6 extracted every embedded profile image and prepared private WebP derivatives. Historical profile images remain subject to rights and division attribution checks. Only queue management is currently published as a solution category based on ESSCOM-specific references; other catalog categories await confirmation.
+The site supports protected Vercel previews and an indexable production deployment on https://esscom.com.pk. The official phone/WhatsApp number and business email supplied by ESSCOM are configured site-wide. The Islamabad and Lahore office addresses are configured site-wide. Map links and social profiles remain pending. Product models, installations, client/partner relationships, and legal copy remain approval-dependent. Phase 6 extracted every embedded profile image and prepared private WebP derivatives. Historical profile images remain subject to rights and division attribution checks. Only queue management is currently published as a solution category based on ESSCOM-specific references; other catalog categories await confirmation.
 
 ## Setup and local preview
 
@@ -98,14 +98,14 @@ Copy .env.example to .env.local only if you need local URL configuration. Variab
 
 | Variable | Meaning |
 | --- | --- |
-| NEXT_PUBLIC_SITE_URL | Actual assigned HTTPS origin, without a path/query/fragment; never a fictional custom domain. |
-| SITE_INDEXING | Defaults to staging. Set production only after business and launch approval. |
+| NEXT_PUBLIC_SITE_URL | Set the production scope to `https://esscom.com.pk`; preview builds use their generated Vercel origin. |
+| SITE_INDEXING | Local/default builds are staging. Production indexing is enabled on Vercel Production or when the official domain is explicitly configured; previews remain noindex. |
 | VERCEL_ENV / VERCEL_URL | Vercel-provided deployment context; previews use their own generated origin and always stay noindex. |
 | VERCEL_PROJECT_PRODUCTION_URL | Vercel's fallback production origin; does not enable indexing by itself. |
 
 Local builds without a URL omit canonicals and structured data. Preview builds emit noindex/nofollow and an empty sitemap. robots.txt allows crawling so search engines can read the noindex metadata; noindex is not access control. Keep Vercel Deployment Protection enabled for review releases.
 
-Production indexing requires both SITE_INDEXING=production and an explicit valid NEXT_PUBLIC_SITE_URL outside a Vercel preview environment. Only published content routes enter the sitemap. Privacy stays noindex and excluded until legal wording is approved; the custom 404 remains noindex. Each page has unique title/description and Open Graph/Twitter metadata. WebSite JSON-LD includes only the brand name and real configured URL; no unsupported company claims, ratings, addresses, or awards are added.
+A build is indexable when Vercel marks it Production or when `NEXT_PUBLIC_SITE_URL=https://esscom.com.pk` is explicitly configured outside a preview. `SITE_INDEXING=staging` cannot disable indexing on the official production origin. Previews remain noindex and use their own origin. Only published routes enter the sitemap; custom 404 and reserved placeholder routes remain noindex.
 
 ## Production build and Vercel output
 
@@ -135,7 +135,7 @@ npx vercel link --scope AUTHORIZED_TEAM
 npx vercel --scope AUTHORIZED_TEAM
 ```
 
-Use an existing authorized project or create ESSCOM under the confirmed team. Do not add --prod for this first release. Keep SITE_INDEXING=staging in both Preview and Production environment settings initially. Leave NEXT_PUBLIC_SITE_URL unset for preview so VERCEL_URL supplies the actual generated origin. Keep system environment variables exposed to the build and retain deployment protection. Confirm the CLI's account, project, plan, and returned .vercel.app URL; do not paste credentials into source files or chat.
+Use an existing authorized project or create ESSCOM under the confirmed team. Do not add --prod for this first release. Keep Preview on staging/noindex. In the Production environment, set `NEXT_PUBLIC_SITE_URL=https://esscom.com.pk` and `SITE_INDEXING=production`; redeploy Production after changing these build-time variables. Leave NEXT_PUBLIC_SITE_URL unset for preview so VERCEL_URL supplies the actual generated origin. Keep system environment variables exposed to the build and retain deployment protection. Confirm the CLI's account, project, plan, and returned .vercel.app URL; do not paste credentials into source files or chat.
 
 After preview verification, connect the authorized GitHub repository in the Vercel project's Git settings. Choose the production branch deliberately; pushes to other branches create previews. Review environment-variable scopes before each deployment. [Vercel preview environments](https://vercel.com/docs/deployments/environments) and [system variables](https://vercel.com/docs/environment-variables/system-environment-variables).
 
@@ -143,9 +143,9 @@ Verify HTTPS, direct/deep links and refresh, custom 404s, assets and prefetched 
 
 ## Later production/domain release
 
-Before indexing: approve the legal/privacy text, company copy, contact channels, asset rights, and required business records; complete physical-device checks and authorize launch. Set NEXT_PUBLIC_SITE_URL to the assigned production .vercel.app origin and SITE_INDEXING=production only then. Rebuild and inspect canonical URLs, sitemap, robots, structured data, and response headers.
+Before indexing: approve legal text, company copy, contact channels, asset rights, and business records. Set the Production environment URL to `https://esscom.com.pk` and `SITE_INDEXING=production`, deploy from the Vercel Production target, then inspect rendered metadata, sitemap, robots.txt, and response headers on the custom domain.
 
-A future custom domain must first be purchased/owned and authorized separately. Add it in Vercel Project Settings > Domains, apply Vercel's displayed DNS records, verify HTTPS and redirects, update NEXT_PUBLIC_SITE_URL, and redeploy. No domain purchase or billing change is part of this phase.
+The approved production domain is `https://esscom.com.pk`. Confirm it is assigned to the Vercel Production deployment and that HTTPS and redirects resolve to this canonical host.
 
 ## Profile media workflow
 

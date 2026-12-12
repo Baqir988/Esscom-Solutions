@@ -38,7 +38,7 @@ The project now uses Next.js default production output instead of export mode. T
 - [ ] Verify the existing team is Pro or Enterprise. Hobby is restricted to non-commercial use under [Vercel's policy](https://vercel.com/docs/limits/fair-use-guidelines).
 - [x] Verified the GitHub origin URL and pushed the configuration change to the intended main branch.
 - [ ] Confirm project root contains package.json, Node 24.x, npm ci, and npm run build. Ensure Vercel Project Settings has no Output Directory override such as out; Vercel should use its Next.js preset defaults.
-- [ ] Keep `SITE_INDEXING=staging` in Preview and initially in Production.
+- [ ] Keep Preview on `SITE_INDEXING=staging`; configure Production with `NEXT_PUBLIC_SITE_URL=https://esscom.com.pk` and `SITE_INDEXING=production`.
 - [ ] Keep deployment protection enabled; confirm authorized reviewers can access it.
 - [ ] Deploy a preview without `--prod`, record its actual `.vercel.app` URL.
 
@@ -64,7 +64,7 @@ No plan purchase, billing changes, custom domain purchase, or protection bypass 
 - [ ] Reviewed Privacy Policy and final company narrative/mission/vision.
 - [ ] Approved logo and rights/attribution for all future product/project/client/partner records and images.
 - [ ] Company approval for public launch and indexing.
-- [ ] Actual production URL configured, then `SITE_INDEXING=production` enabled deliberately and rebuilt.
+- [ ] `https://esscom.com.pk` assigned to the Vercel Production deployment; Production indexing variables configured and rebuilt.
 
 Product models, public installation stories, and client/partner identities remain unpublished. The working equipment-category catalog and informative empty states are intentional. The internal CONTENT_VERIFICATION.md contains the detailed approval register and is excluded from public GitHub commits.
 
