@@ -5,8 +5,9 @@ import { deployment } from "./deployment";
 
 /** No invented production origin: canonical URLs are emitted only after configuration. */
 export function pageMetadata(title: string, description: string, path: string, baseUrl: string | null | undefined = deployment.url): Metadata {
-  const base = officialWebsite(baseUrl ?? undefined);
-  const canonical = base ? new URL(path, base).href : undefined;
+  const approvedOrigin = baseUrl === "https://esscom.com.pk" && (!deployment.url || deployment.url === baseUrl);
+  const base = approvedOrigin ? officialWebsite(baseUrl ?? undefined) : undefined;
+  const canonical = base === "https://esscom.com.pk/" ? new URL(path, base).href : undefined;
   const fullTitle = title.includes("ESSCOM") ? title : `${title} | ${siteConfig.name}`;
   return {
     title: { absolute: fullTitle },

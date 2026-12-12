@@ -3,7 +3,7 @@ import { deployment } from "@/lib/deployment";
 
 /** Only company details published on the site are included in this graph. */
 export function organizationStructuredData() {
-  if (!deployment.url) return undefined;
+  if (!deployment.indexable || deployment.url !== "https://esscom.com.pk") return undefined;
 
   const organizationId = `${deployment.url}/#organization`;
   const locations = (siteConfig.contact.offices ?? []).flatMap((office) => {

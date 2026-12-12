@@ -90,11 +90,12 @@ test("official ESSCOM contact details produce correctly formatted phone, WhatsAp
   assert(html.includes("269k-1, Wapda Town Lahore."));
   assert.equal(siteConfig.contact.phone, "+923218505044");
 });
-test("page metadata avoids invented domains and supports future canonical URLs", () => {
+test("page metadata avoids invented and preview-domain canonicals", () => {
   const metadata = pageMetadata("Products", "Equipment descriptions", "/products/", null);
   assert.equal(metadata.alternates, undefined);
   assert.equal(metadata.openGraph?.title, "Products | ESSCOM");
   assert.equal(metadata.twitter?.description, "Equipment descriptions");
-  assert.equal(pageMetadata("Contact ESSCOM", "Contact", "/contact/", "https://example.test/").alternates?.canonical, "https://example.test/contact/");
+  assert.equal(pageMetadata("Contact ESSCOM", "Contact", "/contact/", "https://example.test/").alternates, undefined);
+  assert.equal(pageMetadata("Contact ESSCOM", "Contact", "/contact/", "https://esscom.com.pk").alternates?.canonical, "https://esscom.com.pk/contact/");
   assert.equal(pageMetadata("Contact", "Contact", "/contact/", "javascript:alert(1)").alternates, undefined);
 });

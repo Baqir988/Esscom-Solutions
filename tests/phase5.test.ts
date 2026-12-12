@@ -18,6 +18,7 @@ test("staging is the default and never invents a domain", () => {
   assert.deepEqual(deploymentConfig({ NEXT_PUBLIC_SITE_URL: "https://example.test/" }), { url: "https://example.test", indexable: false });
   assert.deepEqual(deploymentConfig({ NEXT_PUBLIC_SITE_URL: "https://esscom.com.pk", SITE_INDEXING: "staging" }), { url: "https://esscom.com.pk", indexable: true });
   assert.deepEqual(deploymentConfig({ NEXT_PUBLIC_SITE_URL: "https://esscom.com.pk" }), { url: "https://esscom.com.pk", indexable: true });
+  assert.deepEqual(deploymentConfig({ NEXT_PUBLIC_SITE_URL: "https://example.test", SITE_INDEXING: "production" }), { url: "https://example.test", indexable: false });
 });
 test("Vercel preview cannot inherit production indexing or canonical host", () => {
   const config = deploymentConfig({ VERCEL_ENV: "preview", VERCEL_URL: "test-preview.vercel.app", NEXT_PUBLIC_SITE_URL: "https://example.test", SITE_INDEXING: "production" });
@@ -35,9 +36,9 @@ test("production deployments use the official origin and cannot inherit a stagin
   for (const value of ["http://example.test", "https://example.test/path", "https://example.test/?q=x", "https://user:secret@example.test", "invalid"])
     assert.throws(() => deploymentConfig({ NEXT_PUBLIC_SITE_URL: value }));
 });
-test("public route inventory includes the published privacy page and excludes unapproved detail records", () => {
+test("public route inventory excludes noindex privacy and unapproved detail records", () => {
   assert.equal(new Set(publicContentPaths).size, publicContentPaths.length);
-  assert(publicContentPaths.includes("/privacy/"));
+  assert(!publicContentPaths.includes("/privacy/"));
   assert.equal(publicContentPaths.filter((path) => path.startsWith("/products/") && !path.startsWith("/products/category/") && path !== "/products/").length, publishedProducts.length);
   assert.equal(publicContentPaths.filter((path) => path.startsWith("/products/category/")).length, productCategories.length);
   assert.equal(publicContentPaths.filter((path) => path.startsWith("/projects/") && path !== "/projects/").length, publishedProjects.length);

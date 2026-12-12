@@ -1,6 +1,7 @@
 import { SectionWrapper } from "@/components/ui/section-wrapper";
 import { PrimaryButton } from "@/components/ui/buttons";
-export const metadata = { title: "Page not found | ESSCOM", robots: { index: false, follow: false } };
+// Next.js automatically adds a noindex robots directive to not-found responses.
+export const metadata = { title: "Page not found | ESSCOM" };
 export default function NotFound() {
   return (
     <SectionWrapper className="not-found">

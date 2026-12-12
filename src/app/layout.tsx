@@ -17,18 +17,13 @@ const inter = localFont({
 });
 
 export const metadata: Metadata = {
-  ...(deployment.url ? { metadataBase: new URL(deployment.url) } : {}),
+  ...(deployment.indexable && deployment.url === "https://esscom.com.pk" ? { metadataBase: new URL(deployment.url) } : {}),
   title: {
     default: "Queue Management, Biometric Attendance & CCTV Systems in Pakistan | ESSCOM",
     template: "%s | ESSCOM",
   },
   description: "ESSCOM supplies queue management systems, biometric attendance, CCTV, POS and digital signage solutions in Islamabad, Lahore and across Pakistan. Contact us for a quote.",
-  robots: {
-    index: deployment.indexable,
-    follow: deployment.indexable,
-    googleBot: { index: deployment.indexable, follow: deployment.indexable },
-  },
-    icons: { icon: "/icons/queue-favicon.svg" },
+  icons: { icon: "/icons/queue-favicon.svg" },
   openGraph: {
     type: "website", siteName: siteConfig.name, locale: "en_PK",
     ...(deployment.url ? { url: deployment.url, images: [{ url: new URL("/images/esscom-og.png", deployment.url).href, width: 1200, height: 630, alt: "ESSCOM queue management and business technology" }] } : {}),

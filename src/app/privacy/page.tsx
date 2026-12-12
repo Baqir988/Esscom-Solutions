@@ -7,11 +7,14 @@ import { emailHref, telephoneHref } from "@/lib/contact";
 import { PageHero } from "@/components/ui/page-hero";
 import { SectionWrapper } from "@/components/ui/section-wrapper";
 
-export const metadata: Metadata = pageMetadata(
-  "Privacy Policy",
-  "How the ESSCOM website handles information when you browse the site or choose to contact the company.",
-  "/privacy/",
-);
+export const metadata: Metadata = {
+  ...pageMetadata(
+    "Privacy Policy",
+    "How the ESSCOM website handles information when you browse the site or choose to contact the company.",
+    "/privacy/",
+  ),
+  robots: { index: false, follow: false },
+};
 
 const sections = [
   {

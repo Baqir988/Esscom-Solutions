@@ -31,7 +31,10 @@ export function deploymentConfig(env: DeploymentEnvironment) {
   // SITE_INDEXING=staging value must not silently noindex the production site.
   const officialDomain = configured === officialProductionUrl;
   // The explicitly approved public origin is authoritative when Vercel's deployment marker or an old SITE_INDEXING value is missing/stale.
-  const indexable = !preview && (productionDeployment || officialDomain || (env.SITE_INDEXING === "production" && !!configured));
+  // Only the approved public domain may be indexed. `SITE_INDEXING` is an
+  // additional opt-in for local/CI production builds, not permission to index
+  // arbitrary preview or test origins.
+  const indexable = !preview && (productionDeployment || officialDomain);
   if (env.SITE_INDEXING === "production" && !preview && !configured && !productionDeployment)
     throw new Error("Production indexing requires an approved NEXT_PUBLIC_SITE_URL.");
   return { url, indexable };
