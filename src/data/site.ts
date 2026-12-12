@@ -2,7 +2,7 @@ import type { NavigationItem, SiteConfig } from "@/types/site";
 export const siteConfig: SiteConfig = {
   name: "ESSCOM",
   description:
-    "ESSCOM provides queue management technology and business equipment guidance, with offices in Islamabad and Lahore.",
+    "ESSCOM supplies queue management systems and business technology in Pakistan, with its main office in Islamabad and a second office in Lahore.",
   // Official ESSCOM contact details supplied by the company representative.
   // Keep dialable numbers international; phoneDisplay preserves the supplied local format.
   contact: {
@@ -23,7 +23,12 @@ export const siteConfig: SiteConfig = {
       },
     ],
   },
-  socialLinks: [],
+  // Office hours supplied by the company representative (Dec 2026). Sunday: closed.
+  openingHours: [
+    { label: "Monday – Friday", days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "09:00", closes: "16:00", display: "9:00 am – 4:00 pm" },
+    { label: "Saturday", days: ["Saturday"], opens: "10:00", closes: "15:00", display: "10:00 am – 3:00 pm" },
+  ],
+  socialLinks: [{ label: "Facebook", url: "https://www.facebook.com/ESSComEngineering" }],
 };
 export const navigation: NavigationItem[] = [
   { label: "Home", href: "/" },

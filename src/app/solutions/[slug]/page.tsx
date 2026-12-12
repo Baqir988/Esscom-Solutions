@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const solution = getSolution(slug);
   if (!solution) notFound();
-  return pageMetadata(solution.title, solution.metaDescription, `/solutions/${solution.slug}/`);
+  return pageMetadata(solution.seoTitle ?? solution.title, solution.metaDescription, `/solutions/${solution.slug}/`);
 }
 export default async function SolutionPage({ params }: Props) {
   const { slug } = await params;

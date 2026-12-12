@@ -14,6 +14,8 @@ export interface Solution {
   shortTitle: string;
   shortDescription: string;
   metaDescription: string;
+  /** Search-result title; falls back to `title`. Keep under about 50 characters (" | ESSCOM" is added). */
+  seoTitle?: string;
   heroTitle: string;
   heroDescription: string;
   visual: EquipmentVisual;

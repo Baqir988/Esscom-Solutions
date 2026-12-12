@@ -1,4 +1,4 @@
-import { ArrowUpRight, Building2, Mail, MapPin, MessageCircle, PackageSearch, Phone, Settings2, Workflow } from "lucide-react";
+import { ArrowUpRight, Building2, Clock, Mail, MapPin, MessageCircle, PackageSearch, Phone, Settings2, Workflow } from "lucide-react";
 import { siteConfig } from "@/data/site";
 import type { SiteContact } from "@/types/site";
 import { contactActions, directionsHref } from "@/lib/contact";
@@ -37,7 +37,7 @@ export function ContactContent({ contact = siteConfig.contact }: { contact?: Sit
       <PageHero
         eyebrow="CONTACT ESSCOM"
         title="Let's Discuss Your Technology Requirements"
-        description="Contact ESSCOM about queue management technology and business equipment. Find our offices in Islamabad and Lahore."
+        description="Contact ESSCOM about queue management systems and business equipment. Visit our main office in G-14 Islamabad or our Lahore office in Wapda Town."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Contact Us", href: "/contact/" }]}
       />
       <SectionWrapper className="section-white" aria-labelledby="contact-methods-heading">
@@ -57,6 +57,15 @@ export function ContactContent({ contact = siteConfig.contact }: { contact?: Sit
                 : <span className="contact-pending"></span>}
             </article>
           ))}
+          {siteConfig.openingHours.length > 0 && (
+            <article className="contact-card">
+              <Clock size={25} aria-hidden="true" /><h3>Office hours</h3>
+              <p className="contact-value">
+                {siteConfig.openingHours.map((row) => <span key={row.label}>{row.label}: {row.display}<br /></span>)}
+                Sunday: Closed
+              </p>
+            </article>
+          )}
           {locations.length ? locations.map((office) => {
             const directions = directionsHref(office.mapsUrl ?? undefined);
             return <article className="contact-card" key={office.name}>

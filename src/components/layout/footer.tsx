@@ -63,6 +63,13 @@ export function Footer() {
                 {directions && <a href={directions} target="_blank" rel="noopener noreferrer">Directions<span className="sr-only"> (opens Google Maps in a new tab)</span></a>}
               </div>;
             })}
+            {siteConfig.openingHours.length > 0 && (
+              <div>
+                <strong>Office hours</strong>
+                {siteConfig.openingHours.map((row) => <p key={row.label}>{row.label}: {row.display}</p>)}
+                <p>Sunday: Closed</p>
+              </div>
+            )}
             <Link href="/contact/" className="footer-contact-link">
               Contact information <ArrowUpRight size={16} aria-hidden="true" />
             </Link>

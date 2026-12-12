@@ -12,7 +12,7 @@ import { SolutionGrid } from "@/components/solutions/solution-card";
 import { IndustrySection } from "@/components/sections/industry-section";
 import { ApproachSection } from "@/components/sections/approach-section";
 
-export const metadata = pageMetadata("About ESSCOM | Queue Management Solutions in Pakistan", "Learn about ESSCOM and its queue management technology for customer-facing service environments. Contact our Islamabad or Lahore office to discuss your requirements.", "/about/");
+export const metadata = pageMetadata("About ESSCOM | Queue Management Company in Islamabad", "Learn about ESSCOM and its queue management technology for customer-facing service environments. Contact our Islamabad or Lahore office to discuss your requirements.", "/about/");
 export default function AboutPage() {
   return (
     <>

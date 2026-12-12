@@ -147,7 +147,10 @@ const refreshedMedia:Record<string,{file:string;width:number;height:number;alt:s
   "road-blockers":[{file:"road-blocker.jpeg",width:2688,height:1534,alt:"Road blocker."}],
   "turnstile-gates":[{file:"pedestrian-turnstile.jpeg",width:2112,height:1884,alt:"Pedestrian turnstile gate."}],
 };
-function refreshedImages(slug:string):MediaAsset[]{return (refreshedMedia[slug]??[]).map((asset,index)=>({id:`refresh-${slug}-${index+1}`,sourceAssetId:`client-upload-${asset.file}`,src:`/images/catalog-refresh/${asset.file}`,alt:asset.alt,width:asset.width,height:asset.height,approved:true,kind:"photograph",caption:asset.alt,sourceReference:"Client-provided image upload · "+asset.file,websitePlacement:"Product card and detail gallery"}));}
+/** Matches scripts/prepare-catalog-refresh-media.mjs, which writes `<name>-<width>.webp` beside each original. */
+const catalogRefreshWidths=[480,960,1600];
+function refreshedSources(asset:{file:string;width:number;height:number}){const base=asset.file.replace(/\.(jpe?g|png)$/i,"");return catalogRefreshWidths.filter(w=>w<=asset.width).map(w=>({src:`/images/catalog-refresh/${base}-${w}.webp`,width:w,height:Math.round(w*asset.height/asset.width)}));}
+function refreshedImages(slug:string):MediaAsset[]{return (refreshedMedia[slug]??[]).map((asset,index)=>({id:`refresh-${slug}-${index+1}`,sourceAssetId:`client-upload-${asset.file}`,src:`/images/catalog-refresh/${asset.file}`,sources:refreshedSources(asset),alt:asset.alt,width:asset.width,height:asset.height,approved:true,kind:"photograph",caption:asset.alt,sourceReference:"Client-provided image upload · "+asset.file,websitePlacement:"Product card and detail gallery"}));}
 const products:Product[]=[];
 const publicCategoryDescriptions: Record<string, string> = {
   "biometric-access-control": "Attendance terminals and biometric readers support time-recording and controlled-entry workflows.",

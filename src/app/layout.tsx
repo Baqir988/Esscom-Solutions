@@ -19,10 +19,10 @@ const inter = localFont({
 export const metadata: Metadata = {
   ...(deployment.indexable && deployment.url === "https://esscom.com.pk" ? { metadataBase: new URL(deployment.url) } : {}),
   title: {
-    default: "Queue Management, Biometric Attendance & CCTV Systems in Pakistan | ESSCOM",
+    default: "Queue Management, Biometric & CCTV in Islamabad | ESSCOM",
     template: "%s | ESSCOM",
   },
-  description: "ESSCOM supplies queue management systems, biometric attendance, CCTV, POS and digital signage solutions in Islamabad, Lahore and across Pakistan. Contact us for a quote.",
+  description: "ESSCOM supplies queue management systems, biometric attendance, CCTV, POS and digital signage in Islamabad, Lahore and across Pakistan. Contact us for a quote.",
   icons: { icon: "/icons/queue-favicon.svg" },
   openGraph: {
     type: "website", siteName: siteConfig.name, locale: "en_PK",

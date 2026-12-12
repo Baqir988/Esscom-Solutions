@@ -14,9 +14,18 @@ export type SiteContact = {
   mapsUrl: string | null;
   offices?: SiteOffice[];
 };
+/** One row of published opening hours; times are 24-hour HH:MM, Pakistan time. */
+export type OpeningHours = {
+  label: string;
+  days: ("Monday" | "Tuesday" | "Wednesday" | "Thursday" | "Friday" | "Saturday" | "Sunday")[];
+  opens: string;
+  closes: string;
+  display: string;
+};
 export type SiteConfig = {
   name: string;
   description: string;
   contact: SiteContact;
+  openingHours: OpeningHours[];
   socialLinks: { label: string; url: string }[];
 };

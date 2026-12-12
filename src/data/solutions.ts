@@ -273,14 +273,16 @@ export const solutions: Solution[] = [
     published: true,
     shortDescription:
       "Give service visits a clear sequence with ticket-based queues, counter displays, and an organized customer flow.",
+    seoTitle: "Queue Management System in Islamabad & Lahore",
     metaDescription:
-      "Explore queue management systems, ticketing and counter displays for service environments in Islamabad, Lahore and across Pakistan.",
-    heroTitle: "Bring clarity to every step of the queue.",
+      "Queue management system in Islamabad and Lahore: ticket kiosks, counter displays and operator keypads for banks, hospitals and offices. Contact ESSCOM.",
+    heroTitle: "Queue Management System in Islamabad & Lahore",
     heroDescription:
-      "A visible sequence from arrival to the service counter, built around the way your organization serves people.",
+      "Bring clarity to every step of the queue: a visible sequence from arrival to the service counter, built around the way your organization serves people.",
     overview: [
       "Queue management gives a service visit an understandable sequence: obtain a ticket, wait for the relevant number, and proceed to the indicated counter. A clear relationship between tickets, displays, and counter organization helps visitors understand the next step.",
       "The ESS-Queue Management System brings ticketing and counter-display concepts together for a clear service sequence. Queue management can be applied in banks, healthcare reception areas, public agencies, utilities and other customer-facing services.",
+      "ESSCOM supplies queue management systems from its main office in G-14, Islamabad, and its second office in Wapda Town, Lahore. Organizations in Islamabad, Lahore and other cities in Pakistan can contact either office to discuss the right setup.",
     ],
     features: [
       {
@@ -386,6 +388,11 @@ export const solutions: Solution[] = [
         question: "Can a queue system guarantee shorter waiting times?",
         answer:
           "No waiting-time reduction is guaranteed. A queue system can help communicate and organize the sequence, while actual waiting time also depends on staffing, demand, service duration, and operating procedures.",
+      },
+      {
+        question: "Where does ESSCOM supply queue management systems?",
+        answer:
+          "ESSCOM’s main office is in G-14, Islamabad, and its second office is in Wapda Town, Lahore. Contact either office by phone, WhatsApp or email to discuss a queue management system for your organization in Islamabad, Lahore or elsewhere in Pakistan.",
       },
     ],
     relatedSlugs: [

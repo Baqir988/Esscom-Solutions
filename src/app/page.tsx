@@ -17,8 +17,8 @@ import { WhyEsscom } from "@/components/sections/why-esscom";
 import { companyIntroduction, capabilityHighlights } from "@/data/company";
 
 export const metadata = pageMetadata(
-  "Queue Management, Biometric Attendance & CCTV Systems in Pakistan | ESSCOM",
-  "ESSCOM supplies queue management systems, biometric attendance, CCTV, POS and digital signage solutions in Islamabad, Lahore and across Pakistan. Contact us for a quote.",
+  "Queue Management, Biometric & CCTV in Islamabad | ESSCOM",
+  "ESSCOM supplies queue management systems, biometric attendance, CCTV, POS and digital signage in Islamabad, Lahore and across Pakistan. Contact us for a quote.",
   "/",
 );
 export default function Home() {
