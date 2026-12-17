@@ -16,6 +16,8 @@ const eslintConfig = defineConfig([
     "test-results/**",
     "artifacts/**",
     "private/**",
+    // Local editor tooling, not part of the website.
+    ".github/modernize/**",
   ]),
 ]);
 
