@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 // Discovered through next.config.ts only when approved products exist.
 import { notFound } from "next/navigation";
 import { getProduct, publishedProducts } from "@/data/products";
-import { getProductCategory } from "@/data/product-categories";
 import type { Product } from "@/types/catalog";
 import { ProductDetail } from "@/components/catalog/product-detail";
 export const dynamicParams = false;
@@ -36,9 +35,10 @@ function productSeoTitle(product: Product) {
   return `${withPlace} | ESSCOM`.length <= 60 ? withPlace : product.name;
 }
 function productSeoDescription(product: Product) {
-  const category = getProductCategory(product.categoryId);
-  if (!category || product.divisionAttribution === "other-division") return product.description;
-  return `${product.name} from ESSCOM in Islamabad and Lahore. ${category.description} Call or WhatsApp for price and details.`;
+  // Each product has its own summary; the closing line is the longest one that still fits in search results.
+  const closings = [" Call or WhatsApp ESSCOM in Islamabad or Lahore for a quotation.", " Request a quote from ESSCOM in Islamabad or Lahore.", " Request a quote from ESSCOM.", ""];
+  const closing = closings.find((text) => product.description.length + text.length <= 160) ?? "";
+  return product.description + closing;
 }
 /** A mid-size WebP copy of the product photo for link previews (Facebook, WhatsApp). */
 function productSocialImage(product: Product) {

@@ -1,19 +1,37 @@
 import type { EquipmentVisual } from "@/types/solution";
+
+/** Internal only: which group division the company profile places this category under. Never rendered. */
 export type ProductAttribution = "esscom-confirmed" | "other-division" | "unconfirmed";
-export interface ProductCategory { id:string; title:string; shortTitle:string; description:string; visual:EquipmentVisual; sourcePages:number[]; attribution:ProductAttribution; divisionLabel:string; catalogNote:string; }
+export interface ProductCategory {
+  id: string;
+  title: string;
+  shortTitle: string;
+  description: string;
+  visual: EquipmentVisual;
+  sourcePages: number[];
+  attribution: ProductAttribution;
+  /** Range name shown on the product page, only where the product carries its own brand. */
+  brand?: string;
+}
+
+const profileFabricationPages = [32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46];
+
+/**
+ * All known categories. Pages must use `publicCategories` from ./products instead:
+ * a category with no public products is never rendered, linked or added to the sitemap.
+ */
 export const productCategories: ProductCategory[] = [
- {id:"biometric-access-control",title:"Biometric Attendance & Access Control",shortTitle:"Attendance & Access",description:"Attendance terminals, fingerprint and facial recognition devices, RFID readers, and door-access equipment.",visual:"biometric",sourcePages:[12,13,14,15,16],attribution:"unconfirmed",divisionLabel:"Equipment category",catalogNote:"Explore attendance and entry-control equipment for workplace operations."},
- {id:"office-presentation",title:"Office Automation & Presentation",shortTitle:"Office & Presentation",description:"Office automation, presentation and workplace equipment for everyday business environments.",visual:"pos",sourcePages:[4,12],attribution:"unconfirmed",divisionLabel:"Equipment category",catalogNote:"Explore office and presentation equipment for workplace needs."},
- {id:"pos-retail",title:"Point-of-Sale & Retail Equipment",shortTitle:"POS & Retail",description:"POS terminals, electronic cash registers, barcode scanners, receipt printers and cash drawers.",visual:"pos",sourcePages:[19],attribution:"unconfirmed",divisionLabel:"Equipment category",catalogNote:"Explore retail and checkout equipment categories for transaction workflows."},
- {id:"queue-management",title:"Queue Management Systems",shortTitle:"Queue Management",description:"Ticketing, counter displays and service-flow equipment associated with the ESS-Queue Management System.",visual:"queue",sourcePages:[20,21,30,31],attribution:"esscom-confirmed",divisionLabel:"ESSCOM queue system",catalogNote:"Discuss queue ticketing and counter-display requirements with ESSCOM."},
- {id:"cctv-surveillance",title:"CCTV & Surveillance",shortTitle:"CCTV & Surveillance",description:"Indoor and outdoor cameras, video recording equipment and surveillance accessories.",visual:"camera",sourcePages:[22,23,24],attribution:"unconfirmed",divisionLabel:"Equipment category",catalogNote:"Explore camera and video-recording equipment for site monitoring needs."},
- {id:"digital-signage",title:"Digital Signage & LED/SMD Displays",shortTitle:"Digital Signage",description:"Digital signage displays and LED/SMD screen categories for visual information and announcements.",visual:"display",sourcePages:[28,29],attribution:"unconfirmed",divisionLabel:"Equipment category",catalogNote:"Explore digital display categories for business communication environments."},
- {id:"it-communications",title:"IT & Communication Equipment",shortTitle:"IT & Communication",description:"Telephony, networking, computing and communication equipment for business environments.",visual:"pos",sourcePages:[4,10,11,12],attribution:"unconfirmed",divisionLabel:"Equipment category",catalogNote:"Explore IT and communication equipment categories for workplace operations."},
- {id:"power-backup",title:"Power, UPS & Backup Equipment",shortTitle:"Power & Backup",description:"UPS equipment, batteries, generators and related backup-power categories.",visual:"display",sourcePages:[12,25],attribution:"unconfirmed",divisionLabel:"Equipment category",catalogNote:"Explore backup-power equipment types for operational continuity planning."},
- {id:"smart-lockers",title:"Smart Lockers",shortTitle:"Smart Lockers",description:"Secure storage lockers and related access software and reporting concepts.",visual:"rfid",sourcePages:[18],attribution:"other-division",divisionLabel:"TECHNOVATION",catalogNote:"Smart locker references appear under the TECHNOVATION name."},
- {id:"solar-products",title:"Solar Products & Accessories",shortTitle:"Solar Products",description:"Solar panels, UPS, charge carts, DC home products, lighting, pumps and related accessories.",visual:"display",sourcePages:[25,27],attribution:"other-division",divisionLabel:"Techno Solar",catalogNote:"Solar product references are grouped under the Techno Solar name."},
- {id:"cnc-fabrication",title:"CNC Cutting & Fabrication Services",shortTitle:"CNC & Fabrication",description:"CNC laser cutting and metal fabrication service categories.",visual:"camera",sourcePages:[26,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46],attribution:"other-division",divisionLabel:"Wallers",catalogNote:"Fabrication service references appear under the Wallers name."},
- {id:"physical-security",title:"Physical Security & Fabricated Equipment",shortTitle:"Security Equipment",description:"Gates, barriers, turnstiles, road blockers and steel security equipment categories.",visual:"rfid",sourcePages:[5,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46],attribution:"other-division",divisionLabel:"Fabrication",catalogNote:"Physical security equipment references are grouped with fabrication categories."},
- {id:"household-electronics",title:"Household & General Electronics",shortTitle:"General Electronics",description:"Household electronics and general products for home and office environments.",visual:"display",sourcePages:[4,25],attribution:"unconfirmed",divisionLabel:"Equipment category",catalogNote:"Explore general electronics categories for home and office environments."},
+  { id: "biometric-access-control", title: "Biometric Attendance & Access Control", shortTitle: "Attendance & Access", description: "Fingerprint, face and card terminals for staff attendance, with locks and readers for controlled doors.", visual: "biometric", sourcePages: [12, 13, 14, 15, 16], attribution: "unconfirmed" },
+  { id: "queue-management", title: "Queue Management Equipment", shortTitle: "Queue Management", description: "Ticket kiosks, counter displays and operator keypads that keep service halls calm and organised.", visual: "queue", sourcePages: [20, 21, 30, 31], attribution: "esscom-confirmed" },
+  { id: "cctv-surveillance", title: "CCTV & Surveillance", shortTitle: "CCTV & Surveillance", description: "Indoor and outdoor cameras, video recorders and monitoring equipment for homes, shops and large sites.", visual: "camera", sourcePages: [22, 23, 24], attribution: "unconfirmed" },
+  { id: "pos-retail", title: "Point-of-Sale & Retail Equipment", shortTitle: "POS & Retail", description: "POS terminals, cash registers, barcode scanners, receipt printers and cash drawers for faster checkout.", visual: "pos", sourcePages: [19], attribution: "unconfirmed" },
+  { id: "digital-signage", title: "Digital Signage & LED Displays", shortTitle: "Digital Signage", description: "Indoor and outdoor LED and SMD screens for advertising, announcements and public information.", visual: "display", sourcePages: [28, 29], attribution: "unconfirmed" },
+  { id: "physical-security", title: "Gates, Barriers & Physical Security", shortTitle: "Gates & Barriers", description: "Sliding gates, turnstiles, road blockers and parking barriers for controlling people and vehicles.", visual: "rfid", sourcePages: [5, ...profileFabricationPages], attribution: "other-division" },
+  { id: "solar-products", title: "Solar Products & Accessories", shortTitle: "Solar Products", description: "Solar panels and mounting structures for homes, businesses and farms.", visual: "display", sourcePages: [25, 27], attribution: "other-division", brand: "Techno Solar" },
+  { id: "power-backup", title: "Power & Backup Equipment", shortTitle: "Power & Backup", description: "Generators and sealed batteries that keep essential equipment running during power cuts.", visual: "display", sourcePages: [12, 25], attribution: "unconfirmed" },
+  { id: "it-communications", title: "IT & Communication Equipment", shortTitle: "IT & Communication", description: "Telephone exchanges, networking, laptops and conference equipment for connected offices.", visual: "pos", sourcePages: [4, 10, 11, 12], attribution: "unconfirmed" },
+  { id: "office-presentation", title: "Office & Presentation Equipment", shortTitle: "Office & Presentation", description: "Projectors, screens, paper shredders and fire alarm equipment for offices and institutions.", visual: "pos", sourcePages: [4, 12], attribution: "unconfirmed" },
+  { id: "smart-lockers", title: "Smart Lockers", shortTitle: "Smart Lockers", description: "Electronic lockers for secure parcel collection and shared storage.", visual: "rfid", sourcePages: [18], attribution: "other-division", brand: "Technovation" },
+  { id: "cnc-fabrication", title: "CNC Cutting & Fabrication Services", shortTitle: "CNC & Fabrication", description: "CNC laser cutting and metal fabrication services.", visual: "camera", sourcePages: [26, ...profileFabricationPages], attribution: "other-division", brand: "Wallers" },
 ];
-export const getProductCategory=(id:string)=>productCategories.find((item)=>item.id===id);
+export const getProductCategory = (id: string) => productCategories.find((item) => item.id === id);
