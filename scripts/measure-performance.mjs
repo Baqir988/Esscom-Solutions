@@ -9,7 +9,7 @@ await mkdir("artifacts", { recursive: true });
 const chrome = await launch({ chromeFlags: ["--headless=new"], chromePath: explicitChromePath });
 const records = [];
 try {
-  for (const path of ["/", "/products/", "/contact/"]) {
+  for (const path of ["/", "/products/", "/products/es-900p-weatherproof-camera/", "/solutions/cctv-surveillance/", "/contact/"]) {
     const result = await lighthouse(new URL(path, origin).href, { port: chrome.port, output: "json", onlyCategories: ["performance", "accessibility", "best-practices", "seo"], logLevel: "error" });
     const { lhr } = result;
     const record = { path, lighthouseVersion: lhr.lighthouseVersion, userAgent: lhr.userAgent, scores: Object.fromEntries(Object.entries(lhr.categories).map(([key, value]) => [key, Math.round(value.score * 100)])), lcpMs: lhr.audits["largest-contentful-paint"].numericValue, cls: lhr.audits["cumulative-layout-shift"].numericValue, tbtMs: lhr.audits["total-blocking-time"].numericValue, failedAudits: Object.values(lhr.audits).filter((audit) => audit.score !== null && audit.score < 1).map(({ id, title, displayValue }) => ({ id, title, displayValue })) };

@@ -14,6 +14,17 @@ const pages = [
   "/contact/",
   "/privacy/",
   "/solutions/queue-management/",
+  "/solutions/cctv-surveillance/",
+  "/solutions/biometric-access-control/",
+  "/solar-load-calculator/",
+];
+const missing = [
+  "/missing-page/",
+  "/solutions/unknown/",
+  "/solutions/point-of-sale/",
+  "/solutions/digital-signage/",
+  "/products/unapproved/",
+  "/projects/unapproved/",
 ];
 const assets = new Set();
 assets.add("/robots.txt");
@@ -40,24 +51,14 @@ for (const asset of assets) {
     `Empty asset: ${asset}`,
   );
 }
-for (const path of [
-  "/missing-page/",
-  "/solutions/unknown/",
-  "/solutions/cctv-surveillance/",
-  "/solutions/biometric-access-control/",
-  "/solutions/point-of-sale/",
-  "/solutions/digital-signage/",
-  "/solutions/it-communication/",
-  "/products/unapproved/",
-  "/projects/unapproved/",
-]) {
+for (const path of missing) {
   const response = await fetch(new URL(path, origin));
   assert.equal(response.status, 404, `Expected 404: ${path}`);
   assert(
-    (await response.text()).includes("Return to homepage"),
+    (await response.text()).includes("We could not find that page"),
     `Missing custom 404: ${path}`,
   );
 }
 console.log(
-  `PASS: ${pages.length} direct routes, ${assets.size} static assets, and 9 missing/unpublished-route 404s at ${origin}.`,
+  `PASS: ${pages.length} direct routes, ${assets.size} static assets, and ${missing.length} missing/unpublished-route 404s at ${origin}.`,
 );

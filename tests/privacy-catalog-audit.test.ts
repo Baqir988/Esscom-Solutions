@@ -9,9 +9,9 @@ import { products, publishedProducts, productImageExclusion } from "../src/data/
 import { productCategories } from "../src/data/product-categories";
 
 test("public product cards and detail routes only include relevant, usable image records", () => {
-  assert.equal(products.length, 113);
-  assert.equal(publishedProducts.length, 68);
-  assert.equal(productCategories.length, 13);
+  assert.equal(products.length, 105);
+  assert.equal(publishedProducts.length, 60);
+  assert.equal(productCategories.length, 12);
   for (const product of publishedProducts) {
     const image = product.images[0];
     assert.ok(image?.approved, `${product.name} has an approved image`);
@@ -23,7 +23,7 @@ test("public product cards and detail routes only include relevant, usable image
   assert.ok(productCategories.every(category => publishedProducts.some(product => product.categoryId === category.id) || category.id === "cnc-fabrication"));
 });
 
-test("privacy route contains the complete implementation-specific policy and verified contact links", () => {
+test("privacy route contains the complete implementation-specific policy and contact links", () => {
   const html = renderToStaticMarkup(createElement(PrivacyPolicyPage)).replaceAll("&#x27;", "'").replaceAll("&#39;", "'");
   for (const heading of [
     "Introduction", "Information We Collect", "Personal Information Provided by Users",
@@ -32,8 +32,8 @@ test("privacy route contains the complete implementation-specific policy and ver
     "Your Choices and Requests", "Children's Privacy", "Updates to This Privacy Policy", "Contact Information",
   ]) assert.ok(html.includes(heading), `privacy section ${heading} exists`);
   assert.match(html, /href="tel:\+923218505044"/);
-  assert.match(html, /href="mailto:Technoworld\.int@gmail\.com\?/);
-  assert.match(html, /Last updated: December 4, 2026/);
+  assert.doesNotMatch(html, /technoworld/i);
+  assert.match(html, /Last updated: December 17, 2026/);
   const route = readFileSync(resolve("src/app/privacy/page.tsx"), "utf8");
   assert.ok(!route.includes("awaiting review"));
 });

@@ -5,7 +5,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { contactActions, directionsHref, emailHref, inquiryMessage, normalizePhone, telephoneHref, whatsappHref } from "../src/lib/contact";
 import { pageMetadata } from "../src/lib/metadata";
 import { ContactContent } from "../src/components/contact/contact-content";
-import { siteConfig } from "../src/data/site";
+import { EMAIL, siteConfig } from "../src/data/site";
 import type { SiteContact } from "../src/types/site";
 
 // Synthetic contact fixtures are never included in src or public output.
@@ -53,39 +53,36 @@ test("directions accept approved Google Maps hosts and reject misleading or unsa
   for (const url of [null, "javascript:alert(1)", "http://maps.google.com/", "https://google.com.evil.test/maps", "https://www.google.com/search", "https://user:password@maps.google.com/"])
     assert.equal(directionsHref(url), undefined);
 });
-test("contact pending state is useful without fake actions, forms, or locations", () => {
+test("contact page without any channel shows no dead links, form or address", () => {
   const html = renderToStaticMarkup(createElement(ContactContent, { contact: pending }));
-  assert(html.includes("Contact options are not currently listed"));
-  assert(/href="\/solutions\/?"/.test(html));
   assert.equal((html.match(/<details/g) ?? []).length, 4);
   assert.equal((html.match(/<h1/g) ?? []).length, 1);
   assert(!/href="(?:mailto:|tel:|https:\/\/wa.me)/.test(html));
   assert(!html.includes("<form"));
   assert(!html.includes("<address"));
 });
-test("configured contact page renders working channels and safe map links", () => {
+test("configured contact page renders working channels, the enquiry form and safe map links", () => {
   const html = renderToStaticMarkup(createElement(ContactContent, { contact: configured }));
   for (const fragment of ["tel:+12025550100", "https://wa.me/12025550101", "mailto:inquiry@example.test", "Test office", 'rel="noopener noreferrer"']) assert(html.includes(fragment));
-  assert(!html.includes("Not yet available"));
-  assert(!html.includes("cannot currently be sent"));
+  assert(html.includes("<form"));
   const addressOnly = renderToStaticMarkup(createElement(ContactContent, { contact: { ...pending, address: "Test office" } }));
   assert(addressOnly.includes("<address"));
   assert(!addressOnly.includes('href="https://www.google.com'));
 });
-test("official ESSCOM contact details produce correctly formatted phone, WhatsApp, and email links", () => {
+test("official ESSCOM contact details produce correctly formatted links and no email until one is supplied", () => {
   const actions = contactActions();
-  assert.deepEqual(actions.map((action) => action.id), ["whatsapp", "email", "phone"]);
+  assert.equal(siteConfig.contact.email, EMAIL);
+  assert.deepEqual(actions.map((action) => action.id), EMAIL ? ["whatsapp", "email", "phone"] : ["whatsapp", "phone"]);
   assert.equal(actions.find((action) => action.id === "phone")?.href, "tel:+923218505044");
   const whatsapp = new URL(actions.find((action) => action.id === "whatsapp")!.href);
   assert.equal(whatsapp.origin + whatsapp.pathname, "https://wa.me/923218505044");
-  assert.equal(actions.find((action) => action.id === "email")?.href.split("?")[0], "mailto:Technoworld.int@gmail.com");
   const html = renderToStaticMarkup(createElement(ContactContent));
-  assert(html.includes("03218505044"));
-  assert(html.includes("Technoworld.int@gmail.com"));
+  assert(html.includes("0321 8505044"));
+  assert(!/technoworld|gmail\.com/i.test(html));
   assert(html.includes("tel:+923218505044"));
   assert(html.includes("https://wa.me/923218505044"));
   assert(html.includes("Islamabad Office"));
-  assert(html.includes("Plot no.2 &amp; 3, Main Road # 2, Near Sirinagar Highway, G-14 Islamabad."));
+  assert(html.includes("Plot no. 2 &amp; 3, Main Road # 2, Near Srinagar Highway, G-14 Islamabad."));
   assert(html.includes("Lahore Office"));
   assert(html.includes("269k-1, Wapda Town Lahore."));
   assert.equal(siteConfig.contact.phone, "+923218505044");

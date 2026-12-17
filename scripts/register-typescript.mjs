@@ -1,7 +1,7 @@
 // Test-only loader: use the already installed TypeScript compiler, no new runtime dependency.
 import { registerHooks, createRequire } from "node:module";
 import { readFileSync, existsSync, statSync } from "node:fs";
-import { resolve, extname } from "node:path";
+import { resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import ts from "typescript";
 const root = resolve(".");
@@ -19,7 +19,7 @@ registerHooks({
       context.parentURL?.startsWith("file:")
     )
       path = fileURLToPath(new URL(specifier, context.parentURL));
-    if (path && !extname(path)) {
+    if (path && !existsSync(path + "/") && !/\.[cm]?[jt]sx?$/.test(path)) {
       for (const extension of [".ts", ".tsx"])
         if (existsSync(path + extension))
           return {

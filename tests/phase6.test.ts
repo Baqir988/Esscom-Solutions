@@ -61,7 +61,7 @@ test("client-supplied category brochure images are approved without approving br
     assert.ok(image.caption, "public image captions should describe the pictured equipment");
     assert.doesNotMatch(image.caption ?? "", /availability|attribution|profile reference/i);
   }
-  assert.deepEqual(publishedSolutions.map((item) => item.slug), ["queue-management"]);
+  assert.deepEqual(publishedSolutions.map((item) => item.slug), ["queue-management", "cctv-surveillance", "biometric-access-control"]);
   assert.equal(solutionMedia("queue-management")?.id, "brochure-queue");
   assert.equal(equipmentMedia("electric-lock")?.id, "brochure-access-control");
   assert.equal(Object.keys(mediaPlacements.solutions).length, 3);

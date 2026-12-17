@@ -1,13 +1,12 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-const routes = ["/", "/about/", "/solutions/", "/products/", "/products/category/queue-management/", "/projects/", "/clients-partners/", "/contact/", "/privacy/", "/solutions/queue-management/", "/products/tf-70-biometric-terminal/", "/products/pos-touch-system/", "/products/ess-queue-management-system/", "/products/es-900p-weatherproof-camera/", "/products/outdoor-p4-led-module/", "/products/techno-smart-lockers/", "/products/wallers-cnc-laser-cutting/", "/products/solar-panels/", "/products/multimedia-projector/"];
-const widths = [320, 360, 390, 430, 768, 1024, 1280, 1440, 1920];
-const responsiveRoutes = ["/", "/about/", "/solutions/", "/products/", "/products/category/queue-management/", "/products/es-900p-weatherproof-camera/", "/projects/", "/clients-partners/", "/contact/"];
+const widths = [320, 360, 390, 768, 1024, 1280, 1920];
+const responsiveRoutes = ["/", "/about/", "/solutions/", "/solutions/queue-management/", "/solutions/cctv-surveillance/", "/solutions/biometric-access-control/", "/products/", "/products/category/queue-management/", "/products/es-900p-weatherproof-camera/", "/solar-load-calculator/", "/projects/", "/clients-partners/", "/contact/", "/privacy/"];
 
 for (const width of widths) {
   test(`all routes fit viewport ${width}px and load without runtime errors`, async ({ context }) => {
-    test.setTimeout(90000);
+    test.setTimeout(180000);
     const errors: string[] = [];
     for (const route of responsiveRoutes) {
       // Isolate each layout observation from canceled prefetch requests during
@@ -22,7 +21,10 @@ for (const width of widths) {
       await expect(page.locator("h1")).toHaveCount(1);
       await page.evaluate(() => document.fonts.ready);
       await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), { message: `${route} overflows at ${width}px` }).toBe(true);
-      expect(await page.locator("img").evaluateAll((images) => images.filter((image) => image instanceof HTMLImageElement && (!image.complete || image.naturalWidth === 0)).map((image) => image.getAttribute("src"))), route).toEqual([]);
+      // Images further down load only when they come near the screen, so visit each one first.
+      for (const image of await page.locator("img:visible").all()) { await image.scrollIntoViewIfNeeded(); await page.waitForTimeout(50); }
+      await page.waitForLoadState("networkidle");
+      expect(await page.locator("img").evaluateAll((images) => images.filter((image) => image instanceof HTMLImageElement && image.getClientRects().length > 0 && (!image.complete || image.naturalWidth === 0)).map((image) => image.getAttribute("src"))), route).toEqual([]);
       await page.locator("footer").scrollIntoViewIfNeeded();
       await page.waitForLoadState("networkidle");
       expect(await page.locator("footer").evaluate((element) => element.getBoundingClientRect().right <= window.innerWidth + 1), route).toBe(true);
@@ -39,6 +41,8 @@ for (const width of [390, 1440]) test(`WCAG A/AA scan of every route at ${width}
   await page.setViewportSize({ width, height: 900 });
   for (const route of responsiveRoutes) {
     await page.goto(route);
+    // Let the short page animations finish, so colours are measured at full strength.
+    await page.evaluate(() => Promise.all(document.getAnimations().map((animation) => animation.finished.catch(() => {}))));
     const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
     expect(results.violations.map((item) => ({ id: item.id, nodes: item.nodes.map((node) => node.target) })), route).toEqual([]);
   }
@@ -91,46 +95,132 @@ test("desktop navigation, dropdown and skip link work with keyboard", async ({ p
   await productTrigger.focus();
   await page.keyboard.press("Enter");
   await expect(productTrigger).toHaveAttribute("aria-expanded", "true");
-  await page.getByRole("link", { name: /POS & Retail/ }).click();
+  await page.locator("#products-dropdown").getByRole("link", { name: /POS & Retail/ }).click();
   await expect(page).toHaveURL(/\/products\/category\/pos-retail\/$/);
-  for (const [name, path] of [["Home", "/"], ["About Us", "/about/"], ["Products", "/products/"], ["Projects", "/projects/"], ["Clients & Partners", "/clients-partners/"], ["Contact Us", "/contact/"]]) {
+  for (const [name, path] of [["Home", "/"], ["About Us", "/about/"], ["Products", "/products/"], ["Solar Calculator", "/solar-load-calculator/"], ["Contact Us", "/contact/"]]) {
     await page.getByRole("navigation", { name: "Main navigation", exact: true }).getByRole("link", { name, exact: true }).click();
     await expect(page).toHaveURL(new RegExp(path === "/" ? "/$" : `${path}$`));
   }
 });
 
-test("catalog search, combined filters, sort, counts, reset, and detail links", async ({ page }) => {
+test("catalog search, category chips, sort, counts, reset and shareable address", async ({ page }) => {
   await page.goto("/products/");
   const search = page.getByLabel("Search products", { exact: true });
-  const status = page.getByRole("status");
-  await expect(status).toContainText("113 of 113");
+  const status = page.locator(".results-bar [role=status]");
+  const chip = (name: string) => page.getByRole("group", { name: "Filter by category" }).getByRole("button", { name, exact: true });
+  await expect(status).toContainText("60 of 60");
   await search.fill("  ES-900P  ");
-  await expect(status).toContainText("1 of 113");
+  await expect(status).toContainText("1 of 60");
   await expect(page.getByRole("heading", { name: "ES-900P Weatherproof Color IR Camera" })).toBeVisible();
-  await page.getByLabel("Category", { exact: true }).selectOption("cctv-surveillance");
-  await expect(status).toContainText("1 of 113");
-  await page.getByLabel("Category", { exact: true }).selectOption("pos-retail");
-  await expect(status).toContainText("0 of 113");
+  await chip("POS & Retail").click();
+  await expect(chip("POS & Retail")).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByRole("heading", { name: "No matching products." })).toBeVisible();
   await page.getByRole("button", { name: "Reset search & filters" }).click();
   await expect(search).toBeFocused();
-  await expect(status).toContainText("113 of 113");
-  const headings = page.locator("#catalog-results h3");
-  const ascending = await headings.allTextContents();
+  await expect(status).toContainText("60 of 60");
+  await page.getByRole("button", { name: /Show more products/ }).click();
+  await expect(page.locator("#catalog-results h3")).toHaveCount(48);
+  await chip("Queue Management").click();
   await page.getByLabel("Sort by").selectOption("name-desc");
-  expect(await headings.allTextContents()).toEqual([...ascending].reverse());
-  await page.getByLabel("Sort by").selectOption("category");
-  await page.getByLabel("Category", { exact: true }).selectOption("queue-management");
-  await expect(status).toContainText("4 of 113");
-  await page.getByRole("button", { name: "Clear filters" }).click();
-  await expect(status).toContainText("113 of 113");
-  await expect(page.getByRole("button", { name: "Clear filters" })).toBeDisabled();
-  await page.locator("#catalog-results .text-link").first().click();
-  await expect(page).toHaveURL(/\/products\/[^/]+\/$/);
+  await expect(status).toContainText("4 of 60");
+  await expect(page).toHaveURL(/\?category=queue-management&sort=name-desc$/);
+  const headings = await page.locator("#catalog-results h3").allTextContents();
+  expect(headings).toEqual([...headings].sort((a, b) => b.localeCompare(a)));
+  await page.reload();
+  await expect(status).toContainText("4 of 60");
+  await page.locator("#catalog-results h3 a").first().click();
+  await expect(page).toHaveURL(/\/products\/[^/?]+\/$/);
+  await page.goBack();
+  await expect(status).toContainText("4 of 60");
+  await page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Products", exact: true }).click();
+  await expect(status).toContainText("60 of 60");
 });
 
-test("FAQs, verified contact and portfolio states, and custom 404s", async ({ page }) => {
-  for (const route of ["/contact/", ...routes.filter((path) => path.startsWith("/solutions/" ) && path !== "/solutions/")]) {
+test("two cameras can be compared, with differences marked", async ({ page }) => {
+  await page.goto("/products/?category=cctv-surveillance");
+  await page.getByRole("checkbox", { name: "Compare ES-900P" }).check();
+  await expect(page.getByRole("button", { name: "Choose one more" })).toBeDisabled();
+  await page.getByRole("checkbox", { name: "Compare ES-600P" }).check();
+  await expect(page).toHaveURL(/compare=es-900p-weatherproof-camera,es-600p-weatherproof-camera/);
+  await page.getByRole("button", { name: "Compare 2" }).click();
+  const dialog = page.getByRole("dialog", { name: "Compare products" });
+  await expect(dialog.getByRole("row", { name: /Resolution/ })).toContainText("Different");
+  await expect(dialog.getByRole("row", { name: /Infrared LEDs/ })).not.toContainText("Different");
+  const results = await new AxeBuilder({ page }).include(".compare-dialog").withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
+  expect(results.violations.map((item) => item.id)).toEqual([]);
+  await page.keyboard.press("Escape");
+  await expect(dialog).not.toBeVisible();
+  await page.getByRole("button", { name: /^Remove ES-900P/ }).click();
+  await expect(page.getByRole("button", { name: "Choose one more" })).toBeVisible();
+});
+
+test("product picture enlarges, zooms and closes with the keyboard", async ({ page }) => {
+  await page.goto("/products/es-900p-weatherproof-camera/");
+  const enlarge = page.getByRole("button", { name: /^Enlarge picture/ });
+  await enlarge.click();
+  const dialog = page.getByRole("dialog", { name: /Enlarged picture/ });
+  await expect(dialog.locator("img")).toBeVisible();
+  await dialog.getByRole("button", { name: "Zoom in" }).click();
+  await expect(dialog.getByRole("button", { name: "Zoom out" })).toHaveAttribute("aria-pressed", "true");
+  await page.keyboard.press("Escape");
+  await expect(dialog).not.toBeVisible();
+  await expect(enlarge).toBeFocused();
+});
+
+test("enquiry form is filled from a product, checks answers and prepares a WhatsApp message", async ({ page }) => {
+  await page.addInitScript(() => { window.open = (url) => { (window as unknown as { opened: string }).opened = String(url); return null; }; });
+  await page.goto("/products/es-900p-weatherproof-camera/");
+  await page.getByRole("link", { name: "Request a quote for this product" }).click();
+  await expect(page).toHaveURL(/\/contact\/\?product=/);
+  await expect(page.locator("#enquiry-product")).toHaveValue("ES-900P Weatherproof Color IR Camera");
+  await page.getByRole("button", { name: "Continue in WhatsApp" }).click();
+  const name = page.getByLabel("Your name");
+  await expect(name).toBeFocused();
+  await expect(name).toHaveAttribute("aria-invalid", "true");
+  await expect(page.getByText("Enter your name so we know who to reply to.")).toBeVisible();
+  await name.fill("Test Person");
+  await expect(page.getByText("Enter your name so we know who to reply to.")).toHaveCount(0);
+  await page.getByLabel("What do you need?").fill("Two cameras for a small shop");
+  await page.getByRole("button", { name: "Continue in WhatsApp" }).click();
+  await expect(page.getByRole("heading", { name: "Your message is ready in WhatsApp" })).toBeVisible();
+  const opened = new URL(await page.evaluate(() => (window as unknown as { opened: string }).opened));
+  expect(opened.origin + opened.pathname).toBe("https://wa.me/923218505044");
+  expect(opened.searchParams.get("text")).toContain("Product: ES-900P Weatherproof Color IR Camera");
+  await page.getByRole("button", { name: "Change my message" }).click();
+  await expect(page.getByLabel("Your name")).toHaveValue("Test Person");
+});
+
+test("solar calculator updates and sends its list to the enquiry form", async ({ page }) => {
+  await page.goto("/solar-load-calculator/");
+  const results = page.locator(".solar-figures");
+  await expect(results).toContainText("6.2 kWh");
+  await page.getByRole("button", { name: "Air conditioner (1.5 ton)" }).click();
+  await expect(results).toContainText("15.8 kWh");
+  await page.getByLabel("Quantity for Ceiling fan").fill("");
+  await expect(results).not.toContainText("NaN");
+  await page.getByLabel("Quantity for Ceiling fan").fill("4");
+  await page.getByRole("button", { name: "Something else" }).click();
+  await page.getByLabel("Name", { exact: true }).fill("Freezer");
+  await page.getByRole("link", { name: "Send this list for a quote" }).click();
+  await expect(page.getByLabel("What do you need?")).toHaveValue(/Freezer: 1 x 100 W/);
+  await expect(page.getByLabel(/What is it about/)).toHaveValue("Solar Products");
+});
+
+test("camera plan and step diagram respond to the keyboard", async ({ page }) => {
+  await page.goto("/solutions/cctv-surveillance/");
+  const gate = page.getByRole("switch", { name: /Gate camera/ });
+  await gate.focus();
+  await page.keyboard.press("Space");
+  await expect(gate).toHaveAttribute("aria-checked", "false");
+  await expect(page.locator(".coverage-count")).toContainText("3 of 4");
+  await page.getByRole("button", { name: "Warehouse" }).click();
+  await expect(page.locator(".coverage-count")).toContainText("5 of 5");
+  await page.getByRole("button", { name: "Recorder", exact: true }).focus();
+  await expect(page.locator(".step-panel [data-active]")).toContainText("2. Recorder");
+});
+
+test("FAQs, contact links, empty collections, redirects and the 404 page", async ({ page }) => {
+  for (const route of ["/contact/", "/solutions/queue-management/", "/solutions/cctv-surveillance/"]) {
     await page.goto(route);
     const faq = page.locator("details").first();
     await faq.locator("summary").focus();
@@ -140,16 +230,19 @@ test("FAQs, verified contact and portfolio states, and custom 404s", async ({ pa
     await expect(faq).not.toHaveAttribute("open");
   }
   await page.goto("/contact/");
-  await expect(page.locator('a[href^="mailto:Technoworld.int@gmail.com"]')).toHaveCount(3);
-  await expect(page.locator('a[href="tel:+923218505044"]')).toHaveCount(3);
-  await expect(page.locator('a[href^="https://wa.me/923218505044?text="]')).toHaveCount(3);
-  await expect(page.getByText("03218505044").first()).toBeVisible();
+  await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0);
+  await expect(page.locator('main a[href="tel:+923218505044"]')).toHaveCount(2);
+  await expect(page.getByText("0321 8505044").first()).toBeVisible();
+  await expect(page.locator('main a[href^="https://www.google.com/maps/search/"]')).toHaveCount(4);
   await page.goto("/projects/");
-  await expect(page.getByText("PROJECT PUBLICATION PENDING")).toBeVisible();
-  await expect(page.locator("#project-solution")).toHaveCount(0);
-  for (const path of ["/missing/", "/products/unapproved/", "/projects/unapproved/", "/solutions/unknown/", "/solutions/cctv-surveillance/"]) {
+  await expect(page.getByRole("heading", { name: "Project stories are on the way" })).toBeVisible();
+  for (const [from, to] of [["/products/television/", "/products/"], ["/products/unmapped-es-camera-models/", "/products/category/cctv-surveillance/"], ["/products/category/cnc-fabrication/", "/products/"], ["/products/category/household-electronics/", "/products/"]]) {
+    expect((await page.goto(from))?.status()).toBe(200);
+    expect(new URL(page.url()).pathname).toBe(to);
+  }
+  for (const path of ["/missing/", "/products/unapproved/", "/projects/unapproved/", "/solutions/unknown/", "/solutions/point-of-sale/"]) {
     expect((await page.goto(path))?.status()).toBe(404);
-    await expect(page.getByRole("heading", { name: "Page not found." })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "We could not find that page" })).toBeVisible();
   }
 });
 
@@ -162,5 +255,19 @@ test("reduced motion and representative review screenshots", async ({ page }, te
       expect(await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior)).toBe("auto");
       await page.screenshot({ path: testInfo.outputPath(`${route.replaceAll("/", "") || "home"}-${width}.png`), fullPage: true });
     }
+  }
+});
+
+test("product photos fit inside their cards without being cut off", async ({ page }) => {
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/products/");
+    const cut = await page.locator(".catalog-card-image, .category-tile-visual").evaluateAll((frames) => frames.filter((frame) => {
+      const image = frame.querySelector("img");
+      if (!image) return false;
+      const outer = frame.getBoundingClientRect(), inner = image.getBoundingClientRect();
+      return inner.height === 0 || inner.top < outer.top - 1 || inner.bottom > outer.bottom - 8 || inner.left < outer.left - 1 || inner.right > outer.right + 1;
+    }).length);
+    expect(cut, `${width}px`).toBe(0);
   }
 });

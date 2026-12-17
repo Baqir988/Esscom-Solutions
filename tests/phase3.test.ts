@@ -7,7 +7,6 @@ import {
   filterProjects,
 } from "../src/lib/catalog";
 import { isApproved, officialWebsite } from "../src/lib/publication";
-import { productInquiryHref } from "../src/lib/inquiry";
 import {
   catalogItems,
   productCountByCategory,
@@ -130,15 +129,15 @@ test("all sorting modes are deterministic and do not mutate source", () => {
 test("profile-based product catalog publishes only pictured items and retains every category route", () => {
   assert(catalogItems.length > 0);
   assert.equal(new Set(catalogItems.map((i) => i.id)).size, catalogItems.length);
-  assert.equal(products.length, 113);
-  assert.equal(publishedProducts.length, 68);
-  assert.equal(productCountByCategory.length, 13);
+  assert.equal(products.length, 105);
+  assert.equal(publishedProducts.length, 60);
+  assert.equal(productCountByCategory.length, 12);
   assert(productCountByCategory.every((entry) => entry.category.id === "cnc-fabrication" ? entry.count === 0 : entry.count > 0));
-  assert.equal(catalogCategories(catalogItems).length, 12);
+  assert.equal(catalogCategories(catalogItems).length, 11);
   for (const entry of catalogItems) {
     assert.equal(entry.kind, "product");
     assert(entry.href.startsWith("/products/"));
-    assert(entry.attributionLabel);
+    assert(entry.quoteHref?.startsWith("/contact/?product="));
     assert(publishedProducts.some((product) => product.slug === entry.href.split("/").filter(Boolean).at(-1)));
   }
 });
@@ -169,20 +168,16 @@ const product: Product = {
       approved: true,
     },
   ],
-  features: [
-    { text: "Unverified", verified: false },
-    { text: "Verified test feature", verified: true },
-  ],
-  specifications: [{ label: "Hidden", value: "Private", verified: false }],
-  applications: [],
+  benefits: ["Test-only benefit"],
+  audience: "Test-only audience",
+  specifications: [{ label: "Test field", value: "Unconfirmed value", verified: false }],
   relatedProductIds: [],
   published: true,
   verificationStatus: "approved",
   divisionAttribution: "unconfirmed",
-  divisionLabel: "Test only",
   sourcePages: [],
 };
-test("publication requires approval and valid category; unverified media/specs/features are removed", () => {
+test("publication requires approval and a valid category; unapproved media is removed and specifications keep their status", () => {
   assert(
     !isApproved({
       published: true,
@@ -199,11 +194,7 @@ test("publication requires approval and valid category; unverified media/specs/f
   );
   const selected = selectPublishedProducts([product])[0];
   assert.equal(selected.images.length, 1);
-  assert.equal(selected.specifications.length, 0);
-  assert.deepEqual(
-    selected.features.map((f) => f.text),
-    ["Verified test feature"],
-  );
+  assert.deepEqual(selected.specifications, product.specifications);
   assert.equal(getProduct("test-product"), undefined);
 });
 test("related products exclude self and connect same-category or explicit records", () => {
@@ -282,13 +273,6 @@ test("projects need approved photographs; combined portfolio filters work", () =
   assert.equal(filterProjects(selected, "all", "all").length, 1);
   assert.equal(getProject("test-project"), undefined);
 });
-test("inquiry adapter encodes actual product name and stays absent without verified email", () => {
-  assert.equal(productInquiryHref("A&B", null), undefined);
-  assert.equal(productInquiryHref("A&B", "invalid"), undefined);
-  const url = new URL(productInquiryHref("A&B / Test", "test@example.com")!);
-  assert.equal(url.searchParams.get("subject"), "Product enquiry: A&B / Test");
-  assert(url.searchParams.get("body")?.includes("A&B / Test"));
-});
 test("current data has no fabricated records or broken references", () => {
   for (const records of [products, projects, clients, partners])
     assert.equal(new Set(records.map((r) => r.id)).size, records.length);
@@ -316,18 +300,22 @@ test("Next route matcher discovers detail templates only when their extension is
   assert(enabled.isAppRouterPage("/products/[slug]/page.product.tsx"));
   assert(enabled.isAppRouterPage("/projects/[slug]/page.project.tsx"));
 });
-test("product detail template renders real sections and omits unsupported specifications while offering the verified inquiry route", () => {
+test("product page shows one specification note, badges only confirmed values and hides an empty table", () => {
   const html = renderToStaticMarkup(
     createElement(ProductDetail, {
       product: selectPublishedProducts([product])[0],
     }),
   );
-  assert(html.includes("PRODUCT OVERVIEW"));
-  assert(html.includes("Verified test feature"));
-  assert(!html.includes("specification-table"));
-  assert(html.includes("mailto:Technoworld.int@gmail.com"));
-  assert(!html.includes("Unverified"));
-  assert(!html.includes("Private"));
+  assert(html.includes("Test-only overview"));
+  assert(html.includes("Test-only benefit"));
+  assert(html.includes("Unconfirmed value"));
+  assert(!html.includes("verified-badge"));
+  assert.equal(html.split("Specifications may vary by model. Contact us to confirm before ordering.").length - 1, 1);
+  assert.match(html, /\/contact\/?\?product=Test-only\+product#enquiry/);
+  assert(!html.includes("mailto:"));
+  const withoutSpecs = renderToStaticMarkup(createElement(ProductDetail, { product: { ...product, specifications: [] } }));
+  assert(!withoutSpecs.includes("specification-table"));
+  assert(!withoutSpecs.includes("Specifications may vary"));
   const withSpecs = renderToStaticMarkup(
     createElement(ProductDetail, {
       product: {
@@ -344,6 +332,7 @@ test("product detail template renders real sections and omits unsupported specif
   );
   assert(withSpecs.includes('scope="row"'));
   assert(withSpecs.includes("Test-only verified value"));
+  assert(withSpecs.includes("verified-badge"));
 });
 test("gallery renders only approved media with thumbnail selection controls", () => {
   const images = [0, 1, 2].map((index) => ({
