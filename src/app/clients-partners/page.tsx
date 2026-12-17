@@ -9,6 +9,7 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { PrimaryButton } from "@/components/ui/buttons";
 import { ContactCTA } from "@/components/ui/contact-cta";
 import { IndustrySection } from "@/components/sections/industry-section";
+import { ProcessScene } from "@/components/visuals/page-scenes";
 import { RelationshipGrid } from "@/components/sections/relationship-grid";
 import { ProjectPreview } from "@/components/sections/project-preview";
 
@@ -25,8 +26,10 @@ export default function ClientsPartnersPage() {
       <PageHero
         eyebrow="CLIENTS & PARTNERS"
         title="Who we work with"
+        highlight="work with"
         description="Clients and technology partners across Pakistan."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Clients & Partners", href: "/clients-partners/" }]}
+        illustration={<ProcessScene />}
       />
       {publishedClients.length > 0 && (
         <SectionWrapper className="section-white">

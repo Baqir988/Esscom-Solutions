@@ -12,6 +12,7 @@ import { SectionWrapper } from "@/components/ui/section-wrapper";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { ProductGrid } from "@/components/catalog/product-card";
 import { ContactCTA } from "@/components/ui/contact-cta";
+import { SolarScene } from "@/components/visuals/page-scenes";
 import { ApprovedImage } from "@/components/ui/approved-image";
 
 export const dynamicParams = false;
@@ -45,11 +46,13 @@ export default async function ProductCategoryPage({ params }: Props) {
           { label: "Products", href: "/products/" },
           { label: category.shortTitle, href: `/products/category/${category.id}/` },
         ]}
-        visual={
-          <figure className="solution-hero-art">
-            <ApprovedImage image={categoryImage(category.id)} label={category.title} visual={category.visual} sizes="(max-width: 699px) 100vw, 48vw" priority />
-          </figure>
-        }
+        illustration={category.id === "solar-products" ? <SolarScene /> : (
+          <div className="photo-stage">
+            <figure className="solution-hero-art">
+              <ApprovedImage image={categoryImage(category.id)} label={category.title} visual={category.visual} sizes="(max-width: 767px) 90vw, 440px" priority />
+            </figure>
+          </div>
+        )}
         actions={<>
           <PrimaryButton href={enquiryHref({ topic: category.shortTitle })} rel="nofollow">Request a quote</PrimaryButton>
           {solution && <SecondaryButton href={solutionHref(solution.slug)}>Read the {solution.shortTitle} guide</SecondaryButton>}

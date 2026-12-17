@@ -4,9 +4,11 @@ import { solarAssumptions } from "@/lib/solar";
 import { PageHero } from "@/components/ui/page-hero";
 import { SectionWrapper } from "@/components/ui/section-wrapper";
 import { SectionHeading } from "@/components/ui/section-heading";
+import { PrimaryButton } from "@/components/ui/buttons";
 import { FAQList } from "@/components/ui/faq-list";
 import { ContactCTA } from "@/components/ui/contact-cta";
 import { ProductGrid } from "@/components/catalog/product-card";
+import { CalculatorScene } from "@/components/visuals/page-scenes";
 import { SolarCalculator } from "@/components/visuals/solar-calculator";
 
 export const metadata = pageMetadata("Solar Load Calculator Pakistan | ESSCOM", "Work out your daily electricity use in kWh, a suitable inverter size and how many solar panels you may need. Free solar load calculator for homes and shops.", "/solar-load-calculator/");
@@ -25,10 +27,13 @@ export default function SolarCalculatorPage() {
       <PageHero
         eyebrow="FREE TOOL"
         title="Solar load calculator"
+        highlight="calculator"
         description="Add what you want to run and see your daily use, a suitable inverter size and a range for the number of panels."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Solar Calculator", href: "/solar-load-calculator/" }]}
+        illustration={<CalculatorScene />}
+        actions={<PrimaryButton href="#calculator">Start calculating</PrimaryButton>}
       />
-      <SectionWrapper className="section-white">
+      <SectionWrapper className="section-white" id="calculator">
         <SolarCalculator />
       </SectionWrapper>
       <SectionWrapper>

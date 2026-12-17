@@ -6,17 +6,21 @@ import type { ReactNode } from "react";
 import { deployment } from "@/lib/deployment";
 export function PageHero({
   title,
+  highlight,
   description,
   breadcrumbs,
   eyebrow,
-  visual,
+  illustration,
   actions,
 }: {
   title: string;
+  /** Part of the title shown in cyan. It must appear in the title word for word. */
+  highlight?: string;
   description: string;
   breadcrumbs: NavigationItem[];
   eyebrow?: string;
-  visual?: ReactNode;
+  /** A looping scene, or a photo inside `photo-stage`. */
+  illustration?: ReactNode;
   actions?: ReactNode;
 }) {
   const breadcrumbStructuredData = deployment.indexable && deployment.url === "https://esscom.com.pk"
@@ -31,19 +35,20 @@ export function PageHero({
         })),
       }
     : undefined;
+  const [before, after] = highlight && title.includes(highlight) ? [title.slice(0, title.indexOf(highlight)), title.slice(title.indexOf(highlight) + highlight.length)] : [title, ""];
   return (
     <section className="page-hero">
       <Container>
         <Breadcrumb items={breadcrumbs} />
         <JsonLd data={breadcrumbStructuredData} />
-        <div className={visual ? "page-hero-grid" : undefined}>
+        <div className={illustration ? "page-hero-grid" : undefined}>
           <div>
             {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-            <h1>{title}</h1>
+            <h1>{before}{highlight && before !== title && <span>{highlight}</span>}{after}</h1>
             <p className="page-hero-description">{description}</p>
             {actions && <div className="hero-actions">{actions}</div>}
           </div>
-          {visual}
+          {illustration}
         </div>
       </Container>
     </section>

@@ -57,3 +57,54 @@
 @keyframes s-check { 0%, 60% { transform: scale(0.3); opacity: 0; } 64% { transform: scale(1.25); opacity: 1; } 67%, 88% { transform: none; opacity: 1; } 94%, 100% { transform: scale(0.8); opacity: 0; } }
 @keyframes s-pan { 0%, 100% { transform: rotate(-9deg); animation-timing-function: ease-in-out; } 50% { transform: rotate(9deg); animation-timing-function: ease-in-out; } }
 @keyframes s-blink { 0%, 60%, 100% { opacity: 1; } 80% { opacity: 0.2; } }
+
+/* Page illustrations */
+.queue-scene { --cycle: 12s; --tick: 3s; }
+.queue-scene .s-ticket { animation-duration: 3s; }
+.s-token { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .s-token { animation: s-token var(--cycle) ease-in-out calc(var(--at) * var(--cycle)) infinite backwards; }
+  .s-sweep { animation: s-sweep var(--cycle) ease-in-out calc(var(--at, 0) * var(--cycle)) infinite; }
+  .s-blink { animation-delay: calc(var(--at, 0) * var(--cycle)); }
+  .s-face { animation: s-face var(--cycle) ease-in-out infinite; }
+  .s-row { animation: s-row var(--cycle) var(--ease) calc(var(--at) * var(--cycle)) infinite backwards; }
+  .s-charge { animation: s-charge var(--cycle) ease-out calc(var(--at) * var(--cycle)) infinite backwards; }
+  .s-ray { animation: s-ray calc(var(--cycle) / 3) ease-in-out calc(var(--at) * var(--cycle)) infinite backwards; }
+  .s-window { animation: s-breathe var(--cycle) ease-in-out infinite; }
+  .s-breathe { transform-box: fill-box; transform-origin: center; animation: s-swell var(--cycle) ease-in-out infinite; }
+  .s-spin { animation: s-spin calc(var(--cycle) * 4) linear infinite; }
+  .s-bob { animation: s-bob var(--cycle) ease-in-out calc(var(--at) * var(--cycle)) infinite; }
+  .s-needle { animation: s-needle var(--cycle) ease-in-out infinite; }
+  .s-node { animation: s-node var(--cycle) ease-out calc(var(--at) * var(--cycle)) infinite backwards; }
+  .scan-early :is(.s-scan, .s-print-glow) { animation-delay: calc(var(--cycle) * -0.42); }
+}
+@keyframes s-token { 0% { transform: none; opacity: 0; } 2% { transform: none; opacity: 1; } 13% { transform: translate(var(--dx), 0); } 19% { transform: translate(var(--dx), 52px); opacity: 1; } 21%, 100% { transform: translate(var(--dx), 52px); opacity: 0; } }
+@keyframes s-sweep { 0%, 100% { transform: rotate(-22deg); } 50% { transform: rotate(22deg); } }
+@keyframes s-face { 0%, 28% { transform: none; opacity: 0; } 30% { opacity: 1; } 40% { transform: translateY(92px); } 50% { transform: none; opacity: 1; } 52%, 100% { transform: none; opacity: 0; } }
+@keyframes s-row { 0%, 46% { transform: translateX(-10px); opacity: 0; } 50%, 68% { transform: none; opacity: 1; } 72%, 100% { transform: none; opacity: 0; } }
+@keyframes s-charge { 0% { opacity: 0.15; } 5%, 50% { opacity: 1; } 56%, 100% { opacity: 0.15; } }
+@keyframes s-ray { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+@keyframes s-breathe { 0%, 100% { opacity: 0.7; } 50% { opacity: 1; } }
+@keyframes s-swell { 0%, 100% { transform: scale(0.92); } 50% { transform: scale(1.12); } }
+@keyframes s-spin { to { transform: rotate(360deg); } }
+@keyframes s-bob { 0%, 100% { transform: translateY(-6px); } 50% { transform: translateY(6px); } }
+@keyframes s-needle { 0%, 100% { transform: rotate(-62deg); } 30% { transform: rotate(8deg); } 48% { transform: rotate(-14deg); } 74% { transform: rotate(48deg); } }
+@keyframes s-node { 0% { opacity: 0; } 4%, 22% { opacity: 1; } 30%, 100% { opacity: 0; } }
+
+/* Office map pins */
+.scene-place { position: absolute; display: flex; align-items: center; gap: 6px; height: 44px; margin-top: -22px; transform: translateX(-22px); color: #fff; }
+.scene-place[data-label="left"] { flex-direction: row-reverse; transform: translateX(calc(-100% + 22px)); }
+.scene-pin { position: relative; display: grid; place-items: center; width: 34px; height: 34px; margin: 5px; border: 2px solid #fff; border-radius: 50%; background: var(--blue); }
+.scene-pin-label { padding: 3px 12px; border-radius: 99px; background: #fff; color: var(--ink); font-size: 14px; font-weight: 650; }
+a.scene-place:hover .scene-pin-label { background: #d9f6fb; }
+.s-ping { position: absolute; inset: -2px; border: 2px solid var(--cyan-light); border-radius: 50%; opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .s-ping { animation: s-ping calc(var(--cycle) / 2) ease-out calc(var(--at) * var(--cycle) / 2) infinite backwards; }
+}
+@keyframes s-ping { 0% { transform: none; opacity: 1; } 60%, 100% { transform: scale(2.3); opacity: 0; } }
+
+/* A glowing circle behind a product photo */
+.photo-stage { position: relative; isolation: isolate; display: grid; place-items: center; min-width: 0; }
+.photo-stage::before { content: ""; position: absolute; z-index: -1; width: min(118%, 600px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, rgb(103 232 249 / 30%), rgb(20 88 212 / 16%) 60%, transparent); }
+.photo-stage::after { content: ""; position: absolute; z-index: -1; width: min(96%, 480px); aspect-ratio: 1; border: 1px solid rgb(103 232 249 / 28%); border-radius: 50%; box-shadow: 0 0 0 34px rgb(103 232 249 / 4%); }
+.photo-stage > * { width: min(100%, 440px); }

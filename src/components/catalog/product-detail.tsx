@@ -38,8 +38,8 @@ export function ProductDetail({ product }: { product: Product }) {
           <PrimaryButton href={enquiryHref({ product: product.name })} rel="nofollow">Request a quote</PrimaryButton>
           {specs.length > 0 && <Link className="button button-secondary" href="#specifications">See specifications</Link>}
         </>}
-        visual={
-          <div className="page-hero-gallery">
+        illustration={
+          <div className="page-hero-gallery photo-stage">
             <MediaGallery key={product.id} title={product.name} images={product.images} visual={toProductCard(product).visual} />
           </div>
         }

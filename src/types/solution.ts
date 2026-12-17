@@ -17,6 +17,8 @@ export interface Solution {
   /** Search-result title; falls back to `title`. Keep under about 50 characters (" | ESSCOM" is added). */
   seoTitle?: string;
   heroTitle: string;
+  /** Part of `heroTitle` shown in cyan. */
+  heroHighlight?: string;
   heroDescription: string;
   visual: EquipmentVisual;
   icon: SolutionIconName;

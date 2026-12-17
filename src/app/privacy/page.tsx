@@ -4,6 +4,7 @@ import { Mail, Phone } from "lucide-react";
 import { siteConfig } from "@/data/site";
 import { pageMetadata } from "@/lib/metadata";
 import { emailHref, telephoneHref } from "@/lib/contact";
+import { PrivacyScene } from "@/components/visuals/page-scenes";
 import { PageHero } from "@/components/ui/page-hero";
 import { SectionWrapper } from "@/components/ui/section-wrapper";
 
@@ -114,11 +115,13 @@ export default function PrivacyPolicyPage() {
       <PageHero
         eyebrow="WEBSITE INFORMATION"
         title="Privacy Policy"
+        highlight="Policy"
         description="A clear explanation of what happens when you visit this website or choose to contact ESSCOM."
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Privacy Policy", href: "/privacy/" },
         ]}
+        illustration={<PrivacyScene />}
       />
       <SectionWrapper className="section-white privacy-policy-section">
         <article className="privacy-policy">

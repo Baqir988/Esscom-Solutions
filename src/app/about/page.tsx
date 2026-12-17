@@ -2,7 +2,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { companyIntroduction } from "@/data/company";
 import { publishedSolutions } from "@/data/solutions";
 import { PageHero } from "@/components/ui/page-hero";
-import { AboutHeroVisual } from "@/components/sections/about-hero-visual";
+import { ProcessScene } from "@/components/visuals/page-scenes";
 import { SectionWrapper } from "@/components/ui/section-wrapper";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { PrimaryButton } from "@/components/ui/buttons";
@@ -20,9 +20,10 @@ export default function AboutPage() {
       <PageHero
         eyebrow="ABOUT US"
         title="About ESSCOM"
+        highlight="ESSCOM"
         description="We help organizations in Pakistan run calmer counters, accurate attendance and safer sites."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "About Us", href: "/about/" }]}
-        visual={<AboutHeroVisual />}
+        illustration={<ProcessScene />}
         actions={<PrimaryButton href="/solutions/">Explore our solutions</PrimaryButton>}
       />
       <SectionWrapper className="section-white">

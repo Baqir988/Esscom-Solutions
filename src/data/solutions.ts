@@ -14,6 +14,7 @@ export const solutions: Solution[] = [
     metaDescription:
       "Queue management system in Islamabad and Lahore: ticket kiosks, counter displays and operator keypads for banks, hospitals and offices. Contact ESSCOM.",
     heroTitle: "Queue Management System in Islamabad & Lahore",
+    heroHighlight: "Islamabad & Lahore",
     heroDescription:
       "Visitors take a ticket, sit down and come forward when their number is called. Your staff serve one person at a time, in a fair order.",
     overview: [
@@ -153,6 +154,7 @@ export const solutions: Solution[] = [
     metaDescription:
       "CCTV camera systems from ESSCOM in Islamabad and Lahore: indoor, outdoor, dome and PTZ cameras with video recorders. Call or WhatsApp to plan your site.",
     heroTitle: "CCTV Camera Systems in Islamabad & Lahore",
+    heroHighlight: "Islamabad & Lahore",
     heroDescription:
       "Cameras, recorders and monitoring equipment for homes, shops, offices and large sites. Tell us what you need to see and we will help you plan it.",
     overview: [
@@ -209,6 +211,7 @@ export const solutions: Solution[] = [
     metaDescription:
       "Biometric attendance and access control from ESSCOM in Islamabad and Lahore: fingerprint, face and RFID terminals with electric door locks. Request a quote.",
     heroTitle: "Biometric Attendance & Access Control Systems",
+    heroHighlight: "Access Control",
     heroDescription:
       "Fingerprint, face and card terminals that replace paper registers and keep private areas private. Available from our Islamabad and Lahore offices.",
     overview: [

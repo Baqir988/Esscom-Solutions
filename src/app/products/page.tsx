@@ -3,7 +3,7 @@ import { catalogItems } from "@/data/products";
 import { PageHero } from "@/components/ui/page-hero";
 import { SectionWrapper } from "@/components/ui/section-wrapper";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { CatalogHeroVisual } from "@/components/catalog/catalog-hero-visual";
+import { CatalogScene } from "@/components/visuals/page-scenes";
 import { PrimaryButton } from "@/components/ui/buttons";
 import { ContactCTA } from "@/components/ui/contact-cta";
 import { ProductCatalog } from "@/components/catalog/product-catalog";
@@ -16,9 +16,10 @@ export default function ProductsPage() {
       <PageHero
         eyebrow="PRODUCTS"
         title="Business technology and equipment"
+        highlight="equipment"
         description="Search the catalog, compare models side by side and ask for a quotation on anything you see."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Products", href: "/products/" }]}
-        visual={<CatalogHeroVisual />}
+        illustration={<CatalogScene />}
         actions={<PrimaryButton href="#equipment-catalog">Search the catalog</PrimaryButton>}
       />
       <SectionWrapper id="equipment-catalog" className="section-white">
@@ -26,6 +27,7 @@ export default function ProductsPage() {
           <SectionHeading eyebrow="CATALOG" title="Find a product" description="Tick “Compare” on two or three products from the same category to see their specifications together." />
         </div>
         <ProductCatalog items={catalogItems} />
+        <p className="content-note catalog-note">Representative product images. Contact us for current availability.</p>
       </SectionWrapper>
       <SectionWrapper>
         <div className="section-top">

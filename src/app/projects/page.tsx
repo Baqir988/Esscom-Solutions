@@ -6,6 +6,7 @@ import { PageHero } from "@/components/ui/page-hero";
 import { SectionWrapper } from "@/components/ui/section-wrapper";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { ContactCTA } from "@/components/ui/contact-cta";
+import { SolutionsScene } from "@/components/visuals/page-scenes";
 import { ProjectCollection } from "@/components/projects/project-collection";
 import { ProjectEmpty } from "@/components/projects/project-empty";
 import { SolutionGrid } from "@/components/solutions/solution-card";
@@ -21,8 +22,10 @@ export default function ProjectsPage() {
       <PageHero
         eyebrow="PROJECTS"
         title="Our projects"
+        highlight="projects"
         description="Queue management, CCTV and attendance systems at work."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Projects", href: "/projects/" }]}
+        illustration={<SolutionsScene />}
       />
       <SectionWrapper className="section-white" id="project-collection">
         {publishedProjects.length ? (

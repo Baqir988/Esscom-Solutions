@@ -8,7 +8,7 @@ import { SectionWrapper } from "@/components/ui/section-wrapper";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { FAQList } from "@/components/ui/faq-list";
 import { ContactActions } from "@/components/ui/contact-actions";
-import { OfficesMap } from "@/components/visuals/offices-map";
+import { OfficesScene } from "@/components/visuals/page-scenes/offices-scene";
 import { EnquiryForm } from "./enquiry-form";
 
 const icons = { phone: Phone, whatsapp: MessageCircle, email: Mail };
@@ -33,9 +33,11 @@ export function ContactContent({ contact = siteConfig.contact }: { contact?: Sit
       <PageHero
         eyebrow="CONTACT ESSCOM"
         title="Tell us what you need"
+        highlight="what you need"
         description="Send an enquiry, call us or visit our offices in G-14 Islamabad and Wapda Town Lahore."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Contact Us", href: "/contact/" }]}
         actions={actions.length > 0 && <ContactActions contact={contact} />}
+        illustration={<OfficesScene offices={offices} />}
       />
       <SectionWrapper className="section-white" id="enquiry" aria-labelledby="enquiry-heading">
         <div className="contact-layout">
@@ -75,8 +77,7 @@ export function ContactContent({ contact = siteConfig.contact }: { contact?: Sit
       {locations.length > 0 && (
         <SectionWrapper id="offices" aria-labelledby="offices-heading">
           <SectionHeading id="offices-heading" eyebrow="OUR OFFICES" title="Visit us in Islamabad or Lahore" />
-          <div className="offices-layout">
-            <div className="office-cards">
+          <div className="office-cards">
               {locations.map((office) => {
                 const directions = directionsHref(office.mapsUrl ?? undefined);
                 return (
@@ -95,8 +96,6 @@ export function ContactContent({ contact = siteConfig.contact }: { contact?: Sit
                   </article>
                 );
               })}
-            </div>
-            <OfficesMap offices={offices} />
           </div>
         </SectionWrapper>
       )}

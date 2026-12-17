@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { ArrowRight, Check } from "lucide-react";
 import { getRelatedSolutions, solutionHref } from "@/data/solutions";
 import type { Solution } from "@/types/solution";
@@ -15,12 +16,19 @@ import { getProductCategory } from "@/data/product-categories";
 import { getProduct, publishedProducts, toProductCard } from "@/data/products";
 import { ProductGrid } from "@/components/catalog/product-card";
 import { ProjectPreview } from "@/components/sections/project-preview";
-import { equipmentMedia, solutionMedia } from "@/data/media";
+import { equipmentMedia } from "@/data/media";
 import { ApprovedImage } from "@/components/ui/approved-image";
+import { AttendanceScene, CctvScene, QueueScene, SolutionsScene } from "@/components/visuals/page-scenes";
 import { StepDiagram } from "@/components/visuals/step-diagram";
 import { CameraCoverage } from "@/components/visuals/camera-coverage";
 import { enquiryHref } from "@/lib/contact";
 import { solutionStructuredData } from "@/lib/structured-data";
+
+const heroScenes: Record<string, ReactNode> = {
+  "queue-management": <QueueScene />,
+  "cctv-surveillance": <CctvScene />,
+  "biometric-access-control": <AttendanceScene />,
+};
 
 /** Product whose photo represents each part of a system. Parts without a suitable photo use a drawing. */
 const equipmentProducts: Record<string, string> = {
@@ -35,7 +43,6 @@ const equipmentProducts: Record<string, string> = {
 };
 
 export function SolutionDetail({ solution }: { solution: Solution }) {
-  const heroImage = solutionMedia(solution.slug) ?? publishedProducts.find((item) => item.categoryId === solution.slug)?.images[0];
   const related = getRelatedSolutions(solution);
   const products = publishedProducts.filter((item) => item.categoryId === solution.slug).slice(0, 3);
   const diagram = solutionDiagrams[solution.slug];
@@ -46,18 +53,14 @@ export function SolutionDetail({ solution }: { solution: Solution }) {
       <PageHero
         eyebrow={solution.title}
         title={solution.heroTitle}
+        highlight={solution.heroHighlight}
         description={solution.heroDescription}
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Solutions", href: "/solutions/" },
           { label: solution.shortTitle, href: solutionHref(solution.slug) },
         ]}
-        visual={
-          <figure className="solution-hero-art">
-            <ApprovedImage image={heroImage} label={solution.title} visual={solution.visual} sizes="(max-width: 767px) 100vw, 50vw" priority />
-            {heroImage?.caption && <figcaption>{heroImage.caption}</figcaption>}
-          </figure>
-        }
+        illustration={heroScenes[solution.slug] ?? <SolutionsScene />}
         actions={<>
           <PrimaryButton href={enquiryHref({ topic })} rel="nofollow">Get a quote</PrimaryButton>
           <SecondaryButton href={diagram ? "#how-it-works" : "#solution-overview"}>See how it works</SecondaryButton>
