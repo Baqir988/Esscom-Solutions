@@ -80,25 +80,7 @@ h1, h2, h3 { letter-spacing: -0.03em; }
 .hero-grid { min-height: 560px; grid-template-columns: 1.05fr 0.95fr; padding-block: 64px; }
 .hero-footnote { display: flex; align-items: center; gap: 8px; margin-top: 28px; font-size: 14px; color: #c9d6e4; }
 .hero-footnote svg { color: var(--cyan-light); }
-.hero-scene { width: 100%; height: auto; max-height: 480px; }
-.scene-check { stroke-dasharray: 1; }
-@media (prefers-reduced-motion: no-preference) {
-  /* Every loop stops within five seconds, so nothing keeps moving beside the text. */
-  .scene-signal path { animation: signal 1.6s linear 3; }
-  .scene-signal path:nth-child(2) { animation-delay: 0.4s; }
-  .scene-signal path:nth-child(3) { animation-delay: 0.2s; }
-  .scene-view { transform-origin: 480px 104px; animation: sweep 2.4s ease-in-out 2 alternate; }
-  .scene-scan { animation: scan 1.2s ease-in-out 2 alternate; }
-  .scene-check { animation: draw 0.5s ease-out 2.4s backwards; }
-  .scene-ticket { animation: ticket 0.8s var(--ease) 0.4s backwards; }
-  .scene-number { animation: call 0.5s var(--ease) 1.2s backwards; }
-}
-@keyframes signal { from { stroke-dashoffset: 250; } to { stroke-dashoffset: 0; } }
-@keyframes sweep { from { transform: rotate(5deg); } to { transform: rotate(-4deg); } }
-@keyframes scan { from { transform: translateY(0); } to { transform: translateY(30px); } }
-@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes ticket { from { transform: translateY(-26px); opacity: 0; } to { transform: none; opacity: 1; } }
-@keyframes call { from { transform: translateY(8px); opacity: 0.2; } to { transform: none; opacity: 1; } }
+.hero-scene { max-width: 600px; justify-self: end; }
 
 /* What we do */
 .capability-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
@@ -417,7 +399,7 @@ a.map-pin:hover .pin { transform: translateY(-4px); }
 @media (max-width: 860px) {
   .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; min-height: 0; padding-block: 48px 32px; }
   .hero-description, .hero-copy h1 { max-width: 640px; }
-  .hero-scene { max-width: 480px; margin-inline: auto; }
+  .hero-scene { max-width: 480px; justify-self: center; }
   .contact-layout, .offices-layout { grid-template-columns: minmax(0, 1fr); }
   .process-timeline { grid-auto-flow: row; grid-auto-columns: auto; gap: 0; }
   .process-step { display: grid; grid-template-columns: 48px 1fr; column-gap: 20px; padding-bottom: 28px; }

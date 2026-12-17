@@ -1,0 +1,59 @@
+/*
+ * Looping hero illustrations.
+ *
+ * Every part runs on the same --cycle. A part's place in the story is either written into its
+ * keyframes or set with --at (0 to 1), so nothing can drift out of step.
+ * The resting styles are the still picture shown when reduced motion is requested.
+ */
+.scene { --cycle: 8s; position: relative; isolation: isolate; width: 100%; }
+.scene > svg { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--font-sans); }
+.scene-backdrop { position: absolute; inset: 0; z-index: -1; }
+.scene-backdrop::before { content: ""; position: absolute; inset: 2%; background: radial-gradient(circle, #4c7391 1.3px, transparent 1.6px) 0 0 / 22px 22px; mask-image: radial-gradient(closest-side, #000 55%, transparent); opacity: 0.6; }
+.scene-backdrop i { position: absolute; left: 50%; top: 50%; width: 54%; aspect-ratio: 1; margin: -27% 0 0 -27%; border: 1px solid rgb(103 232 249 / 22%); border-radius: 50%; }
+.scene-backdrop i:nth-child(2) { width: 76%; margin: -38% 0 0 -38%; border-color: rgb(103 232 249 / 14%); }
+.scene-backdrop i:nth-child(3) { width: 98%; margin: -49% 0 0 -49%; border-color: rgb(103 232 249 / 9%); }
+
+.scene-toggle { position: absolute; right: 0; bottom: 0; display: grid; place-items: center; width: 44px; height: 44px; border: 0; background: transparent; color: #c9d6e4; }
+.scene-toggle svg { box-sizing: content-box; padding: 7px; border: 1px solid #51647b; border-radius: 50%; background: rgb(11 31 58 / 80%); transition: border-color var(--fast), color var(--fast); }
+.scene-toggle:hover svg { border-color: var(--cyan-light); color: #fff; }
+
+/* Still picture */
+.scene-digits { font-size: 58px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.roll-in, .s-pulse, .s-flash, .s-scan, .s-print-glow { opacity: 0; }
+.s-pulse path { stroke-dasharray: 0.01 200; }
+
+@media (prefers-reduced-motion: reduce) { .scene-toggle { display: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .scene-backdrop::before { animation: s-shimmer var(--cycle) ease-in-out infinite; }
+  .scene-backdrop i { animation: s-ring calc(var(--cycle) * 2) ease-in-out infinite; }
+  .scene-backdrop i:nth-child(2) { animation-delay: calc(var(--cycle) * -0.3); }
+  .scene-backdrop i:nth-child(3) { animation-delay: calc(var(--cycle) * -0.6); }
+  .s-pulse { animation: s-pulse-fade var(--cycle) linear calc(var(--at, 0) * var(--cycle)) infinite backwards; }
+  .s-pulse path { animation: s-travel var(--cycle) cubic-bezier(0.45, 0.1, 0.5, 0.95) calc(var(--at, 0) * var(--cycle)) infinite backwards; }
+  .s-flash { animation: s-flash var(--cycle) ease-out calc(var(--at, 0) * var(--cycle)) infinite backwards; }
+  .s-ticket { animation: s-ticket var(--cycle) var(--ease) infinite; }
+  .roll-out { animation: s-roll-out var(--tick, var(--cycle)) linear infinite; }
+  .roll-in { animation: s-roll-in var(--tick, var(--cycle)) linear infinite; }
+  .s-scan { animation: s-scan var(--cycle) linear infinite; }
+  .s-print-glow { animation: s-print-glow var(--cycle) linear infinite; }
+  .s-check { transform-box: fill-box; transform-origin: center; animation: s-check var(--cycle) ease-out infinite; }
+  .s-pan { animation: s-pan var(--cycle) infinite; }
+  .s-blink { animation: s-blink calc(var(--cycle) / 4) ease-in-out infinite; }
+}
+/* Off screen, in a hidden tab, or stopped by the visitor. */
+.scene:is([data-idle], [data-stopped]) :is(*, *::before) { animation-play-state: paused !important; }
+
+@keyframes s-shimmer { 0%, 100% { opacity: 0.4; } 50% { opacity: 0.75; } }
+@keyframes s-ring { 0%, 100% { transform: scale(0.97); opacity: 0.6; } 50% { transform: scale(1.04); opacity: 1; } }
+@keyframes s-pulse-fade { 0% { opacity: 0; } 1.5%, 16% { opacity: 1; } 18%, 100% { opacity: 0; } }
+@keyframes s-travel { 0% { stroke-dashoffset: 0; } 18%, 100% { stroke-dashoffset: -100; } }
+@keyframes s-flash { 0% { opacity: 0; } 2% { opacity: 1; } 12%, 100% { opacity: 0; } }
+/* A ticket slides out, waits to be taken, then goes. It resets behind the slot, where it cannot be seen. */
+@keyframes s-ticket { 0%, 3% { transform: translateY(-36px); opacity: 1; } 13%, 56% { transform: none; opacity: 1; } 63% { transform: translateY(8px); opacity: 0; } 64%, 100% { transform: translateY(-36px); opacity: 0; } }
+@keyframes s-roll-out { 0%, 30% { transform: none; opacity: 1; animation-timing-function: cubic-bezier(0.6, 0, 0.3, 1); } 38%, 100% { transform: translateY(-58px); opacity: 0; } }
+@keyframes s-roll-in { 0%, 30% { transform: translateY(58px); opacity: 0; animation-timing-function: cubic-bezier(0.6, 0, 0.3, 1); } 38%, 100% { transform: none; opacity: 1; } }
+@keyframes s-scan { 0%, 42% { transform: none; opacity: 0; } 44% { transform: none; opacity: 1; } 52% { transform: translateY(34px); opacity: 1; } 60% { transform: none; opacity: 1; } 62%, 100% { transform: none; opacity: 0; } }
+@keyframes s-print-glow { 0%, 46% { opacity: 0; } 58%, 86% { opacity: 1; } 94%, 100% { opacity: 0; } }
+@keyframes s-check { 0%, 60% { transform: scale(0.3); opacity: 0; } 64% { transform: scale(1.25); opacity: 1; } 67%, 88% { transform: none; opacity: 1; } 94%, 100% { transform: scale(0.8); opacity: 0; } }
+@keyframes s-pan { 0%, 100% { transform: rotate(-9deg); animation-timing-function: ease-in-out; } 50% { transform: rotate(9deg); animation-timing-function: ease-in-out; } }
+@keyframes s-blink { 0%, 60%, 100% { opacity: 1; } 80% { opacity: 0.2; } }
