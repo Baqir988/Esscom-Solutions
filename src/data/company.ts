@@ -1,7 +1,7 @@
 import type { ContentPoint } from "@/types/solution";
 
 export const companyIntroduction = [
-  "ESSCOM supplies the systems that keep service halls, offices and shops running smoothly: queue management, biometric attendance, access control, CCTV, point-of-sale equipment and digital displays.",
+  "ESSCOM supplies queue management systems in Pakistan: ticket kiosks, counter displays and operator keypads for places where people wait to be served. We also supply biometric attendance, access control, CCTV, point-of-sale equipment and digital displays.",
   "We work from our main office in G-14, Islamabad, and a second office in Wapda Town, Lahore. Tell us what you need to solve and we will help you choose equipment that fits your space, your team and your budget.",
 ];
 

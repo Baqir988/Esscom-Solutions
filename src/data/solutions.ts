@@ -19,7 +19,8 @@ export const solutions: Solution[] = [
     heroDescription:
       "Visitors take a ticket, sit down and come forward when their number is called. Your staff serve one person at a time, in a fair order.",
     overview: [
-      "A queue management system has three parts: a kiosk that issues numbered tickets, displays that show which number is being served, and a keypad at each counter that lets staff call the next person.",
+      "A queue management system gives every visitor a numbered ticket and calls them to a counter in order. Many people in Pakistan also call it a token system, a token machine or a queue machine.",
+      "It has three main parts: a kiosk that issues the tickets, displays that show which number is being served, and a keypad at each counter that lets staff call the next person.",
       "Our ESS-Queue Management System brings these parts together. It suits banks, hospital reception areas, government offices, utility companies and any place where people wait for a counter.",
       "ESSCOM supplies queue management systems from its main office in G-14, Islamabad, and its second office in Wapda Town, Lahore. Customers in Islamabad, Lahore and other cities in Pakistan can contact either office to discuss the right setup.",
     ],
@@ -70,19 +71,34 @@ export const solutions: Solution[] = [
     ],
     applications: [
       {
-        title: "Banking & finance",
+        title: "Banks",
         description:
-          "Keep cash, account and customer-service counters in order on busy days.",
+          "Cash, account opening and customer service can each have their own line of numbers. Customers sit down and watch the display instead of crowding the cashier.",
       },
       {
-        title: "Healthcare reception",
+        title: "Hospitals & clinics",
         description:
-          "Manage registration, billing and pharmacy counters. Medical priority is still decided by your staff.",
+          "Patients take a number for OPD registration, billing or the pharmacy and wait in a seat. Medical priority is still decided by your staff.",
       },
       {
-        title: "Public agencies & utilities",
+        title: "Government offices",
         description:
-          "Give people at enquiry and payment counters a fair, visible order.",
+          "Applications, enquiries and document collection follow one visible order, so everyone can see that their turn is fair.",
+      },
+      {
+        title: "Utility & bill payment centres",
+        description:
+          "Busy payment days are easier to manage when each person holds a number and knows which counter to visit.",
+      },
+      {
+        title: "Customer service centres",
+        description:
+          "Sales, complaints and repairs can be kept apart, so a quick question does not wait behind a long one.",
+      },
+      {
+        title: "Schools & universities",
+        description:
+          "Admission and fee counters stay calm during the weeks when every family comes at once.",
       },
     ],
     benefits: [
@@ -107,7 +123,38 @@ export const solutions: Solution[] = [
       "Where can the kiosk stand, and can everyone see the displays?",
       "Do some visitors need a separate or priority queue?",
     ],
+    headings: {
+      overview: "What is a queue management system?",
+      features: "What our queue management system does",
+      equipment: "Parts of a queue management system",
+      applications: "Where a queue management system is used",
+      benefits: "Why use a queue management system?",
+      faqs: "Queue management system: common questions",
+    },
+    priceGuide: {
+      title: "Queue management system price in Pakistan",
+      description:
+        "There is no single price, because every waiting area is different. These points change the cost the most.",
+      points: [
+        { title: "Number of counters", description: "Each counter normally needs its own display and keypad, so more counters means more equipment." },
+        { title: "Type of ticket kiosk", description: "Size, screen and ticket printer all affect the price. A busy entrance may need more than one kiosk." },
+        { title: "Displays in the waiting area", description: "The size and number of main displays depend on how large the room is and where people sit." },
+        { title: "Number of services", description: "One simple line costs less to plan than separate lines for several services." },
+        { title: "Extra functions", description: "SMS messages, online booking and reports are separate from the basic system. Ask for them at the start." },
+        { title: "Cables and power", description: "The distance between the kiosk, counters and displays affects the material and work needed." },
+      ],
+    },
     faqs: [
+      {
+        question: "How much does a queue management system cost in Pakistan?",
+        answer:
+          "It depends on the number of counters, the kiosk, the displays and any extra functions. Send ESSCOM your city, number of counters and services by WhatsApp or phone, and you will receive a quotation for your own setup.",
+      },
+      {
+        question: "Is a token system the same as a queue management system?",
+        answer:
+          "Yes, in everyday use. Token system, token machine, queue machine and QMS are common names for equipment that gives visitors a number and calls them in order.",
+      },
       {
         question: "How does a ticket-based queue work?",
         answer:

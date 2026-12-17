@@ -10,6 +10,7 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { ContactCTA } from "@/components/ui/contact-cta";
 import { HeroScene } from "@/components/visuals/hero-scene";
 import { OfficesMap } from "@/components/visuals/offices-map";
+import { QueueFocusSection } from "@/components/sections/queue-focus-section";
 import { CapabilitiesSection } from "@/components/sections/capabilities-section";
 import { HowWeWork } from "@/components/sections/how-we-work";
 import { EquipmentSection } from "@/components/sections/equipment-section";
@@ -19,8 +20,8 @@ import { ProjectPreview } from "@/components/sections/project-preview";
 import { ClientLogoStrip } from "@/components/sections/client-logo-strip";
 
 export const metadata = pageMetadata(
-  "Queue Management, Biometric & CCTV in Islamabad | ESSCOM",
-  "ESSCOM supplies queue management systems, biometric attendance, CCTV, POS and digital signage in Islamabad, Lahore and across Pakistan. Contact us for a quote.",
+  "Queue Management System in Pakistan | ESSCOM",
+  "ESSCOM supplies queue management systems in Pakistan: ticket kiosks, counter displays and keypads for banks, hospitals and offices. Islamabad and Lahore.",
   "/",
 );
 export default function Home() {
@@ -31,13 +32,13 @@ export default function Home() {
         <Container>
           <div className="hero-grid">
             <div className="hero-copy">
-              <h1>Queue Management, Biometric &amp; CCTV <span>Systems in Pakistan</span></h1>
+              <h1>Queue Management Systems <span>in Pakistan</span></h1>
               <p className="hero-description">
-                Organise your service counters, record attendance accurately and see what is happening on site. Tell us what you need and we will help you choose the right system.
+                ESSCOM supplies ticket kiosks, counter displays and keypads that keep your visitors in a fair, clear order. We also supply biometric attendance and CCTV systems.
               </p>
               <div className="hero-actions">
                 <PrimaryButton href="/contact/#enquiry">Get a Quote</PrimaryButton>
-                <SecondaryButton href="/solutions/">Explore Solutions</SecondaryButton>
+                <SecondaryButton href="/solutions/queue-management/">See Queue Management</SecondaryButton>
               </div>
               <p className="hero-footnote"><MapPin size={17} aria-hidden="true" />Offices in {cities.join(" and ")}</p>
             </div>
@@ -45,7 +46,8 @@ export default function Home() {
           </div>
         </Container>
       </section>
-      <CapabilitiesSection className="section-white" id="core-solutions" />
+      <QueueFocusSection className="section-white" />
+      <CapabilitiesSection id="core-solutions" />
       <CompanyStats />
       <HowWeWork />
       <EquipmentSection className="section-white" />

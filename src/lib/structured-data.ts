@@ -60,6 +60,7 @@ export function organizationStructuredData() {
         telephone: siteConfig.contact.phone,
         ...(siteConfig.contact.email ? { email: siteConfig.contact.email } : {}),
         areaServed: { "@type": "Country", name: "Pakistan" },
+        knowsAbout: ["Queue management system", "Queue ticket kiosk", "Queue counter display", "Biometric attendance", "CCTV surveillance"],
         ...(sameAs.length ? { sameAs } : {}),
         contactPoint: {
           "@type": "ContactPoint",

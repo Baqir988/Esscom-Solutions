@@ -31,6 +31,10 @@ export interface Solution {
   benefits: ContentPoint[];
   considerations: string[];
   faqs: FAQ[];
+  /** Section titles that name the system; generic titles are used when missing. */
+  headings?: Partial<Record<"overview" | "features" | "equipment" | "applications" | "benefits" | "faqs", string>>;
+  /** What changes the price. General guidance only, never invented prices. */
+  priceGuide?: { title: string; description: string; points: ContentPoint[] };
   relatedSlugs: string[];
   sourceReference: string;
   published: boolean;

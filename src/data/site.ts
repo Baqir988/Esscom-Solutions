@@ -14,7 +14,7 @@ const mapsSearch = (address: string) =>
 export const siteConfig: SiteConfig = {
   name: "ESSCOM",
   description:
-    "ESSCOM supplies queue management, biometric attendance and CCTV systems in Pakistan, with its main office in Islamabad and a second office in Lahore.",
+    "ESSCOM supplies queue management systems in Pakistan, along with biometric attendance and CCTV. Our main office is in Islamabad and our second office is in Lahore.",
   contact: {
     email: EMAIL,
     // Keep dialable numbers international; phoneDisplay keeps the familiar local format.

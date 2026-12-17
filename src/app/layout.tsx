@@ -27,7 +27,7 @@ const inter = localFont({
 export const metadata: Metadata = {
   ...(deployment.indexable && deployment.url === "https://esscom.com.pk" ? { metadataBase: new URL(deployment.url) } : {}),
   title: {
-    default: "Queue Management, Biometric & CCTV in Islamabad | ESSCOM",
+    default: "Queue Management System in Pakistan | ESSCOM",
     template: "%s | ESSCOM",
   },
   description: siteConfig.description,

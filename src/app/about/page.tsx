@@ -13,7 +13,7 @@ import { HowWeWork } from "@/components/sections/how-we-work";
 import { CompanyStats } from "@/components/sections/company-stats";
 import { OfficesMap } from "@/components/visuals/offices-map";
 
-export const metadata = pageMetadata("About ESSCOM | Queue, Attendance & CCTV in Islamabad", "ESSCOM supplies queue management, biometric attendance and CCTV systems from its main office in G-14 Islamabad and a second office in Wapda Town Lahore.", "/about/");
+export const metadata = pageMetadata("About ESSCOM | Queue Management Company in Islamabad", "ESSCOM supplies queue management systems, biometric attendance and CCTV from its main office in G-14 Islamabad and a second office in Wapda Town Lahore.", "/about/");
 export default function AboutPage() {
   return (
     <>

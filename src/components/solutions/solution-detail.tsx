@@ -69,7 +69,7 @@ export function SolutionDetail({ solution }: { solution: Solution }) {
       />
       <SectionWrapper className="section-white" id="solution-overview">
         <div className="split-layout overview-layout">
-          <SectionHeading eyebrow="OVERVIEW" title={`What ${solution.shortTitle.toLowerCase().replace("cctv", "CCTV")} does`} />
+          <SectionHeading eyebrow="OVERVIEW" title={solution.headings?.overview ?? `What ${solution.shortTitle.toLowerCase().replace("cctv", "CCTV")} does`} />
           <div className="editorial-copy">
             {solution.overview.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           </div>
@@ -88,7 +88,7 @@ export function SolutionDetail({ solution }: { solution: Solution }) {
         </SectionWrapper>
       )}
       <SectionWrapper>
-        <SectionHeading eyebrow="FEATURES" title="What you can expect" />
+        <SectionHeading eyebrow="FEATURES" title={solution.headings?.features ?? "What you can expect"} />
         <div className="feature-grid">
           {solution.features.map((feature, index) => (
             <article className="feature-item" key={feature.title}>
@@ -100,7 +100,7 @@ export function SolutionDetail({ solution }: { solution: Solution }) {
         </div>
       </SectionWrapper>
       <SectionWrapper className="section-white">
-        <div className="section-top"><SectionHeading eyebrow="EQUIPMENT" title="What is in the system" /></div>
+        <div className="section-top"><SectionHeading eyebrow="EQUIPMENT" title={solution.headings?.equipment ?? "What is in the system"} /></div>
         <div className="equipment-grid detail-equipment">
           {solution.equipment.map((item) => {
             const image = getProduct(equipmentProducts[item.id] ?? "")?.images[0] ?? equipmentMedia(item.id);
@@ -119,7 +119,7 @@ export function SolutionDetail({ solution }: { solution: Solution }) {
         </div>
       </SectionWrapper>
       <SectionWrapper>
-        <div className="section-top"><SectionHeading eyebrow="WHERE IT FITS" title="Common uses" /></div>
+        <div className="section-top"><SectionHeading eyebrow="WHERE IT FITS" title={solution.headings?.applications ?? "Common uses"} /></div>
         <div className="use-case-grid">
           {solution.applications.map((item) => (
             <article key={item.title}>
@@ -133,7 +133,7 @@ export function SolutionDetail({ solution }: { solution: Solution }) {
       <SectionWrapper className="section-white">
         <div className="split-layout benefits-layout">
           <div>
-            <SectionHeading eyebrow="BENEFITS" title="Why it is worth doing" />
+            <SectionHeading eyebrow="BENEFITS" title={solution.headings?.benefits ?? "Why it is worth doing"} />
             <div className="benefit-list">
               {solution.benefits.map((benefit) => (
                 <article key={benefit.title}>
@@ -165,11 +165,27 @@ export function SolutionDetail({ solution }: { solution: Solution }) {
           <ProductGrid items={products.map(toProductCard)} showCategory={false} />
         </SectionWrapper>
       )}
+      {solution.priceGuide && (
+        <SectionWrapper className="section-white" id="price">
+          <div className="section-top">
+            <SectionHeading eyebrow="PRICE" title={solution.priceGuide.title} description={solution.priceGuide.description} />
+            <PrimaryButton href={enquiryHref({ topic })} rel="nofollow">Ask for a price</PrimaryButton>
+          </div>
+          <div className="use-case-grid">
+            {solution.priceGuide.points.map((point) => (
+              <article key={point.title}>
+                <h3>{point.title}</h3>
+                <p>{point.description}</p>
+              </article>
+            ))}
+          </div>
+        </SectionWrapper>
+      )}
       <HowWeWork />
       <ProjectPreview solutionId={solution.slug} />
       <SectionWrapper className="section-white">
         <div className="split-layout faq-layout">
-          <SectionHeading eyebrow="COMMON QUESTIONS" title="Good to know" />
+          <SectionHeading eyebrow="COMMON QUESTIONS" title={solution.headings?.faqs ?? "Good to know"} />
           <FAQList items={solution.faqs} />
         </div>
       </SectionWrapper>
