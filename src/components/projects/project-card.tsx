@@ -17,7 +17,7 @@ export function ProjectGrid({
             <ApprovedImage image={project.images[0]} label={project.title} />
           </div>
           <div className="equipment-copy">
-            <p className="micro-label">{project.industry}</p>
+            <p className="micro-label">{[project.industry, project.location, project.year].filter(Boolean).join(" · ")}</p>
             <h3>{project.title}</h3>
             <p>{project.description}</p>
             <ul className="category-tags">

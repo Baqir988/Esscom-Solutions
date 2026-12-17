@@ -40,7 +40,7 @@ export function ProjectDetail({ project }: { project: Project }) {
           <div className="editorial-copy">
             <SectionHeading
               eyebrow="PROJECT OVERVIEW"
-              title="The installation in context."
+              title="About this project"
             />
             <p>{project.overview}</p>
             {project.clientName && (
@@ -51,6 +51,14 @@ export function ProjectDetail({ project }: { project: Project }) {
             <p>
               <strong>Industry:</strong> {project.industry}
             </p>
+            {project.location && <p><strong>Location:</strong> {project.location}</p>}
+            {project.year && <p><strong>Year:</strong> {project.year}</p>}
+            {project.clientQuote && (
+              <blockquote>
+                <p>“{project.clientQuote.text}”</p>
+                <footer>{[project.clientQuote.name, project.clientQuote.role].filter(Boolean).join(", ")}</footer>
+              </blockquote>
+            )}
           </div>
         </div>
       </SectionWrapper>
@@ -58,12 +66,12 @@ export function ProjectDetail({ project }: { project: Project }) {
         <div className="direction-grid">
           <article>
             <p className="eyebrow">THE REQUIREMENT</p>
-            <h2>The operational need.</h2>
+            <h2>What was needed</h2>
             <p>{project.requirement}</p>
           </article>
           <article>
             <p className="eyebrow">SOLUTION PROVIDED</p>
-            <h2>The technology response.</h2>
+            <h2>What we supplied</h2>
             <p>{project.solutionProvided}</p>
           </article>
         </div>
@@ -73,12 +81,12 @@ export function ProjectDetail({ project }: { project: Project }) {
           <div>
             <SectionHeading
               eyebrow="INSTALLATION SCOPE"
-              title="What the work involved."
+              title="What the work involved"
             />
             <p className="content-note">{project.scope}</p>
           </div>
           <div>
-            <h2>Technology involved</h2>
+            <h2>Equipment used</h2>
             <ul className="detail-list">
               {project.equipment.map((item) => (
                 <li key={item}>{item}</li>
@@ -88,7 +96,7 @@ export function ProjectDetail({ project }: { project: Project }) {
         </div>
         {outcomes.length > 0 && (
           <div className="project-outcomes">
-            <h2>Verified outcomes</h2>
+            <h2>Results</h2>
             <ul className="detail-list">
               {outcomes.map((item) => (
                 <li key={item.text}>{item.text}</li>
@@ -102,7 +110,7 @@ export function ProjectDetail({ project }: { project: Project }) {
           <div className="section-top">
             <SectionHeading
               eyebrow="EQUIPMENT"
-              title="Explore the published equipment."
+              title="Products from this project"
             />
           </div>
           <ProductGrid items={products.map(toProductCard)} />
@@ -112,15 +120,14 @@ export function ProjectDetail({ project }: { project: Project }) {
         <div className="section-top">
           <SectionHeading
             eyebrow="RELATED SOLUTIONS"
-            title="Understand the technology behind the work."
+            title="Related solutions"
           />
         </div>
         <SolutionGrid solutions={solutions} />
       </SectionWrapper>
       <ContactCTA
         inquiry={{ kind: "project", name: solutions.map((solution) => solution.title).join(", ") }}
-        title="Planning a similar requirement?"
-        description="Explore the relevant solution categories and consider the needs of your organization."
+        title="Planning something similar?"
       />
     </>
   );

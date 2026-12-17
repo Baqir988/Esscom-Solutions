@@ -77,7 +77,7 @@ export function ProjectCollection({
         </div>
       )}
       <p className="results-bar" role="status" aria-live="polite">
-        {results.length} of {items.length} approved projects
+        {results.length} of {items.length} projects
       </p>
       <div id="project-results">
         {results.length ? (

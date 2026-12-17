@@ -1,11 +1,13 @@
 import { FolderOpen } from "lucide-react";
+import { PrimaryButton } from "@/components/ui/buttons";
+
 export function ProjectEmpty() {
   return (
-    <div className="collection-empty portfolio-empty">
+    <div className="collection-empty">
       <FolderOpen size={38} strokeWidth={1.4} aria-hidden="true" />
-      <p className="eyebrow">PROJECTS & APPLICATIONS</p>
-      <h3>Discuss your technology project with ESSCOM.</h3>
-      <p>Describe your service environment, operational needs and project goals. Explore the solution areas below as a starting point for the conversation.</p>
+      <h2>Project stories are on the way</h2>
+      <p>We only publish work with the client’s permission. Planning something similar? Tell us about your site.</p>
+      <PrimaryButton href="/contact/#enquiry">Discuss your project</PrimaryButton>
     </div>
   );
 }
