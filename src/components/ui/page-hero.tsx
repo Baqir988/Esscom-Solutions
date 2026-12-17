@@ -1,5 +1,6 @@
 import { Container } from "./container";
 import { Breadcrumb } from "./breadcrumb";
+import { JsonLd } from "./json-ld";
 import type { NavigationItem } from "@/types/site";
 import type { ReactNode } from "react";
 import { deployment } from "@/lib/deployment";
@@ -34,9 +35,7 @@ export function PageHero({
     <section className="page-hero">
       <Container>
         <Breadcrumb items={breadcrumbs} />
-        {breadcrumbStructuredData && (
-          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbStructuredData).replace(/</g, "\\u003c") }} />
-        )}
+        <JsonLd data={breadcrumbStructuredData} />
         <div className={visual ? "page-hero-grid" : undefined}>
           <div>
             {eyebrow && <p className="eyebrow">{eyebrow}</p>}

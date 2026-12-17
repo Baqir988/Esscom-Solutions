@@ -1,31 +1,15 @@
-import {
-  Landmark,
-  HeartPulse,
-  Building2,
-} from "lucide-react";
+import { Building2, Factory, GraduationCap, HeartPulse, Landmark, Store } from "lucide-react";
 import { industries } from "@/data/industries";
 import { SectionWrapper } from "@/components/ui/section-wrapper";
 import { SectionHeading } from "@/components/ui/section-heading";
-const icons = {
-  bank: Landmark,
-  health: HeartPulse,
-  public: Building2,
-};
-export function IndustrySection({
-  title = "Different environments. Shared operational needs.",
-  className = "",
-}: {
-  title?: string;
-  className?: string;
-}) {
+
+const icons = { bank: Landmark, health: HeartPulse, public: Building2, retail: Store, education: GraduationCap, industry: Factory };
+
+export function IndustrySection({ title = "Where these systems are used", className = "" }: { title?: string; className?: string }) {
   return (
     <SectionWrapper className={className}>
       <div className="section-top">
-        <SectionHeading
-          eyebrow="INDUSTRIES & APPLICATIONS"
-          title={title}
-          description="Explore where these systems can be applied, from a reception desk to a complete workplace."
-        />
+        <SectionHeading eyebrow="INDUSTRIES" title={title} />
       </div>
       <div className="industry-grid">
         {industries.map((industry) => {

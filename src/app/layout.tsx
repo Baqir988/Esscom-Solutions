@@ -1,11 +1,17 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import localFont from "next/font/local";
 import "./globals.css";
+import "./ui.css";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
+import { Motion } from "@/components/layout/motion";
+import { QuickContact } from "@/components/layout/quick-contact";
+import { JsonLd } from "@/components/ui/json-ld";
 import { siteConfig } from "@/data/site";
+import { navigation } from "@/data/navigation";
 import { solutionNavigation } from "@/data/solutions";
+import { publicCategories } from "@/data/products";
 import { deployment } from "@/lib/deployment";
 import { organizationStructuredData } from "@/lib/structured-data";
 
@@ -22,7 +28,7 @@ export const metadata: Metadata = {
     default: "Queue Management, Biometric & CCTV in Islamabad | ESSCOM",
     template: "%s | ESSCOM",
   },
-  description: "ESSCOM supplies queue management systems, biometric attendance, CCTV, POS and digital signage in Islamabad, Lahore and across Pakistan. Contact us for a quote.",
+  description: siteConfig.description,
   icons: { icon: "/icons/queue-favicon.svg" },
   openGraph: {
     type: "website", siteName: siteConfig.name, locale: "en_PK",
@@ -30,22 +36,23 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image" },
 };
+export const viewport: Viewport = { themeColor: "#0b1f3a" };
+
 export default function RootLayout({ children }: { children: ReactNode }) {
-  const structuredData = organizationStructuredData();
   return (
     <html lang="en" className={inter.variable} data-scroll-behavior="smooth">
       <body>
-        {structuredData && (
-          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
-        )}
-        <a className="skip-link" href="#main-content">
-          Skip to content
-        </a>
-        <Navbar solutions={solutionNavigation} />
-        <main id="main-content" tabIndex={-1}>
-          {children}
-        </main>
+        <JsonLd data={organizationStructuredData()} />
+        <a className="skip-link" href="#main-content">Skip to content</a>
+        <Navbar
+          navigation={navigation}
+          solutions={solutionNavigation}
+          categories={publicCategories.map(({ id, shortTitle }) => ({ id, shortTitle }))}
+        />
+        <main id="main-content" tabIndex={-1}>{children}</main>
         <Footer />
+        <QuickContact />
+        <Motion />
       </body>
     </html>
   );

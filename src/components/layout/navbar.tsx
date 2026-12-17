@@ -3,42 +3,46 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
-import { navigation } from "@/data/site";
+import type { NavigationItem } from "@/types/site";
 import type { SolutionNavigation } from "@/types/solution";
 import { useMobileNavigation } from "@/hooks/use-mobile-navigation";
 import { Container } from "@/components/ui/container";
 import { SolutionIcon } from "@/components/ui/solution-icon";
 import { Wordmark } from "./wordmark";
 import { useHydrated } from "@/hooks/use-hydrated";
-import { productCategories } from "@/data/product-categories";
 
-export function Navbar({ solutions }: { solutions: SolutionNavigation[] }) {
+type Category = { id: string; shortTitle: string };
+const categoryHref = (id: string) => `/products/category/${id}/`;
+
+/** Menu data arrives as props so page content is never bundled into the browser script. */
+export function Navbar({ navigation, solutions, categories }: { navigation: NavigationItem[]; solutions: SolutionNavigation[]; categories: Category[] }) {
   const hydrated = useHydrated();
   const pathname = usePathname();
-  const [dropdownPath, setDropdownPath] = useState<string | null>(null);
-  const [productsOpen, setProductsOpen] = useState(false);
-  const dropdown = dropdownPath === pathname;
-  const setDropdown = (value: boolean) => setDropdownPath(value ? pathname : null);
-  const dropdownRef = useRef<HTMLDivElement>(null);
-  const dropdownTrigger = useRef<HTMLButtonElement>(null);
-  const productsRef = useRef<HTMLDivElement>(null);
-  const productsTrigger = useRef<HTMLButtonElement>(null);
+  const [openMenu, setOpenMenu] = useState<{ id: string; path: string } | null>(null);
+  const [scrolled, setScrolled] = useState(false);
+  const disclosure = useRef<HTMLDivElement | null>(null);
   const { isOpen, open, close, triggerRef, dialogRef } = useMobileNavigation();
+  // A menu belongs to the page it was opened on, so navigation always closes it.
+  const menuId = openMenu?.path === pathname ? openMenu.id : null;
   const active = (href: string) =>
-    href === "/"
-      ? pathname === "/"
-      : `${pathname.replace(/\/$/, "")}/`.startsWith(href);
+    href === "/" ? pathname === "/" : `${pathname.replace(/\/$/, "")}/`.startsWith(href);
+
   useEffect(() => {
-    if (!dropdown) return;
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (!menuId) return;
     const outside = (event: PointerEvent) => {
-      if (!dropdownRef.current?.contains(event.target as Node))
-        setDropdownPath(null);
+      if (!disclosure.current?.contains(event.target as Node)) setOpenMenu(null);
     };
     const escape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setDropdownPath(null);
-        dropdownTrigger.current?.focus();
-      }
+      if (event.key !== "Escape") return;
+      disclosure.current?.querySelector("button")?.focus();
+      setOpenMenu(null);
     };
     document.addEventListener("pointerdown", outside);
     document.addEventListener("keydown", escape);
@@ -46,103 +50,63 @@ export function Navbar({ solutions }: { solutions: SolutionNavigation[] }) {
       document.removeEventListener("pointerdown", outside);
       document.removeEventListener("keydown", escape);
     };
-  }, [dropdown]);
-  useEffect(() => {
-    if (!productsOpen) return;
-    const outside = (event: PointerEvent) => {
-      if (!productsRef.current?.contains(event.target as Node)) setProductsOpen(false);
-    };
-    const escape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") { setProductsOpen(false); productsTrigger.current?.focus(); }
-    };
-    document.addEventListener("pointerdown", outside);
-    document.addEventListener("keydown", escape);
-    return () => { document.removeEventListener("pointerdown", outside); document.removeEventListener("keydown", escape); };
-  }, [productsOpen]);
+  }, [menuId]);
+
+  const disclosureItem = (item: NavigationItem, id: string, label: string, children: React.ReactNode) => (
+    <div
+      className={`nav-disclosure ${id}-nav`}
+      key={item.href}
+      ref={(element) => { if (menuId === id) disclosure.current = element; }}
+      // Safari reports no new focus target when a link is clicked. Closing then would hide the link before the click lands.
+      onBlur={(event) => { if (menuId === id && event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpenMenu(null); }}
+    >
+      <div className="solutions-nav">
+        <Link href={item.href} className="nav-link" aria-current={active(item.href) ? "page" : undefined} onClick={() => setOpenMenu(null)}>{item.label}</Link>
+        <button
+          type="button"
+          className="dropdown-trigger"
+          disabled={!hydrated}
+          aria-label={label}
+          aria-expanded={menuId === id}
+          aria-controls={`${id}-dropdown`}
+          onClick={() => setOpenMenu(menuId === id ? null : { id, path: pathname })}
+        >
+          <ChevronDown size={14} aria-hidden="true" />
+        </button>
+      </div>
+      <div id={`${id}-dropdown`} className={`solutions-dropdown ${id}-dropdown`} hidden={menuId !== id}>{children}</div>
+    </div>
+  );
+
   return (
-    <header className="site-header">
+    <header className="site-header" data-scrolled={scrolled || undefined}>
       <Container className="header-inner">
         <Wordmark />
         <nav className="desktop-nav" aria-label="Main navigation">
           {navigation.map((item) =>
-            item.href === "/solutions/" ? (
-              <div
-                className="nav-disclosure"
-                key={item.href}
-                ref={dropdownRef}
-                onBlur={(event) => {
-                  if (!event.currentTarget.contains(event.relatedTarget))
-                    setDropdown(false);
-                }}
-              >
-                <div className="solutions-nav">
-                  <Link
-                    href={item.href}
-                    className="nav-link"
-                    aria-current={active(item.href) ? "page" : undefined}
-                    onClick={() => setDropdown(false)}
-                  >
-                    {item.label}
-                  </Link>
-                  <button
-                    ref={dropdownTrigger}
-                    disabled={!hydrated}
-                    type="button"
-                    aria-label="Solution categories"
-                    aria-expanded={dropdown}
-                    aria-controls="solutions-dropdown"
-                    className="dropdown-trigger"
-                    onClick={() => setDropdown(!dropdown)}
-                  >
-                    <ChevronDown size={14} aria-hidden="true" />
-                  </button>
-                </div>
-                <div
-                  id="solutions-dropdown"
-                  className="solutions-dropdown"
-                  hidden={!dropdown}
-                >
-                  <p className="eyebrow">Explore our solutions</p>
-                  {solutions.map((solution) => (
-                    <Link
-                      href={solution.href}
-                      key={solution.slug}
-                      aria-current={active(solution.href) ? "page" : undefined}
-                      onClick={() => setDropdown(false)}
-                    >
-                      <SolutionIcon name={solution.icon} size={20} />
-                      <span>{solution.shortTitle}</span>
-                      <ArrowUpRight size={14} aria-hidden="true" />
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            ) : item.href === "/products/" ? (
-              <div className="nav-disclosure products-nav" key={item.href} ref={productsRef} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setProductsOpen(false); }}>
-                <div className="solutions-nav">
-                  <Link href={item.href} className="nav-link" aria-current={active(item.href) ? "page" : undefined} onClick={() => setProductsOpen(false)}>{item.label}</Link>
-                  <button ref={productsTrigger} disabled={!hydrated} type="button" aria-label="Product categories" aria-expanded={productsOpen} aria-controls="products-dropdown" className="dropdown-trigger" onClick={() => setProductsOpen(!productsOpen)}><ChevronDown size={14} aria-hidden="true" /></button>
-                </div>
-                <div id="products-dropdown" className="solutions-dropdown products-dropdown" hidden={!productsOpen}>
-                  <p className="eyebrow">Browse all categories</p>
-                  {productCategories.map((category, index) => <Link href={`/products/category/${category.id}/`} key={category.id} aria-current={active(`/products/category/${category.id}/`) ? "page" : undefined} onClick={() => setProductsOpen(false)}><span className="nav-category-index">{String(index + 1).padStart(2,"0")}</span><span>{category.shortTitle}</span><ArrowUpRight size={14} aria-hidden="true" /></Link>)}
-                </div>
-              </div>
-            ) : (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="nav-link"
-                aria-current={active(item.href) ? "page" : undefined}
-              >
-                {item.label}
-              </Link>
+            item.href === "/solutions/" ? disclosureItem(item, "solutions", "Solution categories", <>
+              <p className="eyebrow">Solutions</p>
+              {solutions.map((solution) => (
+                <Link href={solution.href} key={solution.slug} aria-current={active(solution.href) ? "page" : undefined} onClick={() => setOpenMenu(null)}>
+                  <SolutionIcon name={solution.icon} size={20} />
+                  <span>{solution.shortTitle}</span>
+                  <ArrowUpRight size={14} aria-hidden="true" />
+                </Link>
+              ))}
+            </>) : item.href === "/products/" ? disclosureItem(item, "products", "Product categories", <>
+              <p className="eyebrow">Product categories</p>
+              {categories.map((category) => (
+                <Link href={categoryHref(category.id)} key={category.id} aria-current={active(categoryHref(category.id)) ? "page" : undefined} onClick={() => setOpenMenu(null)}>
+                  <span>{category.shortTitle}</span>
+                  <ArrowUpRight size={14} aria-hidden="true" />
+                </Link>
+              ))}
+            </>) : (
+              <Link key={item.href} href={item.href} className="nav-link" aria-current={active(item.href) ? "page" : undefined}>{item.label}</Link>
             ),
           )}
         </nav>
-        <Link href="/contact/" className="button button-primary header-cta">
-          Let’s talk <ArrowUpRight size={16} aria-hidden="true" />
-        </Link>
+        <Link href="/contact/#enquiry" className="button button-primary header-cta">Get a quote</Link>
         <button
           className="menu-toggle"
           type="button"
@@ -160,67 +124,40 @@ export function Navbar({ solutions }: { solutions: SolutionNavigation[] }) {
           id="mobile-navigation"
           className="mobile-dialog"
           aria-labelledby="mobile-navigation-title"
-          onCancel={(event) => {
-            event.preventDefault();
-            close();
-          }}
-          onClose={() => {
-            if (isOpen) close();
-          }}
+          onCancel={(event) => { event.preventDefault(); close(); }}
+          onClose={() => { if (isOpen) close(); }}
         >
           <div className="mobile-dialog-header">
             <span id="mobile-navigation-title">Navigation</span>
-            <button
-              type="button"
-              className="menu-toggle"
-              onClick={close}
-              aria-label="Close navigation"
-              autoFocus
-            >
+            <button type="button" className="menu-toggle" onClick={close} aria-label="Close navigation" autoFocus>
               <X size={25} aria-hidden="true" />
             </button>
           </div>
           <nav aria-label="Mobile navigation">
             {navigation.map((item) => (
               <div key={item.href}>
-                <Link
-                  href={item.href}
-                  className="mobile-nav-link"
-                  aria-current={active(item.href) ? "page" : undefined}
-                  onClick={close}
-                >
+                <Link href={item.href} className="mobile-nav-link" aria-current={active(item.href) ? "page" : undefined} onClick={close}>
                   {item.label}
                   <ArrowUpRight size={18} aria-hidden="true" />
                 </Link>
                 {item.href === "/solutions/" && (
                   <div className="mobile-solutions">
                     {solutions.map((solution) => (
-                      <Link
-                        href={solution.href}
-                        key={solution.slug}
-                        aria-current={active(solution.href) ? "page" : undefined}
-                        onClick={close}
-                      >
-                        {solution.shortTitle}
-                      </Link>
+                      <Link href={solution.href} key={solution.slug} aria-current={active(solution.href) ? "page" : undefined} onClick={close}>{solution.shortTitle}</Link>
                     ))}
                   </div>
                 )}
                 {item.href === "/products/" && (
                   <div className="mobile-solutions mobile-product-categories">
-                    {productCategories.map((category) => <Link href={`/products/category/${category.id}/`} key={category.id} aria-current={active(`/products/category/${category.id}/`) ? "page" : undefined} onClick={close}>{category.shortTitle}</Link>)}
+                    {categories.map((category) => (
+                      <Link href={categoryHref(category.id)} key={category.id} aria-current={active(categoryHref(category.id)) ? "page" : undefined} onClick={close}>{category.shortTitle}</Link>
+                    ))}
                   </div>
                 )}
               </div>
             ))}
           </nav>
-          <Link
-            href="/contact/"
-            className="button button-primary"
-            onClick={close}
-          >
-            Contact ESSCOM <ArrowUpRight size={18} aria-hidden="true" />
-          </Link>
+          <Link href="/contact/#enquiry" className="button button-primary" onClick={close}>Get a quote</Link>
         </dialog>
       </Container>
     </header>
