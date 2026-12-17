@@ -31,6 +31,7 @@ Open http://localhost:3000. For a production preview, run `npm run build` and th
 | Projects | `src/data/projects.ts` |
 | Clients and partners | `src/data/clients.ts`, `src/data/partners.ts` |
 | Menu and footer links | `src/data/navigation.ts` |
+| Illustrations at the top of each page | `src/components/visuals/`, with their movement in `src/app/scenes.css` |
 | Removed addresses and where they lead | `next.config.ts` |
 
 Business details are read from `site.ts` only. Do not type a phone number or address into a component.
