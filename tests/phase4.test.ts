@@ -69,7 +69,7 @@ test("configured contact page renders working channels, the enquiry form and saf
   assert(addressOnly.includes("<address"));
   assert(!addressOnly.includes('href="https://www.google.com'));
 });
-test("official ESSCOM contact details produce correctly formatted links and no email until one is supplied", () => {
+test("official ESSCOM contact details produce correctly formatted links and never the old email address", () => {
   const actions = contactActions();
   assert.equal(siteConfig.contact.email, EMAIL);
   assert.deepEqual(actions.map((action) => action.id), EMAIL ? ["whatsapp", "email", "phone"] : ["whatsapp", "phone"]);
@@ -78,7 +78,9 @@ test("official ESSCOM contact details produce correctly formatted links and no e
   assert.equal(whatsapp.origin + whatsapp.pathname, "https://wa.me/923218505044");
   const html = renderToStaticMarkup(createElement(ContactContent));
   assert(html.includes("0321 8505044"));
-  assert(!/technoworld|gmail\.com/i.test(html));
+  assert(!/technoworld/i.test(html));
+  assert.equal(html.includes("mailto:"), Boolean(EMAIL));
+  if (EMAIL) assert(html.includes(EMAIL));
   assert(html.includes("tel:+923218505044"));
   assert(html.includes("https://wa.me/923218505044"));
   assert(html.includes("Islamabad Office"));

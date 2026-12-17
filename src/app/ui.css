@@ -273,6 +273,8 @@ h1, h2, h3 { letter-spacing: -0.03em; }
 .contact-card p, .contact-card address { margin-top: 4px; font-size: 15px; font-style: normal; color: var(--muted); }
 .contact-card a:not(.button) { display: inline-flex; align-items: center; min-height: 44px; margin-block: -4px -8px; font-size: 18px; font-weight: 600; color: var(--blue); overflow-wrap: anywhere; }
 .contact-card .button { margin-top: 16px; }
+/* Keeps the email address on one line on small phones. */
+.contact-card a[href^="mailto:"] { font-size: clamp(13px, 4.1vw, 18px); }
 .office-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); margin-top: 32px; }
 .enquiry-form { display: grid; gap: 20px; margin-top: 32px; }
 .form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }

@@ -28,6 +28,7 @@ import { createValidFileMatcher } from "next/dist/server/lib/find-page-file.js";
 import type { CatalogItem, Product, Project } from "../src/types/catalog";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { siteConfig } from "../src/data/site";
 import { ProductDetail } from "../src/components/catalog/product-detail";
 import { ProjectDetail } from "../src/components/projects/project-detail";
 import { MediaGallery } from "../src/components/ui/media-gallery";
@@ -312,7 +313,7 @@ test("product page shows one specification note, badges only confirmed values an
   assert(!html.includes("verified-badge"));
   assert.equal(html.split("Specifications may vary by model. Contact us to confirm before ordering.").length - 1, 1);
   assert.match(html, /\/contact\/?\?product=Test-only\+product#enquiry/);
-  assert(!html.includes("mailto:"));
+  assert.equal(html.includes("mailto:"), Boolean(siteConfig.contact.email));
   const withoutSpecs = renderToStaticMarkup(createElement(ProductDetail, { product: { ...product, specifications: [] } }));
   assert(!withoutSpecs.includes("specification-table"));
   assert(!withoutSpecs.includes("Specifications may vary"));

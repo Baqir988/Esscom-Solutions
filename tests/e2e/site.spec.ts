@@ -230,7 +230,7 @@ test("FAQs, contact links, empty collections, redirects and the 404 page", async
     await expect(faq).not.toHaveAttribute("open");
   }
   await page.goto("/contact/");
-  await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0);
+  await expect(page.locator('main a[href^="mailto:solutionsesscom@gmail.com"]').first()).toBeVisible();
   await expect(page.locator('main a[href="tel:+923218505044"]')).toHaveCount(2);
   await expect(page.getByText("0321 8505044").first()).toBeVisible();
   await expect(page.locator('main a[href^="https://www.google.com/maps/search/"]')).toHaveCount(4);

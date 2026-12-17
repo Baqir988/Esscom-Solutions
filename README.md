@@ -40,7 +40,7 @@ Sections with no data are not shown. Empty categories, projects, clients and com
 
 ### Email address
 
-`EMAIL` at the top of `src/data/site.ts` is `null`. Every email button, card and structured-data field stays hidden until it holds an address. Change that one line to bring them back.
+`EMAIL` at the top of `src/data/site.ts` is the address shown everywhere on the site. Change that one line to use a new address, or set it to `null` to hide every email button, card and structured-data field.
 
 ### Products
 

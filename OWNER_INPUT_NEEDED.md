@@ -6,7 +6,6 @@ The website never guesses. Where a fact is missing, the matching section is hidd
 
 | What is needed | Where it goes | Why |
 | --- | --- | --- |
-| **Business email address**, such as info@esscom.com.pk | `EMAIL` in `src/data/site.ts` | The old Gmail address carried another company's name, so it was removed. All email buttons are hidden until a new address is added. |
 | **Is facebook.com/ESSComEngineering your page?** | `socialLinks` in `src/data/site.ts` | It is linked in the footer and given to Google as your official page. |
 | **Do you offer site surveys, installation and after-sales support?** | `processSteps` in `src/data/company.ts`: set `confirmed: true` | "How we work" shows only Consultation, Requirements, System design and Quotation. The other three are written but hidden. |
 | **Correct product photos** (listed below) | `public/images/catalog-refresh/` and `src/data/products.ts` | Some photos show a different item, and 45 products are hidden for lack of a photo. |

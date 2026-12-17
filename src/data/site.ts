@@ -1,10 +1,10 @@
 import type { SiteConfig } from "@/types/site";
 
 /**
- * OWNER INPUT NEEDED: the ESSCOM business email address, for example "info@esscom.com.pk".
- * While this is null, every email link, card and structured-data field is hidden.
+ * The ESSCOM email address, supplied December 2026. It can later change to one like "info@esscom.com.pk".
+ * Set it to null to hide every email link, card and structured-data field.
  */
-export const EMAIL: string | null = null;
+export const EMAIL: string | null = "solutionsesscom@gmail.com";
 
 /** Builds a Google Maps search link from an office address. */
 const mapsSearch = (address: string) =>
