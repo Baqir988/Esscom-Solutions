@@ -12,12 +12,16 @@ export function ApprovedImage({
   visual,
   sizes = "(max-width: 699px) 100vw, (max-width: 1099px) 50vw, 33vw",
   priority = false,
+  eager = priority,
 }: {
   image?: MediaAsset;
   label: string;
   visual?: EquipmentVisual;
   sizes?: string;
+  /** The main picture of the page: loads first. */
   priority?: boolean;
+  /** Visible straight away, but less important than the page text. */
+  eager?: boolean;
 }) {
   const [failedSource, setFailedSource] = useState<string | null>(null);
   if (!image?.approved || failedSource === image.src)
@@ -44,7 +48,7 @@ export function ApprovedImage({
       width={image.width}
       height={image.height}
       sizes={sizes}
-      loading={priority ? "eager" : "lazy"}
+      loading={eager ? "eager" : "lazy"}
       fetchPriority={priority ? "high" : undefined}
       className="approved-image"
       onError={() => setFailedSource(image.src)}
