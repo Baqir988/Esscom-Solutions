@@ -32,6 +32,8 @@ export const metadata: Metadata = {
   },
   description: siteConfig.description,
   icons: { icon: "/icons/queue-favicon.svg" },
+  // Google Search Console ownership. Removing this loses access to the site's search reports.
+  verification: { google: "31C0EPckgnctKmrAHLRLOR-CeHKSio4HmSZ5jEU-7xY" },
   openGraph: {
     type: "website", siteName: siteConfig.name, locale: "en_PK",
     ...(deployment.url ? { url: deployment.url, images: [{ url: new URL("/images/esscom-og.png", deployment.url).href, width: 1200, height: 630, alt: "ESSCOM queue management and business technology" }] } : {}),
