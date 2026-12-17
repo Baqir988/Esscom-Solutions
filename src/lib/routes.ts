@@ -1,12 +1,15 @@
 import { publishedSolutions } from "../data/solutions";
-import { publishedProducts } from "../data/products";
+import { publicCategories, publishedProducts } from "../data/products";
 import { publishedProjects } from "../data/projects";
-import { productCategories } from "../data/product-categories";
+import { hasOrganizations, hasProjects } from "../data/navigation";
 
+/** Everything listed in the sitemap. Empty collections are left out until they have published records. */
 export const publicContentPaths = [
-  "/", "/about/", "/solutions/", "/products/", "/projects/", "/clients-partners/", "/contact/",
+  "/", "/about/", "/solutions/", "/products/", "/solar-load-calculator/", "/contact/",
+  ...(hasProjects ? ["/projects/"] : []),
+  ...(hasOrganizations ? ["/clients-partners/"] : []),
   ...publishedSolutions.map(({ slug }) => `/solutions/${slug}/`),
+  ...publicCategories.map(({ id }) => `/products/category/${id}/`),
   ...publishedProducts.map(({ slug }) => `/products/${slug}/`),
-  ...productCategories.map(({ id }) => `/products/category/${id}/`),
   ...publishedProjects.map(({ slug }) => `/projects/${slug}/`),
 ];

@@ -1,32 +1,24 @@
-import { featuredCatalogItems } from "@/data/products";
+import { categoryImage, publicCategories } from "@/data/products";
 import { ApprovedImage } from "@/components/ui/approved-image";
 
-/** Profile-sourced category images, presented as references rather than an exact current range. */
 export function CatalogHeroVisual() {
-  const items = featuredCatalogItems.slice(0, 4);
-
-  if (!items.length) return null;
-
   return (
     <figure className="catalog-hero-visual">
       <div className="catalog-hero-grid">
-        {items.map((item) => (
-          <div className="catalog-hero-tile" key={item.id}>
+        {publicCategories.slice(0, 4).map((category) => (
+          <div className="catalog-hero-tile" key={category.id}>
             <ApprovedImage
-              image={item.image}
-              label={item.name}
-              visual={item.visual}
+              image={categoryImage(category.id)}
+              label={category.title}
+              visual={category.visual}
               sizes="(max-width: 699px) 42vw, (max-width: 1099px) 24vw, 18vw"
-              priority
+              eager
             />
-            <span>{item.category}</span>
+            <span>{category.shortTitle}</span>
           </div>
         ))}
       </div>
-      <figcaption>
-        Representative equipment pictured in the supplied company profile. These
-        images do not confirm current stock or ESSCOM division ownership.
-      </figcaption>
+      <figcaption>Representative product images. Contact us for current availability.</figcaption>
     </figure>
   );
 }
