@@ -1,6 +1,7 @@
 export type NavigationItem = { label: string; href: string };
 export type SiteOffice = {
   name: string;
+  city?: string;
   address: string;
   mapsUrl?: string | null;
 };

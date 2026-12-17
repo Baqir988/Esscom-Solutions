@@ -45,9 +45,9 @@ The user’s current instruction specifically requests product imagery from the 
 
 ## Company and portfolio content
 
-- The site retains its text-based ESSCOM wordmark. The profile’s small ESSCom Solutions logo was not promoted to the primary site logo.
+- The site retains its text-based ESSCOM wordmark. The profile’s small ESSCOM Solutions logo was not promoted to the primary site logo.
 - The group introduction, March 2005 statement, Salman Traders history and closing contact block are not assigned to ESSCOM.
-- The Solutions directory remains queue-focused because it is the only solution specifically identified with ESSCom Solutions. The homepage now previews a wider set of profile categories with attribution disclaimers; the Products page carries all 13.
+- The Solutions directory remains queue-focused because it is the only solution specifically identified with ESSCOM Solutions. The homepage now previews a wider set of profile categories with attribution disclaimers; the Products page carries all 13.
 - Historical projects, installations, client names/logos and partner marks remain unpublished pending their attribution and publication review.
 - The historical Salman Traders phone, email, addresses and website remain absent from ESSCOM contact configuration.
 

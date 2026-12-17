@@ -1,29 +1,37 @@
 import type { ContentPoint } from "@/types/solution";
 
 export const companyIntroduction = [
-  "ESSCOM focuses on queue management technology for organizations that serve customers at counters and service points. The ESS-Queue Management System is presented with ticketing and counter-display equipment to help make the service flow easier to follow.",
-  "From our offices in Islamabad and Lahore, ESSCOM welcomes inquiries about queue management and the technology categories featured on this website. Contact us to discuss your requirements and confirm the suitable equipment and scope.",
+  "ESSCOM supplies the systems that keep service halls, offices and shops running smoothly: queue management, biometric attendance, access control, CCTV, point-of-sale equipment and digital displays.",
+  "We work from our main office in G-14, Islamabad, and a second office in Wapda Town, Lahore. Tell us what you need to solve and we will help you choose equipment that fits your space, your team and your budget.",
 ];
-export const capabilityHighlights = [
-  "Queue ticketing and counter displays",
-  "Clearer customer flow at service points",
-  "Technology discussions shaped around operational needs",
+
+/** Built from the categories ESSCOM lists in its own company profile. */
+export const capabilities: (ContentPoint & { icon: "queue" | "fingerprint" | "camera" | "pos" | "display" | "gate"; href: string })[] = [
+  { icon: "queue", title: "Queue and counter service", description: "Ticket kiosks, counter displays and operator keypads.", href: "/solutions/queue-management/" },
+  { icon: "fingerprint", title: "Attendance and door access", description: "Fingerprint, face and card terminals with electric locks.", href: "/solutions/biometric-access-control/" },
+  { icon: "camera", title: "CCTV and monitoring", description: "Indoor, outdoor and PTZ cameras with video recorders.", href: "/solutions/cctv-surveillance/" },
+  { icon: "pos", title: "Point of sale", description: "POS terminals, scanners, receipt printers and cash drawers.", href: "/products/category/pos-retail/" },
+  { icon: "display", title: "LED and digital displays", description: "Indoor and outdoor screens for adverts and information.", href: "/products/category/digital-signage/" },
+  { icon: "gate", title: "Gates and barriers", description: "Turnstiles, sliding gates, road blockers and parking barriers.", href: "/products/category/physical-security/" },
 ];
-export const positioningThemes: ContentPoint[] = [
-  { title: "Clarify the service flow", description: "Map how visitors arrive, receive a ticket, wait, and reach a service counter." },
-  { title: "Consider display placement", description: "Review how ticket and counter information can be seen in the waiting area." },
-  { title: "Define the requirements", description: "Discuss the equipment, operating requirements, and responsibilities for the proposed configuration." },
-  { title: "Plan the service flow", description: "Consider ticket collection, waiting areas, counter positions, and the information visitors need." },
-  { title: "Choose a suitable scope", description: "Review the proposed components and confirm the selected system directly with ESSCOM." },
+
+/**
+ * "How we work" steps. Only confirmed steps are shown.
+ * OWNER INPUT NEEDED: set `confirmed: true` for site survey, installation and support if ESSCOM provides them.
+ */
+export const processSteps: (ContentPoint & { confirmed: boolean })[] = [
+  { title: "Consultation", description: "Call or WhatsApp us and explain what you want to improve.", confirmed: true },
+  { title: "Requirements", description: "We go through your space, number of users and existing equipment.", confirmed: true },
+  { title: "Site survey", description: "We visit the site to check positions, cabling and power.", confirmed: false },
+  { title: "System design", description: "We suggest equipment that works together and fits the purpose.", confirmed: true },
+  { title: "Quotation", description: "You receive a quotation for the equipment and scope discussed.", confirmed: true },
+  { title: "Installation", description: "The system is fitted, configured and tested on site.", confirmed: false },
+  { title: "Support", description: "We stay available for questions, training and maintenance.", confirmed: false },
 ];
-export const approachSteps: ContentPoint[] = [
-  { title: "Understand the service", description: "Identify how people enter the service area and what information helps them find the next step." },
-  { title: "Review counters and waiting space", description: "Consider ticket collection, queue displays, counter positions, and visitor circulation." },
-  { title: "Confirm components", description: "Verify the current equipment and how ticketing and displays operate together." },
-  { title: "Agree the scope", description: "Document the selected system, responsibilities, and operating requirements before implementation." },
-];
-// Proposed wording only; not an approved ESSCOM mission or vision.
-export const proposedDirection = {
-  mission: "Support organizations in considering queue-management technology around their service arrangements.",
-  vision: "Make customer-flow information clear and useful in service environments.",
-};
+export const publicProcessSteps = processSteps.filter((step) => step.confirmed);
+
+/**
+ * Company figures such as years in business or systems delivered.
+ * OWNER INPUT NEEDED: leave empty until the numbers are real; the section stays hidden while empty.
+ */
+export const companyStats: { value: string; label: string }[] = [];

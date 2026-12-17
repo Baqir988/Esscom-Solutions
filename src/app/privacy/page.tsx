@@ -20,20 +20,20 @@ const sections = [
   {
     title: "Introduction",
     body: [
-      "This policy explains how the ESSCOM website handles information. The site is a public, frontend-only company website. It does not provide accounts, online purchasing, or a website contact form.",
-      "When you choose to contact ESSCOM, your message is sent using the communication method you select. This policy describes the website implementation and does not replace the privacy terms of your email, telephone, or messaging provider.",
+      "This policy explains how the ESSCOM website handles information. The site is a public, frontend-only company website. It does not provide accounts or online purchasing. The enquiry form prepares a WhatsApp message on your own device; the website itself does not receive it.",
+      "When you choose to contact ESSCOM, your message is sent using the communication method you select. This policy describes the website and does not replace the privacy terms of your telephone or messaging provider.",
     ],
   },
   {
     title: "Information We Collect",
     body: [
-      "The website does not ask visitors to create an account or submit information through a form. ESSCOM does not receive a message merely because you browse a page. Information you choose to share through a direct email, phone call, or WhatsApp conversation is handled through that communication service.",
+      "The website does not ask visitors to create an account, and ESSCOM does not receive a message merely because you browse a page. Details you type into the enquiry form stay in your browser until you press “Continue in WhatsApp”. They are then placed in a WhatsApp message, which ESSCOM receives only if you send it. Phone calls and WhatsApp conversations are handled through those services.",
     ],
   },
   {
     title: "Personal Information Provided by Users",
     body: [
-      "If you contact ESSCOM, you may choose to provide details such as your name, business contact information, and inquiry. The website itself has no form or application database that stores those details. Your email or messaging provider may process the message under its own terms and privacy policy.",
+      "If you contact ESSCOM, you may choose to provide details such as your name, business contact information, and inquiry. The website has no database and does not store those details. WhatsApp or your telephone provider may process the message or call under its own terms and privacy policy.",
     ],
   },
   {
@@ -51,25 +51,25 @@ const sections = [
   {
     title: "Cookies and Similar Technologies",
     body: [
-      "No analytics or advertising cookie implementation was found in the website code. The application does not use browser storage for visitor tracking. Browser or hosting infrastructure may use technical mechanisms required to deliver and protect a website; those are controlled by the relevant provider.",
+      "The website does not set analytics or advertising cookies. It does not use browser storage for visitor tracking. Browser or hosting infrastructure may use technical mechanisms required to deliver and protect a website; those are controlled by the relevant provider.",
     ],
   },
   {
     title: "Data Sharing and Third-Party Services",
     body: [
-      "The website has no backend, database, account system, or payment service. If you activate an email or WhatsApp link, the selected provider processes the communication. Website hosting and delivery providers may process technical request data to operate their services. Their own privacy notices govern that processing.",
+      "The website has no backend, database, account system, or payment service. If you use a WhatsApp, Google Maps or Facebook link, or continue an enquiry in WhatsApp, that provider processes the information involved. Website hosting and delivery providers may process technical request data to operate their services. Their own privacy notices govern that processing.",
     ],
   },
   {
     title: "Data Security",
     body: [
-      "The site does not maintain a website database of visitor inquiries. Use care when sending sensitive information through email or messaging, and review the security options offered by your chosen provider. No online transmission or storage method can be described as completely risk-free.",
+      "The site does not maintain a website database of visitor inquiries. Use care when sending sensitive information through a messaging service, and review the security options offered by your chosen provider. No online transmission or storage method can be described as completely risk-free.",
     ],
   },
   {
     title: "Data Retention",
     body: [
-      "The website application does not store inquiry submissions. Retention of messages you send is managed through the communication service used and any subsequent business correspondence. Technical hosting records, if generated, follow the relevant provider's settings and retention policy; a specific duration is not configured in this project.",
+      "The website does not store enquiries. Retention of messages you send is managed through the communication service used and any subsequent business correspondence. Technical hosting records, if generated, follow the relevant provider's settings and retention policy.",
     ],
   },
   {
@@ -81,13 +81,13 @@ const sections = [
   {
     title: "Your Choices and Requests",
     body: [
-      "You can browse without contacting ESSCOM. If you have a privacy question about information you sent directly to the company, use the email address below and describe your request. Information held by an email or messaging provider must be managed with that provider.",
+      "You can browse without contacting ESSCOM. If you have a privacy question about information you sent directly to the company, use the contact details below and describe your request. Information held by a messaging provider must be managed with that provider.",
     ],
   },
   {
     title: "Children's Privacy",
     body: [
-      "This corporate website is intended for organizations and business visitors; it is not designed to collect information from children. The website does not include an account or submission form intended for children.",
+      "This corporate website is intended for organizations and business visitors; it is not designed to collect information from children. The website does not include an account or form intended for children.",
     ],
   },
   {
@@ -99,7 +99,7 @@ const sections = [
   {
     title: "Contact Information",
     body: [
-      `For questions about this policy or information you have sent to ESSCOM, contact ${siteConfig.name} using the verified business channels below.`,
+      `For questions about this policy or information you have sent to ESSCOM, contact ${siteConfig.name} using the details below.`,
     ],
   },
 ];
@@ -125,11 +125,11 @@ export default function PrivacyPolicyPage() {
           <div className="privacy-policy-intro">
             <p className="eyebrow">ESSCOM WEBSITE</p>
             <p>
-              This policy reflects the current website implementation. It does not claim
-              that the site has a contact form, analytics, advertising, accounts, or a
-              database.
+              In short: browsing this site does not send us your details, there is no
+              advertising or analytics tracking, and the enquiry form only prepares a
+              WhatsApp message for you to send.
             </p>
-            <p className="privacy-updated">Last updated: December 4, 2026</p>
+            <p className="privacy-updated">Last updated: December 17, 2026</p>
           </div>
           <div className="privacy-policy-sections">
             {sections.map((section, index) => (

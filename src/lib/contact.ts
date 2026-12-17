@@ -46,10 +46,10 @@ export function directionsHref(mapsUrl = siteConfig.contact.mapsUrl) {
 export function inquiryMessage(inquiry: Inquiry = { kind: "general" }) {
   const greeting = `Hello ${siteConfig.name},`;
   switch (inquiry.kind) {
-    case "product": return `${greeting} I am interested in ${inquiry.name}. Please share more details and the quotation process.`;
+    case "product": return `${greeting} I am interested in ${inquiry.name}. Please share the details and a quotation.`;
     case "solution": return `${greeting} I would like information about your ${inquiry.name} solutions.`;
     case "project": return `${greeting} I would like to discuss a project involving ${inquiry.name}.`;
-    default: return `${greeting} I would like to know more about your technology solutions.`;
+    default: return `${greeting} I would like to know more about your products and services.`;
   }
 }
 export function contactActions(
@@ -61,12 +61,17 @@ export function contactActions(
     ? `${siteConfig.name} Business Inquiry`
     : `${siteConfig.name} ${inquiry.kind[0].toUpperCase()}${inquiry.kind.slice(1)} Inquiry — ${inquiry.name}`;
   const candidates = [
-    { id: "whatsapp", label: "Inquire on WhatsApp", href: whatsappHref(message, contact.whatsapp) },
-    { id: "email", label: "Email ESSCOM", href: emailHref(subject, message, contact.email) },
-    { id: "phone", label: "Call ESSCOM", href: telephoneHref(contact.phone) },
+    { id: "whatsapp", label: "WhatsApp us", href: whatsappHref(message, contact.whatsapp) },
+    { id: "email", label: "Email us", href: emailHref(subject, message, contact.email) },
+    { id: "phone", label: "Call us", href: telephoneHref(contact.phone) },
   ] as const;
   return candidates.flatMap((action) => action.href ? [{ ...action, href: action.href }] : []);
 }
-export function quoteHref(name: string) {
-  return contactActions({ kind: "product", name }).find((action) => action.id !== "phone")?.href;
+/** Link to the enquiry form with the details already filled in. The visitor can edit everything before sending. */
+export function enquiryHref({ product, topic, message }: { product?: string; topic?: string; message?: string }) {
+  const query = new URLSearchParams();
+  if (product) query.set("product", product);
+  if (topic) query.set("topic", topic);
+  if (message) query.set("message", message);
+  return `/contact/?${query}#enquiry`;
 }

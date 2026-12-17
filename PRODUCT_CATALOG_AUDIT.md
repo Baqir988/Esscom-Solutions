@@ -4,7 +4,7 @@
 
 This catalog contains **113 distinct profile-sourced product, equipment-family, or service references** in **13 categories**. Repeated model/specification mentions are consolidated where a family entry is clearer; named model variants with source-stated information remain separate records. A service and historical project-equipment reference are included and labeled. This count is not a claim of current inventory or ESSCOM ownership.
 
-The supplied profile is a Techno World International group document. Only the ESS-Queue Management System and the display marked “Powered by ESSCOM Solutions” are specifically identified as ESSCom Solutions references. Items explicitly labeled TECHNOVATION, Techno Solar, or Wallers are kept under their named section. Other group-profile records are shown as ownership unconfirmed.
+The supplied profile is a Techno World International group document. Only the ESS-Queue Management System and the display marked “Powered by ESSCOM Solutions” are specifically identified as ESSCOM Solutions references. Items explicitly labeled TECHNOVATION, Techno Solar, or Wallers are kept under their named section. Other group-profile records are shown as ownership unconfirmed.
 
 ## Products and references by category
 
@@ -81,7 +81,7 @@ The supplied profile is a Techno World International group document. Only the ES
 
 ### Queue Management Systems (4)
 
-**Attribution:** ESSCom Solutions reference — The profile names the ESS-Queue Management System and a display marked Powered by ESSCOM Solutions; current availability still needs confirmation.
+**Attribution:** ESSCOM Solutions reference — The profile names the ESS-Queue Management System and a display marked Powered by ESSCOM Solutions; current availability still needs confirmation.
 
 **Profile source:** pages 20, 21, 30, 31.
 

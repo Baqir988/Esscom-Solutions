@@ -1,25 +1,40 @@
-import type { NavigationItem, SiteConfig } from "@/types/site";
+import type { SiteConfig } from "@/types/site";
+
+/**
+ * OWNER INPUT NEEDED: the ESSCOM business email address, for example "info@esscom.com.pk".
+ * While this is null, every email link, card and structured-data field is hidden.
+ */
+export const EMAIL: string | null = null;
+
+/** Builds a Google Maps search link from an office address. */
+const mapsSearch = (address: string) =>
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
+
+/** Single source of truth for the business name, contact details, offices and hours. */
 export const siteConfig: SiteConfig = {
   name: "ESSCOM",
   description:
-    "ESSCOM supplies queue management systems and business technology in Pakistan, with its main office in Islamabad and a second office in Lahore.",
-  // Official ESSCOM contact details supplied by the company representative.
-  // Keep dialable numbers international; phoneDisplay preserves the supplied local format.
+    "ESSCOM supplies queue management, biometric attendance and CCTV systems in Pakistan, with its main office in Islamabad and a second office in Lahore.",
   contact: {
-    email: "Technoworld.int@gmail.com",
+    email: EMAIL,
+    // Keep dialable numbers international; phoneDisplay keeps the familiar local format.
     phone: "+923218505044",
-    phoneDisplay: "03218505044",
+    phoneDisplay: "0321 8505044",
     whatsapp: "+923218505044",
     address: null,
     mapsUrl: null,
     offices: [
       {
         name: "Islamabad Office",
-        address: "Plot no.2 & 3, Main Road # 2, Near Sirinagar Highway, G-14 Islamabad.",
+        city: "Islamabad",
+        address: "Plot no. 2 & 3, Main Road # 2, Near Srinagar Highway, G-14 Islamabad.",
+        mapsUrl: mapsSearch("Main Road 2, near Srinagar Highway, G-14, Islamabad, Pakistan"),
       },
       {
         name: "Lahore Office",
+        city: "Lahore",
         address: "269k-1, Wapda Town Lahore.",
+        mapsUrl: mapsSearch("269 K-1, Wapda Town, Lahore, Pakistan"),
       },
     ],
   },
@@ -30,13 +45,3 @@ export const siteConfig: SiteConfig = {
   ],
   socialLinks: [{ label: "Facebook", url: "https://www.facebook.com/ESSComEngineering" }],
 };
-export const navigation: NavigationItem[] = [
-  { label: "Home", href: "/" },
-  { label: "About Us", href: "/about/" },
-  { label: "Solutions", href: "/solutions/" },
-  { label: "Products", href: "/products/" },
-  { label: "Projects", href: "/projects/" },
-  { label: "Clients & Partners", href: "/clients-partners/" },
-  { label: "Contact Us", href: "/contact/" },
-];
-export const stagingPages: { slug: string; title: string; description: string }[] = [];

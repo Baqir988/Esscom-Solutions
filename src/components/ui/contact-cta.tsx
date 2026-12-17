@@ -1,13 +1,17 @@
-import { PrimaryButton, SecondaryButton } from "./buttons";
+import { PrimaryButton } from "./buttons";
 import { Container } from "./container";
 import { ContactActions } from "./contact-actions";
-import { contactActions, type Inquiry } from "@/lib/contact";
+import { enquiryHref, type Inquiry } from "@/lib/contact";
+
 export function ContactCTA({
   inquiry,
-  title = "Let’s find the right technology solution for your organization.",
-  description = "Explore solutions around your operational requirements and consider the next steps with ESSCOM.",
+  topic,
+  title = "Tell us what you need. We will help you plan it.",
+  description = "Share your requirement and city, and we will reply with suitable options and a quotation.",
 }: {
   inquiry?: Inquiry;
+  /** Pre-selects the topic on the enquiry form. */
+  topic?: string;
   title?: string;
   description?: string;
 }) {
@@ -16,18 +20,12 @@ export function ContactCTA({
       <Container>
         <div className="final-cta-inner">
           <div>
-            <p className="eyebrow">YOUR NEXT STEP</p>
             <h2>{title}</h2>
             <p>{description}</p>
           </div>
           <div className="cta-actions">
-            <ContactActions inquiry={inquiry} />
-            <PrimaryButton href="/solutions/">
-              Explore our solutions
-            </PrimaryButton>
-            {contactActions(inquiry).length === 0 && <SecondaryButton href="/contact/" arrow>
-              Contact ESSCOM
-            </SecondaryButton>}
+            <PrimaryButton href={topic ? enquiryHref({ topic }) : "/contact/#enquiry"} rel={topic ? "nofollow" : undefined}>Get a quote</PrimaryButton>
+            <ContactActions inquiry={inquiry} secondary />
           </div>
         </div>
       </Container>
