@@ -5,6 +5,7 @@ export const solutions: Solution[] = [
     slug: "queue-management",
     title: "Queue Management Systems",
     shortTitle: "Queue Management",
+    menuText: "Call visitors in a fair, clear order",
     icon: "queue",
     visual: "queue",
     published: true,
@@ -145,6 +146,7 @@ export const solutions: Solution[] = [
     slug: "cctv-surveillance",
     title: "CCTV & Surveillance Systems",
     shortTitle: "CCTV & Surveillance",
+    menuText: "See and record what happens on site",
     icon: "camera",
     visual: "camera",
     published: true,
@@ -202,6 +204,7 @@ export const solutions: Solution[] = [
     slug: "biometric-access-control",
     title: "Biometric Attendance & Access Control",
     shortTitle: "Attendance & Access",
+    menuText: "Know who came in, and when",
     icon: "fingerprint",
     visual: "biometric",
     published: true,
@@ -532,9 +535,10 @@ export function getRelatedSolutions(solution: Solution) {
 }
 // Pass only this small projection into the client navbar, not the complete editorial content.
 export const solutionNavigation: SolutionNavigation[] = publishedSolutions.map(
-  ({ slug, shortTitle, icon }) => ({
+  ({ slug, shortTitle, menuText, icon }) => ({
     slug,
     shortTitle,
+    menuText,
     icon,
     href: solutionHref(slug),
   }),

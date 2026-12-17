@@ -3,6 +3,7 @@ import { ArrowRight, Check } from "lucide-react";
 import { getRelatedSolutions, solutionHref } from "@/data/solutions";
 import type { Solution } from "@/types/solution";
 import { solutionDiagrams } from "@/data/diagrams";
+import { HowWeWork } from "@/components/sections/how-we-work";
 import { PageHero } from "@/components/ui/page-hero";
 import { SectionWrapper } from "@/components/ui/section-wrapper";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -164,6 +165,7 @@ export function SolutionDetail({ solution }: { solution: Solution }) {
           <ProductGrid items={products.map(toProductCard)} showCategory={false} />
         </SectionWrapper>
       )}
+      <HowWeWork />
       <ProjectPreview solutionId={solution.slug} />
       <SectionWrapper className="section-white">
         <div className="split-layout faq-layout">

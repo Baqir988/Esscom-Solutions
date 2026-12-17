@@ -1,8 +1,8 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent } from "react";
+import { ArrowUpRight, BatteryCharging, Cctv, ChevronDown, Fence, Fingerprint, LockKeyhole, Menu, Monitor, Network, Package, Projector, ScanBarcode, Sun, Ticket, X, type LucideIcon } from "lucide-react";
 import type { NavigationItem } from "@/types/site";
 import type { SolutionNavigation } from "@/types/solution";
 import { useMobileNavigation } from "@/hooks/use-mobile-navigation";
@@ -11,7 +11,24 @@ import { SolutionIcon } from "@/components/ui/solution-icon";
 import { Wordmark } from "./wordmark";
 import { useHydrated } from "@/hooks/use-hydrated";
 
-type Category = { id: string; shortTitle: string };
+type Category = { id: string; shortTitle: string; menuText: string };
+const categoryIcons: Record<string, LucideIcon> = {
+  "biometric-access-control": Fingerprint,
+  "queue-management": Ticket,
+  "cctv-surveillance": Cctv,
+  "pos-retail": ScanBarcode,
+  "digital-signage": Monitor,
+  "physical-security": Fence,
+  "solar-products": Sun,
+  "power-backup": BatteryCharging,
+  "it-communications": Network,
+  "office-presentation": Projector,
+  "smart-lockers": LockKeyhole,
+};
+function CategoryIcon({ id }: { id: string }) {
+  const Icon = categoryIcons[id] ?? Package;
+  return <Icon size={20} strokeWidth={1.6} aria-hidden="true" />;
+}
 const categoryHref = (id: string) => `/products/category/${id}/`;
 
 /** Menu data arrives as props so page content is never bundled into the browser script. */
@@ -52,10 +69,29 @@ export function Navbar({ navigation, solutions, categories }: { navigation: Navi
     };
   }, [menuId]);
 
+  /** Arrow keys open the menu and move through it. Home and End jump to the first and last link. */
+  const onMenuKey = (event: ReactKeyboardEvent<HTMLDivElement>, id: string) => {
+    const keys = ["ArrowDown", "ArrowUp", "Home", "End"];
+    if (!keys.includes(event.key)) return;
+    const links = [...event.currentTarget.querySelectorAll<HTMLElement>(".solutions-dropdown a")];
+    const current = links.indexOf(document.activeElement as HTMLElement);
+    if (menuId !== id) {
+      if (event.key !== "ArrowDown") return;
+      event.preventDefault();
+      setOpenMenu({ id, path: pathname });
+      requestAnimationFrame(() => links[0]?.focus());
+      return;
+    }
+    event.preventDefault();
+    const next = event.key === "Home" ? 0 : event.key === "End" ? links.length - 1 : event.key === "ArrowDown" ? (current + 1) % links.length : (current <= 0 ? links.length : current) - 1;
+    links[next]?.focus();
+  };
+
   const disclosureItem = (item: NavigationItem, id: string, label: string, children: React.ReactNode) => (
     <div
       className={`nav-disclosure ${id}-nav`}
       key={item.href}
+      onKeyDown={(event) => onMenuKey(event, id)}
       ref={(element) => { if (menuId === id) disclosure.current = element; }}
       // Safari reports no new focus target when a link is clicked. Closing then would hide the link before the click lands.
       onBlur={(event) => { if (menuId === id && event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpenMenu(null); }}
@@ -74,7 +110,7 @@ export function Navbar({ navigation, solutions, categories }: { navigation: Navi
           <ChevronDown size={14} aria-hidden="true" />
         </button>
       </div>
-      <div id={`${id}-dropdown`} className={`solutions-dropdown ${id}-dropdown`} hidden={menuId !== id}>{children}</div>
+      <div id={`${id}-dropdown`} className={`solutions-dropdown ${id}-dropdown`} style={{ "--rows": Math.ceil(categories.length / 2) } as CSSProperties} hidden={menuId !== id}>{children}</div>
     </div>
   );
 
@@ -88,17 +124,16 @@ export function Navbar({ navigation, solutions, categories }: { navigation: Navi
               <p className="eyebrow">Solutions</p>
               {solutions.map((solution) => (
                 <Link href={solution.href} key={solution.slug} aria-current={active(solution.href) ? "page" : undefined} onClick={() => setOpenMenu(null)}>
-                  <SolutionIcon name={solution.icon} size={20} />
-                  <span>{solution.shortTitle}</span>
-                  <ArrowUpRight size={14} aria-hidden="true" />
+                  <span className="menu-icon"><SolutionIcon name={solution.icon} size={20} /></span>
+                  <span className="menu-text"><strong>{solution.shortTitle}</strong><small>{solution.menuText}</small></span>
                 </Link>
               ))}
             </>) : item.href === "/products/" ? disclosureItem(item, "products", "Product categories", <>
               <p className="eyebrow">Product categories</p>
               {categories.map((category) => (
                 <Link href={categoryHref(category.id)} key={category.id} aria-current={active(categoryHref(category.id)) ? "page" : undefined} onClick={() => setOpenMenu(null)}>
-                  <span>{category.shortTitle}</span>
-                  <ArrowUpRight size={14} aria-hidden="true" />
+                  <span className="menu-icon"><CategoryIcon id={category.id} /></span>
+                  <span className="menu-text"><strong>{category.shortTitle}</strong><small>{category.menuText}</small></span>
                 </Link>
               ))}
             </>) : (
@@ -157,7 +192,7 @@ export function Navbar({ navigation, solutions, categories }: { navigation: Navi
               </div>
             ))}
           </nav>
-          <Link href="/contact/#enquiry" className="button button-primary" onClick={close}>Get a quote</Link>
+          <div className="mobile-dialog-footer"><Link href="/contact/#enquiry" className="button button-primary" onClick={close}>Get a quote</Link></div>
         </dialog>
       </Container>
     </header>

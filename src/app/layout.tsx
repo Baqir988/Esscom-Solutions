@@ -6,6 +6,7 @@ import "./ui.css";
 import "./scenes.css";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
+import { BackToTop } from "@/components/layout/back-to-top";
 import { Motion } from "@/components/layout/motion";
 import { QuickContact } from "@/components/layout/quick-contact";
 import { JsonLd } from "@/components/ui/json-ld";
@@ -48,11 +49,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Navbar
           navigation={navigation}
           solutions={solutionNavigation}
-          categories={publicCategories.map(({ id, shortTitle }) => ({ id, shortTitle }))}
+          categories={publicCategories.map(({ id, shortTitle, menuText }) => ({ id, shortTitle, menuText }))}
         />
         <main id="main-content" tabIndex={-1}>{children}</main>
         <Footer />
         <QuickContact />
+        <BackToTop />
         <Motion />
       </body>
     </html>

@@ -2,9 +2,9 @@ import { publicProcessSteps } from "@/data/company";
 import { SectionWrapper } from "@/components/ui/section-wrapper";
 import { SectionHeading } from "@/components/ui/section-heading";
 
-export function HowWeWork({ className }: { className?: string }) {
+export function HowWeWork() {
   return (
-    <SectionWrapper className={className} aria-labelledby="how-we-work-heading">
+    <SectionWrapper className="section-navy" aria-labelledby="how-we-work-heading">
       <SectionHeading id="how-we-work-heading" eyebrow="HOW WE WORK" title="From first call to clear quotation" description="You do not need to know the technical terms. Explain the problem and we will take it from there." />
       <ol className="process-timeline">
         {publicProcessSteps.map((step, index) => (

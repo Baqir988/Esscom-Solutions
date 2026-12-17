@@ -38,7 +38,7 @@ export function Motion() {
           continue;
         }
         entry.target.animate(
-          [{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }],
+          [{ opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "none" }],
           { duration: 360, delay, easing: ease, fill: "backwards" },
         );
       }

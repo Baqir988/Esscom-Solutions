@@ -22,6 +22,8 @@ export interface Solution {
   heroDescription: string;
   visual: EquipmentVisual;
   icon: SolutionIconName;
+  /** One short line for the Solutions menu. */
+  menuText?: string;
   overview: string[];
   features: ContentPoint[];
   equipment: EquipmentCategory[];
@@ -36,6 +38,7 @@ export interface Solution {
 export type SolutionNavigation = {
   slug: string;
   shortTitle: string;
+  menuText?: string;
   icon: SolutionIconName;
   href: string;
 };

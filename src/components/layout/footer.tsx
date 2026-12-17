@@ -36,12 +36,6 @@ export function Footer() {
             <ul>
               {solutionNavigation.map((solution) => <li key={solution.slug}><Link href={solution.href}>{solution.shortTitle}</Link></li>)}
             </ul>
-            <h2 className="footer-subheading">Company</h2>
-            <ul>
-              {navigation.filter((item) => !["/", "/solutions/", "/products/"].includes(item.href)).map((item) => (
-                <li key={item.href}><Link href={item.href}>{item.label}</Link></li>
-              ))}
-            </ul>
           </div>
           <div>
             <h2>Products</h2>
@@ -50,8 +44,16 @@ export function Footer() {
               <li><Link href="/products/">All products</Link></li>
             </ul>
           </div>
+          <div>
+            <h2>Company</h2>
+            <ul>
+              {navigation.filter((item) => !["/", "/solutions/", "/products/"].includes(item.href)).map((item) => (
+                <li key={item.href}><Link href={item.href}>{item.label}</Link></li>
+              ))}
+            </ul>
+          </div>
           <div className="footer-contact">
-            <h2>Get in touch</h2>
+            <h2>Contact</h2>
             {contactActions().map((action) => (
               <a key={action.id} href={action.href}>
                 {action.id === "email" ? contact.email : action.id === "phone" ? contact.phoneDisplay ?? contact.phone : action.label}

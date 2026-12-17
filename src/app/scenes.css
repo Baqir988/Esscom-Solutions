@@ -22,6 +22,8 @@
 .roll-in, .s-pulse, .s-flash, .s-scan, .s-print-glow { opacity: 0; }
 .s-pulse path { stroke-dasharray: 0.01 200; }
 
+/* The quick-contact buttons sit in the right corner on small screens. */
+@media (max-width: 767px) { .scene-toggle { right: auto; left: 0; } }
 @media (prefers-reduced-motion: reduce) { .scene-toggle { display: none; } }
 @media (prefers-reduced-motion: no-preference) {
   .scene-backdrop::before { animation: s-shimmer var(--cycle) ease-in-out infinite; }
@@ -41,7 +43,8 @@
   .s-blink { animation: s-blink calc(var(--cycle) / 4) ease-in-out infinite; }
 }
 /* Off screen, in a hidden tab, or stopped by the visitor. */
-.scene:is([data-idle], [data-stopped]) :is(*, *::before) { animation-play-state: paused !important; }
+.scene:is([data-idle], [data-stopped]) *,
+.scene:is([data-idle], [data-stopped]) *::before { animation-play-state: paused !important; }
 
 @keyframes s-shimmer { 0%, 100% { opacity: 0.4; } 50% { opacity: 0.75; } }
 @keyframes s-ring { 0%, 100% { transform: scale(0.97); opacity: 0.6; } 50% { transform: scale(1.04); opacity: 1; } }

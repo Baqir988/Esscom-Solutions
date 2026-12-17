@@ -36,7 +36,7 @@ export default function SolutionsPage() {
         </div>
         <ProductCategoryDirectory />
       </SectionWrapper>
-      <HowWeWork className="section-white" />
+      <HowWeWork />
       <IndustrySection />
       <ContactCTA title="Not sure which system you need?" />
     </>
