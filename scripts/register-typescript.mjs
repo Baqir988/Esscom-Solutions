@@ -27,6 +27,11 @@ registerHooks({
             shortCircuit: true,
           };
     }
+    // A folder import, such as "@/components/visuals/page-scenes".
+    if (path && existsSync(path) && statSync(path).isDirectory())
+      for (const name of ["index.ts", "index.tsx"])
+        if (existsSync(resolve(path, name)))
+          return { url: pathToFileURL(resolve(path, name)).href, shortCircuit: true };
     if (path && existsSync(path) && statSync(path).isFile())
       return { url: pathToFileURL(path).href, shortCircuit: true };
     // Next's package subpaths resolve without suffix under the app bundler.

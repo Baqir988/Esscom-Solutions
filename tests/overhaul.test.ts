@@ -7,6 +7,7 @@ import { catalogQuery, catalogStateFromQuery, compareRows, specNumber, toggleCom
 import { coneOf, layouts } from "../src/lib/camera-plan";
 import { emptyEnquiry, enquiryFromParams, enquiryText, validateEnquiry } from "../src/lib/enquiry";
 import { estimateSolar, itemDailyKwh, loadListMessage, type LoadItem } from "../src/lib/solar";
+import { firstCounter, firstNumber, formatCounter, formatNumber, nextCounter, nextNumber } from "../src/lib/queue-number";
 import { publicContentPaths } from "../src/lib/routes";
 import { navigation } from "../src/data/navigation";
 import { catalogItems, publicCategories, publishedProducts } from "../src/data/products";
@@ -123,5 +124,23 @@ test("old wording stays out of the source and documents", () => {
     assert.doesNotMatch(text, banned, file);
     // The Facebook address is the only place the old spelling is allowed, because it is a real link.
     assert(!text.replaceAll("facebook.com/ESSComEngineering", "").includes("ESSCom"), file);
+  }
+});
+test("queue numbers run from 001 to 099 and start again", () => {
+  assert.equal(formatNumber(firstNumber), "024");
+  assert.equal(formatNumber(nextNumber(98)), "099");
+  assert.equal(formatNumber(nextNumber(99)), "001");
+  assert.equal(formatCounter(nextCounter(firstCounter)), "03");
+  assert.equal(formatCounter(nextCounter(4)), "01");
+  let value = firstNumber;
+  for (let step = 0; step < 1000; step++) {
+    value = nextNumber(value);
+    assert.match(formatNumber(value), /^0\d\d$/);
+  }
+});
+test("every menu entry has a short description", () => {
+  for (const item of [...publicCategories, ...publishedSolutions]) {
+    assert.ok(item.menuText, item.shortTitle);
+    assert.ok(item.menuText.length <= 45, item.menuText);
   }
 });

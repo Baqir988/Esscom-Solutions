@@ -41,8 +41,8 @@ for (const width of [390, 1440]) test(`WCAG A/AA scan of every route at ${width}
   await page.setViewportSize({ width, height: 900 });
   for (const route of responsiveRoutes) {
     await page.goto(route);
-    // Let the short page animations finish, so colours are measured at full strength.
-    await page.evaluate(() => Promise.all(document.getAnimations().map((animation) => animation.finished.catch(() => {}))));
+    // Let the short page animations finish, so colours are measured at full strength. Looping scenes never finish.
+    await page.evaluate(() => Promise.all(document.getAnimations().filter((animation) => animation.effect?.getComputedTiming().iterations !== Infinity).map((animation) => animation.finished.catch(() => {}))));
     const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
     expect(results.violations.map((item) => ({ id: item.id, nodes: item.nodes.map((node) => node.target) })), route).toEqual([]);
   }
@@ -269,5 +269,92 @@ test("product photos fit inside their cards without being cut off", async ({ pag
       return inner.height === 0 || inner.top < outer.top - 1 || inner.bottom > outer.bottom - 8 || inner.left < outer.left - 1 || inner.right > outer.right + 1;
     }).length);
     expect(cut, `${width}px`).toBe(0);
+  }
+});
+
+const heroRoutes = [...responsiveRoutes, "/products/category/solar-products/", "/missing/"];
+test("every page has an illustrated hero, and scenes are hidden from screen readers", async ({ page }) => {
+  for (const route of heroRoutes) {
+    await page.goto(route);
+    const hero = page.locator(":is(.home-hero, .page-hero)");
+    await expect(hero, route).toHaveCount(1);
+    await expect(hero.locator(".scene, .photo-stage").first(), route).toBeVisible();
+    for (const drawing of await hero.locator(".scene svg:not(.lucide)").all()) expect(await drawing.evaluate((element) => Boolean(element.closest("[aria-hidden=true]") || element.querySelector("a"))), route).toBe(true);
+  }
+});
+
+test("homepage scene keeps counting, wraps from 099 to 001 and can be paused", async ({ page }) => {
+  test.setTimeout(90000);
+  await page.goto("/");
+  const scene = page.locator(".home-hero .scene");
+  await expect(scene.locator(".roll-out text").first()).toHaveText("024");
+  // Run the same loop 40 times faster, so 80 customers take seconds instead of minutes.
+  const seen = await page.evaluate(() => new Promise<string[][]>((done) => {
+    const root = document.querySelector(".home-hero .scene")!;
+    const texts = [...root.querySelectorAll(".scene-digits text")];
+    const values: string[][] = [];
+    new MutationObserver(() => { values.push(texts.map((text) => text.textContent ?? "")); if (values.length === 80) done(values); }).observe(root.querySelector(".scene-digits")!, { childList: true, subtree: true, characterData: true });
+    for (const animation of document.getAnimations()) if (animation.effect?.getComputedTiming().iterations === Infinity) animation.playbackRate = 40;
+  }));
+  seen.forEach(([number, counter, next, nextCounter], index) => {
+    expect(Number(number)).toBe(((24 + index) % 99) + 1);
+    expect(Number(counter)).toBe(((2 + index) % 4) + 1);
+    if (seen[index + 1]) expect([next, nextCounter]).toEqual(seen[index + 1].slice(0, 2));
+  });
+  expect(seen.some(([number], index) => number === "099" && seen[index + 1]?.[0] === "001")).toBe(true);
+
+  const moving = () => scene.evaluate((element) => element.getAnimations({ subtree: true }).filter((animation) => animation.playState === "running" && animation.effect?.getComputedTiming().iterations === Infinity).length);
+  expect(await moving()).toBeGreaterThan(5);
+  await scene.getByRole("button", { name: "Pause animation" }).click();
+  expect(await moving()).toBe(0);
+  await scene.getByRole("button", { name: "Play animation" }).click();
+  expect(await moving()).toBeGreaterThan(5);
+  await page.locator("footer").scrollIntoViewIfNeeded();
+  await expect.poll(moving).toBe(0);
+});
+
+test("scenes are still when reduced motion is requested", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const route of heroRoutes) {
+    await page.goto(route);
+    expect(await page.evaluate(() => document.getAnimations().filter((animation) => animation.effect?.getComputedTiming().iterations === Infinity).length), route).toBe(0);
+    await expect(page.getByRole("button", { name: "Pause animation" })).toHaveCount(0);
+  }
+});
+
+test("arrow keys open the Products menu and move through it", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/");
+  const trigger = page.getByRole("button", { name: "Product categories" });
+  const links = page.locator("#products-dropdown a");
+  await expect(trigger).toBeEnabled();
+  await trigger.focus();
+  await page.keyboard.press("ArrowDown");
+  await expect(links.first()).toBeFocused();
+  await page.keyboard.press("ArrowDown");
+  await expect(links.nth(1)).toBeFocused();
+  await page.keyboard.press("End");
+  await expect(links.last()).toBeFocused();
+  await page.keyboard.press("ArrowDown");
+  await expect(links.first()).toBeFocused();
+  await page.keyboard.press("ArrowUp");
+  await expect(links.last()).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(trigger).toBeFocused();
+  await expect(page.locator("#products-dropdown")).toBeHidden();
+});
+
+test("back to top appears on long pages and returns to the start", async ({ page }) => {
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("/about/");
+    const button = page.getByRole("button", { name: "Back to top" });
+    await expect(button).toBeHidden();
+    await page.locator("footer").scrollIntoViewIfNeeded();
+    await expect(button).toBeVisible();
+    await button.click();
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+    await expect(button).toBeHidden();
+    await expect(page.locator("main")).toBeFocused();
   }
 });
