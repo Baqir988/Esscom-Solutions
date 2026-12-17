@@ -1,269 +1,6 @@
 import type { Solution, SolutionNavigation } from "@/types/solution";
 
-// Published means included in the brief-approved website scope, not verified stock or product certification.
 export const solutions: Solution[] = [
-  {
-    slug: "cctv-surveillance",
-    title: "CCTV & Surveillance Systems",
-    shortTitle: "CCTV & Surveillance",
-    icon: "camera",
-    visual: "camera",
-    published: false,
-    shortDescription:
-      "Bring visibility to entrances, shared spaces, and site activity with cameras, recording equipment, and monitoring systems.",
-    metaDescription:
-      "Explore ESSCOM CCTV and surveillance solutions: indoor and outdoor cameras, video recording, monitoring applications, and equipment selection.",
-    heroTitle: "A clearer view of the spaces that matter.",
-    heroDescription:
-      "Explore camera, recording, and monitoring options for commercial and institutional environments.",
-    overview: [
-      "CCTV brings camera views and video recording together to help an organization observe activity in selected areas. A useful system begins with a clear purpose: understanding who enters a building, observing shared spaces, or reviewing activity around a site.",
-      "The reference range includes indoor and outdoor cameras, dome cameras, video recording equipment, and mounting accessories. Choosing a suitable combination depends on the environment, the views required, and how recordings will be managed. Specific models and specifications should be confirmed for each requirement.",
-    ],
-    features: [
-      {
-        title: "Indoor and outdoor coverage",
-        description:
-          "Plan camera locations around entrances, circulation areas, and external spaces, with equipment appropriate to each environment.",
-      },
-      {
-        title: "Camera formats",
-        description:
-          "Consider dome and other camera formats according to mounting position, the required view, and the surrounding space.",
-      },
-      {
-        title: "Video recording",
-        description:
-          "Pair cameras with compatible recording equipment and define how recorded footage needs to be accessed and retained.",
-      },
-      {
-        title: "Monitoring arrangements",
-        description:
-          "Identify where camera views will be observed and who needs access to live or recorded information.",
-      },
-    ],
-    equipment: [
-      {
-        id: "cctv-cameras",
-        title: "CCTV cameras",
-        visual: "camera",
-        description:
-          "Indoor, outdoor, and dome camera categories for different viewing and mounting requirements.",
-      },
-      {
-        id: "video-recording",
-        title: "Video recording equipment",
-        visual: "camera",
-        description:
-          "Recording hardware selected to work with the chosen camera system and recording requirements.",
-      },
-      {
-        id: "camera-accessories",
-        title: "Mounting & camera accessories",
-        visual: "camera",
-        description:
-          "Brackets, housings, and supporting components considered as part of the complete installation.",
-      },
-    ],
-    applications: [
-      {
-        title: "Offices & commercial premises",
-        description:
-          "Observe reception areas, entrances, shared corridors, and selected operational spaces.",
-      },
-      {
-        title: "Education & institutions",
-        description:
-          "Consider coverage around building entrances and common areas, according to site policies.",
-      },
-      {
-        title: "Retail environments",
-        description:
-          "Review camera placement around sales floors, transaction areas, and stock access points.",
-      },
-    ],
-    benefits: [
-      {
-        title: "More informed observation",
-        description:
-          "Bring selected areas into view to support staff responsible for site oversight.",
-      },
-      {
-        title: "A record for review",
-        description:
-          "Recorded footage can provide context when reviewing activity, subject to the configured recording arrangement.",
-      },
-      {
-        title: "Coverage with a purpose",
-        description:
-          "A site-led plan helps connect equipment choices to the areas that actually need attention.",
-      },
-    ],
-    considerations: [
-      "Which areas need coverage, and what needs to be visible?",
-      "What lighting, mounting, and environmental conditions apply?",
-      "Who will monitor the system, and what recording period is needed?",
-    ],
-    faqs: [
-      {
-        question:
-          "What is the difference between an indoor and an outdoor camera?",
-        answer:
-          "The installation environment affects camera selection. Outdoor locations need equipment suitable for the conditions at that location, while indoor selection may place more emphasis on mounting and the required view. Confirm environmental suitability in the selected model’s current datasheet.",
-      },
-      {
-        question: "Does a dome camera suit every location?",
-        answer:
-          "No single camera format suits every requirement. Dome cameras are one option in the reference range; the viewing area, mounting position, lighting, and intended use should guide the choice.",
-      },
-      {
-        question: "Can existing cameras be retained?",
-        answer:
-          "Possibly, but compatibility must be assessed. Existing camera interfaces, recording equipment, cabling, and the desired monitoring arrangement need to be reviewed before confirming a combined system.",
-      },
-      {
-        question: "How much recording storage will be needed?",
-        answer:
-          "That depends on the number of cameras, selected recording settings, and retention requirement. This category overview does not prescribe a storage size or promise a recording duration.",
-      },
-    ],
-    relatedSlugs: [
-      "biometric-access-control",
-      "queue-management",
-      "digital-signage",
-    ],
-    sourceReference:
-      "CONTENT_VERIFICATION.md: CCTV Solutions, cached C11 and C35–C39.",
-  },
-  {
-    slug: "biometric-access-control",
-    title: "Biometric Attendance & Access Control",
-    shortTitle: "Attendance & Access",
-    icon: "fingerprint",
-    visual: "biometric",
-    published: false,
-    shortDescription:
-      "Connect attendance recording and entry requirements with biometric terminals, RFID readers, and access-control equipment.",
-    metaDescription:
-      "Explore fingerprint and facial attendance, RFID readers, access terminals, electronic locks, and attendance management concepts with ESSCOM.",
-    heroTitle: "A considered approach to attendance and entry.",
-    heroDescription:
-      "Understand the equipment behind attendance records and controlled access to workplace and institutional spaces.",
-    overview: [
-      "Attendance and access control address related but distinct needs. An attendance terminal records an identification event for attendance management; an access-control arrangement determines entry at a controlled point. The right design begins by deciding which of these functions is required.",
-      "The supplied profile includes fingerprint and facial attendance systems, RFID readers and cards, access terminals, electronic and magnetic locks, exit buttons, and attendance-management software. These form a category-level reference, with compatibility and current software capabilities to be confirmed before selection.",
-    ],
-    features: [
-      {
-        title: "Fingerprint attendance",
-        description:
-          "Fingerprint-based terminals provide an identification method for recording attendance events.",
-      },
-      {
-        title: "Facial attendance",
-        description:
-          "Facial attendance is another terminal category in the reference range. Suitability depends on the device and its intended environment.",
-      },
-      {
-        title: "RFID identification",
-        description:
-          "Readers and compatible cards provide a card-based approach to identification and controlled entry.",
-      },
-      {
-        title: "Controlled access points",
-        description:
-          "Access terminals, suitable locks, and exit controls need to be considered together for each door or entry point.",
-      },
-    ],
-    equipment: [
-      {
-        id: "attendance-terminals",
-        title: "Biometric attendance terminals",
-        visual: "biometric",
-        description:
-          "Fingerprint and facial attendance equipment for recording identification events.",
-      },
-      {
-        id: "rfid-readers",
-        title: "RFID access-control equipment",
-        visual: "rfid",
-        description:
-          "Readers and compatible cards for card-based identification at access points.",
-      },
-      {
-        id: "electronic-locks",
-        title: "Electronic locks & exit controls",
-        visual: "rfid",
-        description:
-          "Electronic, magnetic, and bolt-lock categories with appropriate supporting exit controls.",
-      },
-    ],
-    applications: [
-      {
-        title: "Corporate workplaces",
-        description:
-          "Consider employee attendance recording and entry arrangements for selected office areas.",
-      },
-      {
-        title: "Education & institutions",
-        description:
-          "Plan staff attendance and controlled access to designated administrative or operational rooms.",
-      },
-      {
-        title: "Shared facilities",
-        description:
-          "Match identification methods and access rules to the different groups using a building.",
-      },
-    ],
-    benefits: [
-      {
-        title: "Structured attendance records",
-        description:
-          "Terminal events can support a more consistent basis for attendance review, depending on the selected software.",
-      },
-      {
-        title: "Defined entry arrangements",
-        description:
-          "Identify which people need access to which areas and select equipment around that requirement.",
-      },
-      {
-        title: "Choice of identification method",
-        description:
-          "Compare fingerprint, facial, and card-based options against practical workplace needs.",
-      },
-    ],
-    considerations: [
-      "Is the priority attendance, entry control, or both?",
-      "Which identification method is appropriate for the people using the system?",
-      "How should software, door hardware, exit arrangements, and existing systems work together?",
-    ],
-    faqs: [
-      {
-        question: "Are attendance and door access the same function?",
-        answer:
-          "No. Attendance records identification events for attendance management, while access control governs entry. Some equipment may support both, but the required functions and compatibility must be confirmed for the proposed system.",
-      },
-      {
-        question: "Can RFID cards be used instead of biometrics?",
-        answer:
-          "RFID readers and cards are included in the reference range. Whether a card-based method meets the requirement depends on the selected readers, cards, access equipment, and operating rules.",
-      },
-      {
-        question: "Will attendance software connect to our existing HR system?",
-        answer:
-          "That should be assessed before selection. The profile references attendance-management software, but it does not establish compatibility with a particular current HR or payroll system. No integration is assumed in this overview.",
-      },
-      {
-        question:
-          "What information should be considered before selecting terminals?",
-        answer:
-          "Clarify the number of users, identification method, attendance workflow, access points, and software requirements. Agree how identification data and attendance records will be handled, who may access them, and which organizational policies apply.",
-      },
-    ],
-    relatedSlugs: ["cctv-surveillance", "queue-management", "digital-signage"],
-    sourceReference:
-      "CONTENT_VERIFICATION.md: Time Attendance & Access Control, cached C11–C26.",
-  },
   {
     slug: "queue-management",
     title: "Queue Management Systems",
@@ -272,38 +9,38 @@ export const solutions: Solution[] = [
     visual: "queue",
     published: true,
     shortDescription:
-      "Give service visits a clear sequence with ticket-based queues, counter displays, and an organized customer flow.",
+      "Replace the crowd at the counter with numbered tickets, clear displays and a fair order of service.",
     seoTitle: "Queue Management System in Islamabad & Lahore",
     metaDescription:
       "Queue management system in Islamabad and Lahore: ticket kiosks, counter displays and operator keypads for banks, hospitals and offices. Contact ESSCOM.",
     heroTitle: "Queue Management System in Islamabad & Lahore",
     heroDescription:
-      "Bring clarity to every step of the queue: a visible sequence from arrival to the service counter, built around the way your organization serves people.",
+      "Visitors take a ticket, sit down and come forward when their number is called. Your staff serve one person at a time, in a fair order.",
     overview: [
-      "Queue management gives a service visit an understandable sequence: obtain a ticket, wait for the relevant number, and proceed to the indicated counter. A clear relationship between tickets, displays, and counter organization helps visitors understand the next step.",
-      "The ESS-Queue Management System brings ticketing and counter-display concepts together for a clear service sequence. Queue management can be applied in banks, healthcare reception areas, public agencies, utilities and other customer-facing services.",
-      "ESSCOM supplies queue management systems from its main office in G-14, Islamabad, and its second office in Wapda Town, Lahore. Organizations in Islamabad, Lahore and other cities in Pakistan can contact either office to discuss the right setup.",
+      "A queue management system has three parts: a kiosk that issues numbered tickets, displays that show which number is being served, and a keypad at each counter that lets staff call the next person.",
+      "Our ESS-Queue Management System brings these parts together. It suits banks, hospital reception areas, government offices, utility companies and any place where people wait for a counter.",
+      "ESSCOM supplies queue management systems from its main office in G-14, Islamabad, and its second office in Wapda Town, Lahore. Customers in Islamabad, Lahore and other cities in Pakistan can contact either office to discuss the right setup.",
     ],
     features: [
       {
-        title: "Ticket-based sequence",
+        title: "Numbered tickets",
         description:
-          "A numbered ticket provides the visitor with a place in the service sequence.",
+          "Every visitor gets a ticket with a number that holds their place.",
       },
       {
         title: "Counter displays",
         description:
-          "Visible ticket and counter information helps visitors identify where to go when called.",
+          "Large numbers show who is being served and which counter to visit.",
       },
       {
-        title: "Customer-flow planning",
+        title: "Operator keypads",
         description:
-          "Consider the relationship between arrival, ticket collection, waiting space, and service counters.",
+          "Counter staff call the next number with a key press, without raising their voice.",
       },
       {
-        title: "Service-counter organization",
+        title: "Planned around your counters",
         description:
-          "Match the proposed queue arrangement to counter roles and the types of service being provided.",
+          "The layout follows your services, number of counters and waiting area.",
       },
     ],
     equipment: [
@@ -312,87 +49,87 @@ export const solutions: Solution[] = [
         title: "Ticket-issuing equipment",
         visual: "queue",
         description:
-          "A ticket point at the start of the visitor journey, selected around the required queue arrangement.",
+          "A kiosk near the entrance where visitors collect their number.",
       },
       {
         id: "queue-displays",
         title: "Queue display systems",
         visual: "queue",
         description:
-          "Number and counter displays positioned for visibility within the waiting area.",
+          "Displays that can be read from the seats in the waiting area.",
       },
       {
         id: "counter-arrangement",
         title: "Counter equipment",
         visual: "queue",
         description:
-          "Counter-side equipment considered as part of the selected ticket and display system.",
+          "Keypads and counter displays for each member of staff.",
       },
     ],
     applications: [
       {
         title: "Banking & finance",
         description:
-          "Organize visits to transaction and customer-service counters with a visible queue sequence.",
+          "Keep cash, account and customer-service counters in order on busy days.",
       },
       {
         title: "Healthcare reception",
         description:
-          "Support the administrative journey through registration or other service desks; clinical priorities remain a separate process.",
+          "Manage registration, billing and pharmacy counters. Medical priority is still decided by your staff.",
       },
       {
         title: "Public agencies & utilities",
         description:
-          "Make the next service step clearer in busy enquiry, payment, and public-facing counter environments.",
+          "Give people at enquiry and payment counters a fair, visible order.",
       },
     ],
     benefits: [
       {
         title: "A clearer next step",
         description:
-          "Tickets and visible counter information can reduce uncertainty about where a visitor should go next.",
+          "Visitors know their number, who is being served and where to go.",
       },
       {
         title: "More orderly waiting",
         description:
-          "A defined sequence offers an alternative to an informal line around the service desk.",
+          "People can sit down instead of standing around the counter.",
       },
       {
-        title: "A shared service reference",
+        title: "Fewer arguments",
         description:
-          "Visitors and counter staff can refer to the same ticket number during the service process.",
+          "The ticket number shows whose turn it is, so staff do not have to decide.",
       },
     ],
     considerations: [
-      "What services are offered, and how many counters handle them?",
-      "Where will tickets be collected and displays be visible?",
-      "How should staff manage different service needs within the agreed queue process?",
+      "How many counters do you have, and which services do they offer?",
+      "Where can the kiosk stand, and can everyone see the displays?",
+      "Do some visitors need a separate or priority queue?",
     ],
     faqs: [
       {
         question: "How does a ticket-based queue work?",
         answer:
-          "A visitor receives a numbered ticket and waits until the corresponding number is shown with the service counter. The exact issuing and calling arrangement depends on the chosen system and the organization’s workflow.",
+          "A visitor takes a numbered ticket and waits until that number appears on the display with a counter number. Staff call the next ticket from a keypad when they are ready.",
       },
       {
         question: "Which settings are suitable for queue management?",
         answer:
-          "Queue management is useful in customer-facing environments where visitors move through a waiting area to service counters, including banks, healthcare reception areas, public agencies and utilities.",
+          "Any place where people wait for a counter: banks, hospitals, government offices, utility companies and customer service centres.",
       },
       {
         question: "Does the system include online booking, SMS, or analytics?",
         answer:
-          "Online booking, SMS and analytics are separate functions. Contact ESSCOM to discuss whether these features fit your requirements.",
+          "These are separate functions. Tell us if you need them and we will check what is possible with the system you choose.",
       },
       {
         question: "Can a queue system guarantee shorter waiting times?",
         answer:
-          "No waiting-time reduction is guaranteed. A queue system can help communicate and organize the sequence, while actual waiting time also depends on staffing, demand, service duration, and operating procedures.",
+          "No. It keeps the queue fair and clear, but the wait also depends on how many counters are open and how long each visit takes.",
       },
       {
         question: "Where does ESSCOM supply queue management systems?",
         answer:
-          "ESSCOM’s main office is in G-14, Islamabad, and its second office is in Wapda Town, Lahore. Contact either office by phone, WhatsApp or email to discuss a queue management system for your organization in Islamabad, Lahore or elsewhere in Pakistan.",
+          "ESSCOM’s main office is in G-14, Islamabad, and its second office is in Wapda Town, Lahore. Contact either office by phone or WhatsApp to discuss a queue management system for your organization in Islamabad, Lahore or elsewhere in Pakistan.",
       },
     ],
     relatedSlugs: [
@@ -402,6 +139,118 @@ export const solutions: Solution[] = [
     ],
     sourceReference:
       "CONTENT_VERIFICATION.md: ESS-Queue Management System, cached C29–C35.",
+  },
+  {
+    slug: "cctv-surveillance",
+    title: "CCTV & Surveillance Systems",
+    shortTitle: "CCTV & Surveillance",
+    icon: "camera",
+    visual: "camera",
+    published: true,
+    shortDescription:
+      "See entrances, counters and boundaries clearly, live and on recording, with cameras chosen for each position.",
+    seoTitle: "CCTV Camera Systems in Islamabad & Lahore",
+    metaDescription:
+      "CCTV camera systems from ESSCOM in Islamabad and Lahore: indoor, outdoor, dome and PTZ cameras with video recorders. Call or WhatsApp to plan your site.",
+    heroTitle: "CCTV Camera Systems in Islamabad & Lahore",
+    heroDescription:
+      "Cameras, recorders and monitoring equipment for homes, shops, offices and large sites. Tell us what you need to see and we will help you plan it.",
+    overview: [
+      "A CCTV system has three parts: cameras that capture the picture, a recorder that stores it, and a screen where it can be watched. The best results come from deciding what each camera needs to show before choosing the camera itself.",
+      "ESSCOM offers indoor and outdoor cameras, fixed and moving dome cameras, weatherproof infrared cameras for night use, digital video recorders and monitoring equipment.",
+      "Customers in Islamabad, Lahore and other cities in Pakistan can contact either ESSCOM office to discuss a site and request a quotation.",
+    ],
+    features: [
+      { title: "Indoor and outdoor cameras", description: "Discreet domes for rooms and corridors, and weatherproof cameras for gates, walls and parking areas." },
+      { title: "Night vision", description: "Infrared cameras keep recording after dark, when many incidents happen." },
+      { title: "Pan, tilt and zoom", description: "Moving dome cameras cover a wide area and let an operator zoom in on detail." },
+      { title: "Recording and playback", description: "A digital video recorder stores footage from every camera so you can go back to a date and time." },
+    ],
+    equipment: [
+      { id: "cctv-cameras", title: "CCTV cameras", visual: "camera", description: "Indoor, outdoor, dome, infrared and PTZ cameras for different distances and positions." },
+      { id: "video-recording", title: "Video recorders", visual: "camera", description: "Recorders that collect and store the picture from each camera for later playback." },
+      { id: "monitoring", title: "Monitoring equipment", visual: "display", description: "Screens and controls for watching several cameras from a guard desk or control room." },
+    ],
+    applications: [
+      { title: "Homes and housing societies", description: "Watch gates, driveways and boundary walls, including at night." },
+      { title: "Shops and offices", description: "Cover entrances, cash counters, stock rooms and shared corridors." },
+      { title: "Warehouses and factories", description: "Combine fixed cameras on aisles and doors with moving cameras over yards and loading bays." },
+    ],
+    benefits: [
+      { title: "Know what happened", description: "Recorded footage gives you something to check when there is a loss, dispute or accident." },
+      { title: "Discourage theft", description: "Visible cameras make a site a less attractive target." },
+      { title: "Watch more with fewer people", description: "One person can keep an eye on several areas from a single screen." },
+    ],
+    considerations: [
+      "Which areas do you need to see: entrances, cash counters, parking or boundaries?",
+      "Do you need to recognise faces or number plates, or only see movement?",
+      "How many days of recording would you like to keep?",
+    ],
+    faqs: [
+      { question: "How many CCTV cameras do I need?", answer: "Start with one camera for each entrance, then add the cash counter, stock area and any blind corners. Send us a simple floor plan or a few photos on WhatsApp and we can suggest positions." },
+      { question: "What is the difference between indoor and outdoor cameras?", answer: "Outdoor cameras have a weatherproof body and usually stronger infrared for night use. Indoor cameras are smaller and more discreet. Using an indoor camera outside will shorten its life." },
+      { question: "Do CCTV cameras work at night?", answer: "Infrared cameras do. Their LEDs light the area with light people can barely see, and the picture is normally black and white in the dark. The distance covered depends on the model." },
+      { question: "How long is footage kept?", answer: "It depends on the number of cameras, the picture quality and the size of the hard disk. Once the disk is full, the recorder usually replaces the oldest footage. Tell us how many days you need and we can work out the storage." },
+      { question: "Can I keep my existing cameras?", answer: "Often, yes, if they work with the new recorder. Share the camera and recorder model numbers and we will check compatibility before recommending anything new." },
+    ],
+    relatedSlugs: ["biometric-access-control", "queue-management", "digital-signage"],
+    sourceReference: "CONTENT_VERIFICATION.md: CCTV Solutions, cached C11 and C35–C39.",
+  },
+  {
+    slug: "biometric-access-control",
+    title: "Biometric Attendance & Access Control",
+    shortTitle: "Attendance & Access",
+    icon: "fingerprint",
+    visual: "biometric",
+    published: true,
+    shortDescription:
+      "Record staff attendance accurately and decide who can open which door, using a fingerprint, face or card.",
+    seoTitle: "Biometric Attendance Systems in Islamabad",
+    metaDescription:
+      "Biometric attendance and access control from ESSCOM in Islamabad and Lahore: fingerprint, face and RFID terminals with electric door locks. Request a quote.",
+    heroTitle: "Biometric Attendance & Access Control Systems",
+    heroDescription:
+      "Fingerprint, face and card terminals that replace paper registers and keep private areas private. Available from our Islamabad and Lahore offices.",
+    overview: [
+      "An attendance terminal records when each person arrives and leaves. An access-control system decides who may open a door. Many terminals can do both, so it helps to decide which job matters most to you.",
+      "ESSCOM offers fingerprint and facial attendance terminals, RFID readers and cards, biometric door-access systems, and magnetic and bolt locks.",
+      "Customers in Islamabad, Lahore and other cities in Pakistan can contact either ESSCOM office to discuss staff numbers, doors and a quotation.",
+    ],
+    features: [
+      { title: "Fingerprint attendance", description: "Staff check in with a finger, so attendance is tied to the person and not to a card or signature." },
+      { title: "Face recognition", description: "Contact-free check-in that suits workshops, kitchens and hospitals." },
+      { title: "RFID cards", description: "Quick tap-and-go identification for large teams, visitors and students." },
+      { title: "Controlled doors", description: "Link a reader to a magnetic or bolt lock so only authorised people can enter." },
+    ],
+    equipment: [
+      { id: "attendance-terminals", title: "Attendance terminals", visual: "biometric", description: "Fingerprint, face, card and password terminals that keep a log of each check-in." },
+      { id: "rfid-reader", title: "RFID readers and cards", visual: "rfid", description: "Card readers and ID cards for attendance, door entry and staff identification." },
+      { id: "electric-lock", title: "Electric locks", visual: "rfid", description: "Magnetic and bolt locks that release when the reader approves a person." },
+    ],
+    applications: [
+      { title: "Offices and factories", description: "Replace paper registers with clear daily attendance records for payroll." },
+      { title: "Schools and universities", description: "Record staff attendance and control entry to labs, stores and offices." },
+      { title: "Banks, hospitals and server rooms", description: "Limit sensitive rooms to named people and keep a record of entries." },
+    ],
+    benefits: [
+      { title: "Accurate attendance", description: "Check-ins are recorded automatically, which makes it hard to sign in for someone else." },
+      { title: "Less payroll work", description: "Records can be exported from attendance software instead of being copied from a register." },
+      { title: "No keys to lose", description: "Remove one person's access without changing the lock for everyone." },
+    ],
+    considerations: [
+      "Do you need attendance, door access, or both?",
+      "How many people will use the system, and at how many doors or branches?",
+      "Which method suits your staff: fingerprint, face or card?",
+    ],
+    faqs: [
+      { question: "Which is better, fingerprint or face attendance?", answer: "Fingerprint terminals suit most offices. Face recognition is the better choice where hands are often wet, dusty or gloved, such as kitchens, workshops and hospitals." },
+      { question: "How many employees can one terminal handle?", answer: "It depends on the model. Our product pages list the fingerprint, face and card capacity for terminals where we have the figures. Tell us your staff count and we will suggest a suitable model." },
+      { question: "Can the same terminal open a door?", answer: "Many terminals can. The door also needs an electric lock, a power supply and a way to exit. We can plan these together." },
+      { question: "Does it work during load shedding?", answer: "Terminals with a battery, or connected to a UPS, keep recording during a power cut. Ask us about backup when you request a quote." },
+      { question: "Will it work with our payroll or HR software?", answer: "Attendance software normally exports records that payroll staff can use. Direct connection to a particular HR system needs to be checked first, so please tell us which software you use." },
+    ],
+    relatedSlugs: ["cctv-surveillance", "queue-management", "digital-signage"],
+    sourceReference: "CONTENT_VERIFICATION.md: Time Attendance & Access Control, cached C11–C26.",
   },
   {
     slug: "point-of-sale",

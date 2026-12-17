@@ -1,6 +1,7 @@
-import { Check, ArrowRight } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { getRelatedSolutions, solutionHref } from "@/data/solutions";
 import type { Solution } from "@/types/solution";
+import { solutionDiagrams } from "@/data/diagrams";
 import { PageHero } from "@/components/ui/page-hero";
 import { SectionWrapper } from "@/components/ui/section-wrapper";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -8,21 +9,40 @@ import { EquipmentIllustration } from "@/components/ui/equipment-illustration";
 import { PrimaryButton, SecondaryButton } from "@/components/ui/buttons";
 import { ContactCTA } from "@/components/ui/contact-cta";
 import { FAQList } from "@/components/ui/faq-list";
+import { JsonLd } from "@/components/ui/json-ld";
 import { SolutionGrid } from "./solution-card";
-import { publishedProducts, toProductCard } from "@/data/products";
+import { getProductCategory } from "@/data/product-categories";
+import { getProduct, publishedProducts, toProductCard } from "@/data/products";
 import { ProductGrid } from "@/components/catalog/product-card";
 import { ProjectPreview } from "@/components/sections/project-preview";
 import { equipmentMedia, solutionMedia } from "@/data/media";
 import { ApprovedImage } from "@/components/ui/approved-image";
+import { StepDiagram } from "@/components/visuals/step-diagram";
+import { CameraCoverage } from "@/components/visuals/camera-coverage";
+import { enquiryHref } from "@/lib/contact";
+import { solutionStructuredData } from "@/lib/structured-data";
+
+/** Product whose photo represents each part of a system. Parts without a suitable photo use a drawing. */
+const equipmentProducts: Record<string, string> = {
+  "ticket-equipment": "queue-ticket-kiosk",
+  "queue-displays": "queue-counter-display",
+  "counter-arrangement": "queue-operator-keypad",
+  "cctv-cameras": "es-900p-weatherproof-camera",
+  "video-recording": "video-recording-system",
+  "attendance-terminals": "facial-attendance-terminals",
+  "rfid-reader": "rfid-attendance-readers-cards",
+  "electric-lock": "magnetic-door-lock",
+};
 
 export function SolutionDetail({ solution }: { solution: Solution }) {
-  const heroImage = solutionMedia(solution.slug);
+  const heroImage = solutionMedia(solution.slug) ?? publishedProducts.find((item) => item.categoryId === solution.slug)?.images[0];
   const related = getRelatedSolutions(solution);
-  const products = publishedProducts
-    .filter((item) => item.categoryId === solution.slug)
-    .slice(0, 3);
+  const products = publishedProducts.filter((item) => item.categoryId === solution.slug).slice(0, 3);
+  const diagram = solutionDiagrams[solution.slug];
+  const topic = getProductCategory(solution.slug)?.shortTitle ?? solution.shortTitle;
   return (
     <>
+      <JsonLd data={solutionStructuredData(solution)} />
       <PageHero
         eyebrow={solution.title}
         title={solution.heroTitle}
@@ -34,43 +54,37 @@ export function SolutionDetail({ solution }: { solution: Solution }) {
         ]}
         visual={
           <figure className="solution-hero-art">
-            {heroImage ? <ApprovedImage image={heroImage} label={solution.title} visual={solution.visual} sizes="(max-width: 767px) 100vw, 50vw" priority /> : <EquipmentIllustration
-              variant={solution.visual}
-              label={solution.title}
-            />}
-            <figcaption>{heroImage ? heroImage.caption ?? "Explore this equipment category" : "Queue management system illustration"}</figcaption>
+            <ApprovedImage image={heroImage} label={solution.title} visual={solution.visual} sizes="(max-width: 767px) 100vw, 50vw" priority />
+            {heroImage?.caption && <figcaption>{heroImage.caption}</figcaption>}
           </figure>
         }
-        actions={
-          <>
-            <PrimaryButton href="#solution-overview">
-              Explore the solution
-            </PrimaryButton>
-            <SecondaryButton href="/contact/" arrow>
-              Contact ESSCOM
-            </SecondaryButton>
-          </>
-        }
+        actions={<>
+          <PrimaryButton href={enquiryHref({ topic })} rel="nofollow">Get a quote</PrimaryButton>
+          <SecondaryButton href={diagram ? "#how-it-works" : "#solution-overview"}>See how it works</SecondaryButton>
+        </>}
       />
       <SectionWrapper className="section-white" id="solution-overview">
         <div className="split-layout overview-layout">
-          <SectionHeading
-            eyebrow="SOLUTION OVERVIEW"
-            title={`${solution.shortTitle}, in context.`}
-          />
+          <SectionHeading eyebrow="OVERVIEW" title={`What ${solution.shortTitle.toLowerCase().replace("cctv", "CCTV")} does`} />
           <div className="editorial-copy">
-            {solution.overview.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
+            {solution.overview.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           </div>
         </div>
       </SectionWrapper>
+      {diagram && (
+        <SectionWrapper id="how-it-works">
+          <div className="section-top"><SectionHeading eyebrow={diagram.eyebrow} title={diagram.title} description={diagram.description} /></div>
+          <StepDiagram steps={diagram.steps} label={diagram.title} />
+        </SectionWrapper>
+      )}
+      {solution.slug === "cctv-surveillance" && (
+        <SectionWrapper className="section-white" id="camera-coverage">
+          <div className="section-top"><SectionHeading eyebrow="CAMERA COVERAGE" title="Where should cameras go?" description="Choose a type of site, then switch cameras on and off to see what each one covers." /></div>
+          <CameraCoverage />
+        </SectionWrapper>
+      )}
       <SectionWrapper>
-        <SectionHeading
-          eyebrow="KEY FEATURES"
-          title="What goes into the system."
-          description="The building blocks to consider when exploring this solution category."
-        />
+        <SectionHeading eyebrow="FEATURES" title="What you can expect" />
         <div className="feature-grid">
           {solution.features.map((feature, index) => (
             <article className="feature-item" key={feature.title}>
@@ -82,42 +96,26 @@ export function SolutionDetail({ solution }: { solution: Solution }) {
         </div>
       </SectionWrapper>
       <SectionWrapper className="section-white">
-        <div className="section-top">
-          <SectionHeading
-            eyebrow="EQUIPMENT & COMPONENTS"
-            title="Understand the equipment options."
-            description="Category-level information to support a more useful selection conversation."
-          />
-          <p className="context-note">Contact ESSCOM to discuss equipment requirements and system configuration.</p>
-        </div>
+        <div className="section-top"><SectionHeading eyebrow="EQUIPMENT" title="What is in the system" /></div>
         <div className="equipment-grid detail-equipment">
-          {solution.equipment.map((item) => (
-            <article className="equipment-card" key={item.id}>
-              <div className="equipment-art">
-                {equipmentMedia(item.id) ? <ApprovedImage image={equipmentMedia(item.id)} label={item.title} visual={item.visual} /> : <EquipmentIllustration
-                  variant={item.visual}
-                  label={item.title}
-                />}
-              </div>
-              <div className="equipment-copy">
-                <h3>{item.title}</h3>
-                <p>{item.description}</p>
-                {equipmentMedia(item.id)?.caption && (
-                  <small className="media-caption">{equipmentMedia(item.id)?.caption}</small>
-                )}
-              </div>
-            </article>
-          ))}
+          {solution.equipment.map((item) => {
+            const image = getProduct(equipmentProducts[item.id] ?? "")?.images[0] ?? equipmentMedia(item.id);
+            return (
+              <article className="equipment-card" key={item.id}>
+                <div className="equipment-art">
+                  {image ? <ApprovedImage image={image} label={item.title} visual={item.visual} /> : <EquipmentIllustration variant={item.visual} label={item.title} />}
+                </div>
+                <div className="equipment-copy">
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </SectionWrapper>
       <SectionWrapper>
-        <div className="section-top">
-          <SectionHeading
-            eyebrow="BUSINESS APPLICATIONS"
-            title="Where it can make sense."
-            description="Consider these examples in relation to your own operating environment."
-          />
-        </div>
+        <div className="section-top"><SectionHeading eyebrow="WHERE IT FITS" title="Common uses" /></div>
         <div className="use-case-grid">
           {solution.applications.map((item) => (
             <article key={item.title}>
@@ -131,10 +129,7 @@ export function SolutionDetail({ solution }: { solution: Solution }) {
       <SectionWrapper className="section-white">
         <div className="split-layout benefits-layout">
           <div>
-            <SectionHeading
-              eyebrow="PRACTICAL BENEFITS"
-              title="Connect the equipment to a useful outcome."
-            />
+            <SectionHeading eyebrow="BENEFITS" title="Why it is worth doing" />
             <div className="benefit-list">
               {solution.benefits.map((benefit) => (
                 <article key={benefit.title}>
@@ -148,69 +143,41 @@ export function SolutionDetail({ solution }: { solution: Solution }) {
             </div>
           </div>
           <aside className="selection-panel">
-            <p className="eyebrow">BEFORE YOU SELECT</p>
-            <h2>Start with the right questions.</h2>
+            <p className="eyebrow">BEFORE YOU CHOOSE</p>
+            <h2>Questions worth answering first</h2>
             <ol>
-              {solution.considerations.map((question, index) => (
-                <li key={question}>
-                  <span>0{index + 1}</span>
-                  {question}
-                </li>
-              ))}
+              {solution.considerations.map((question, index) => <li key={question}><span>0{index + 1}</span>{question}</li>)}
             </ol>
-            <p className="selection-note">
-              Final suitability depends on the selected equipment, site
-              conditions, and agreed requirements.
-            </p>
+            <p className="selection-note">Not sure about the answers? Send us what you know and we will help with the rest.</p>
           </aside>
+        </div>
+      </SectionWrapper>
+      {products.length > 0 && (
+        <SectionWrapper>
+          <div className="section-top">
+            <SectionHeading eyebrow="PRODUCTS" title="Products for this solution" />
+            <SecondaryButton href={`/products/category/${solution.slug}/`} arrow>View the category</SecondaryButton>
+          </div>
+          <ProductGrid items={products.map(toProductCard)} showCategory={false} />
+        </SectionWrapper>
+      )}
+      <ProjectPreview solutionId={solution.slug} />
+      <SectionWrapper className="section-white">
+        <div className="split-layout faq-layout">
+          <SectionHeading eyebrow="COMMON QUESTIONS" title="Good to know" />
+          <FAQList items={solution.faqs} />
         </div>
       </SectionWrapper>
       {related.length > 0 && (
         <SectionWrapper>
-          <div className="section-top">
-            <SectionHeading
-              eyebrow="RELATED SOLUTIONS"
-              title="Think beyond a single system."
-              description="Explore other technology categories for the same operating environment."
-            />
-          </div>
+          <div className="section-top"><SectionHeading eyebrow="RELATED SOLUTIONS" title="Often planned together" /></div>
           <SolutionGrid solutions={related} />
         </SectionWrapper>
       )}
-      <SectionWrapper className="section-white">
-        <div className="split-layout faq-layout">
-          <SectionHeading
-            eyebrow="COMMON QUESTIONS"
-            title="A little more clarity."
-            description={`Answers to common questions about ${solution.shortTitle.toLowerCase()}.`}
-          />
-          <FAQList items={solution.faqs} />
-        </div>
-      </SectionWrapper>
-      <SectionWrapper>
-        <div className="section-top">
-          <SectionHeading
-            eyebrow="PRODUCTS & EQUIPMENT"
-            title="Continue exploring the equipment."
-            description={
-              products.length
-                ? "Published equipment in this solution category."
-                : "Browse equipment categories that may fit your operating requirements."
-            }
-          />
-          <SecondaryButton href="/products/" arrow>
-            Browse catalog
-          </SecondaryButton>
-        </div>
-        {products.length > 0 && (
-          <ProductGrid items={products.map(toProductCard)} />
-        )}
-      </SectionWrapper>
-      <ProjectPreview solutionId={solution.slug} />
       <ContactCTA
         inquiry={{ kind: "solution", name: solution.title }}
-        title={`Considering ${solution.shortTitle.toLowerCase()}?`}
-        description="Start with the needs of your people, spaces, and operations. Explore the wider solution range or view ESSCOM contact information."
+        topic={topic}
+        title={`Planning a ${solution.slug === "queue-management" ? "queue management" : solution.slug === "cctv-surveillance" ? "CCTV" : "biometric attendance"} system?`}
       />
     </>
   );
