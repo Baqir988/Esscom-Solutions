@@ -55,7 +55,7 @@ for (const path of missing) {
   const response = await fetch(new URL(path, origin));
   assert.equal(response.status, 404, `Expected 404: ${path}`);
   assert(
-    (await response.text()).includes("We could not find that page"),
+    (await response.text()).replace(/<[^>]+>/g, "").includes("We could not find that page"),
     `Missing custom 404: ${path}`,
   );
 }
