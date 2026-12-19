@@ -44,4 +44,6 @@ export const siteConfig: SiteConfig = {
     { label: "Saturday", days: ["Saturday"], opens: "10:00", closes: "15:00", display: "10:00 am – 3:00 pm" },
   ],
   socialLinks: [{ label: "Facebook", url: "https://www.facebook.com/ESSComEngineering" }],
+  // New ESSCOM Facebook page (Dec 2026). Owner asked for it in search data only, not as a visible link.
+  searchProfiles: ["https://www.facebook.com/profile.php?id=61597737660868"],
 };

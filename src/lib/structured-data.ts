@@ -10,7 +10,7 @@ export function organizationStructuredData() {
 
   const organizationId = `${deployment.url}/#organization`;
   const regions: Record<string, string> = { Islamabad: "Islamabad Capital Territory", Lahore: "Punjab" };
-  const sameAs = siteConfig.socialLinks.map((link) => link.url);
+  const sameAs = [...new Set([...siteConfig.socialLinks.map((link) => link.url), ...siteConfig.searchProfiles])];
   const openingHoursSpecification = siteConfig.openingHours.map((row) => ({
     "@type": "OpeningHoursSpecification",
     dayOfWeek: row.days,

@@ -29,4 +29,6 @@ export type SiteConfig = {
   contact: SiteContact;
   openingHours: OpeningHours[];
   socialLinks: { label: string; url: string }[];
+  /** Official profiles given to search engines only (structured data `sameAs`); not shown on the page. */
+  searchProfiles: string[];
 };
